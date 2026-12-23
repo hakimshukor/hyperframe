@@ -34,6 +34,31 @@ SPEAKERS = {"husein", "idayu", "singaporean", "DisfluencySpeech",
             "singlish-speaker2050", "singlish-speaker2202", "haqkiem"}
 
 
+def _load_codec(config_path, ckpt_path):
+    """DistilCodec.from_pretrained hardcodes CUDA; build it on CPU instead."""
+    configs = json.load(open(config_path, encoding="utf-8"))
+    codec = DistilCodec(configs, is_debug=False)
+    codec.device = torch.device("cpu")
+    codec.ckpt_step = -1
+    codec.g_ckpt_path = -1
+    state = DistilCodec.load_checkpoint(ckpt_path, torch.device("cpu"))
+    codec.generator.load_state_dict(state["generator"])
+    codec.encoder.load_state_dict(state["encoder"])
+    codec.quantizer.load_state_dict(state["quantizer"])
+
+    def decode_from_codes_cpu(self, codes, minus_token_offset=True, enable_bfloat16=False):
+        if minus_token_offset:
+            codes = [c - self.tokens_id_offset for c in codes]
+        idx = torch.tensor(codes, dtype=torch.int64).unsqueeze(0).unsqueeze(0).unsqueeze(-1)
+        with torch.no_grad():
+            features = self.quantizer.decode(indices=idx)
+            out = self.generator(features)
+        return out.detach()
+
+    codec.decode_from_codes = decode_from_codes_cpu.__get__(codec, DistilCodec)
+    return codec
+
+
 def main():
     speaker = os.environ.get("VO_SPEAKER", "husein").strip()
     if speaker not in SPEAKERS:
@@ -48,9 +73,7 @@ def main():
     print("loading codec ...", flush=True)
     config_path = hf_hub_download(repo_id=CODEC_ID, filename="model_config.json")
     ckpt_path = hf_hub_download(repo_id=CODEC_ID, filename="g_00204000")
-    codec = DistilCodec.from_pretrained(
-        config_path=config_path, model_path=ckpt_path, use_generator=True, is_debug=False
-    ).eval()
+    codec = _load_codec(config_path, ckpt_path).eval()
 
     print("loading tts model ...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
