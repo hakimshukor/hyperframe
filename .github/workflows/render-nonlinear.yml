@@ -1,0 +1,106 @@
+name: render-nonlinear
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview720p30 (approval copy) or final1080p60"
+        type: choice
+        options: [preview720p30, final1080p60]
+        default: preview720p30
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-nonlinear
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Hyperframes CLI
+        run: npm install -g hyperframes@0.10.65
+
+      - name: Install TTS dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers soundfile huggingface_hub librosa matplotlib einops einx vector_quantize_pytorch tqdm wandb loguru pyyaml tensorboard
+          pip install git+https://github.com/mesolitica/DistilCodec
+
+      - name: Generate voiceover (Malaysian-TTS-0.6B-v1)
+        env:
+          VO_SPEAKER: husein
+          VO_SCENES: nonlinear/scenes.json
+          VO_DIR: nonlinear/assets
+        run: python scripts/make_vo.py
+
+      - name: Build 30s composition (real VO durations)
+        run: python nonlinear/build.py
+
+      - name: Lint composition (advisory)
+        continue-on-error: true
+        run: cd nonlinear && npx --yes hyperframes lint --verbose
+
+      - name: Ensure ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Render preview 720p30
+        if: inputs.mode == 'preview720p30'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        working-directory: nonlinear
+        run: |
+          mkdir -p renders
+          hyperframes render . --format mp4 --fps 30 --quality draft --output renders/raw1080p30.mp4
+          ffmpeg -y -v error -i renders/raw1080p30.mp4 -vf scale=720:-2 -c:v libx264 -crf 23 -preset veryfast -c:a copy renders/nonlinear_preview_720p30.mp4
+          ls -lh renders/
+
+      - name: Render final 1080p60
+        if: inputs.mode == 'final1080p60'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        working-directory: nonlinear
+        run: |
+          mkdir -p renders
+          hyperframes render . --format mp4 --fps 60 --output renders/nonlinear_final_1080p60.mp4
+          ls -lh renders/
+
+      - name: Upload preview 720p30 to Google Drive
+        if: inputs.mode == 'preview720p30'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: nonlinear/renders/nonlinear_preview_720p30.mp4
+          FILE_NAME: nonlinear_preview_720p30_run${{ github.run_number }}.mp4
+        run: python3 scripts/upload_to_drive.py
+
+      - name: Upload final 1080p60 to Google Drive
+        if: inputs.mode == 'final1080p60'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: nonlinear/renders/nonlinear_final_1080p60.mp4
+          FILE_NAME: nonlinear_final_1080p60.mp4
+        run: python3 scripts/upload_to_drive.py
+
+      - name: Clean workspace
+        if: always()
+        run: rm -rf nonlinear/renders nonlinear/.debug nonlinear/assets/vo*.wav
