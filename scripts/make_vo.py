@@ -1,40 +1,49 @@
 #!/usr/bin/env python3
-"""Generate a Malay voiceover with mesolitica/Malaysian-TTS-0.6B-v1 (preset speaker).
+"""Generate a Malay voiceover per scene with mesolitica/Malaysian-TTS-0.6B-v1.
+
+Reads scripts/scenes.json ([{text, image}]) and writes assets/vo1.wav ... voN.wav.
 
 Env:
-  VO_SCRIPT   text to speak (numbers should be spelled out)
-  VO_SPEAKER  husein | idayu  (default husein)
-  VO_OUT      output wav path (default assets/vo.wav)
+  VO_SPEAKER   husein | idayu  (default husein)
+  VO_SCENES    scenes json path (default scripts/scenes.json)
+  VO_DIR       output dir (default assets)
 """
+import json
 import os
 import re
 import sys
 
 import torch
-from huggingface_hub import hf_hub_download
-from distilcodec import DistilCodec
-from transformers import AutoModelForCausalLM, AutoTokenizer
+
+# DistilCodec's utility module uses @torch.jit.script, removed from newer torch.
+if not hasattr(torch.jit, "script"):
+    def _noop_script(fn=None, *args, **kwargs):
+        if fn is not None and callable(fn):
+            return fn
+        return lambda f: f
+    torch.jit.script = _noop_script
+
+from huggingface_hub import hf_hub_download  # noqa: E402
+from distilcodec import DistilCodec  # noqa: E402
+from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
+import soundfile as sf  # noqa: E402
 
 MODEL_ID = "mesolitica/Malaysian-TTS-0.6B-v1"
 CODEC_ID = "IDEA-Emdoor/DistilCodec-v1.0"
 SPEAKERS = {"husein", "idayu", "singaporean", "DisfluencySpeech",
             "singlish-speaker2050", "singlish-speaker2202", "haqkiem"}
-MAX_CHARS = 700
 
 
 def main():
-    script = os.environ.get("VO_SCRIPT", "").strip()
-    if not script:
-        sys.exit("VO_SCRIPT is empty")
-    if len(script) > MAX_CHARS:
-        sys.exit(f"VO_SCRIPT too long ({len(script)} chars, max {MAX_CHARS}) — split the video")
     speaker = os.environ.get("VO_SPEAKER", "husein").strip()
     if speaker not in SPEAKERS:
-        sys.exit(f"unknown speaker {speaker!r}; choose one of {sorted(SPEAKERS)}")
-    out = os.environ.get("VO_OUT", "assets/vo.wav")
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-
-    torch.manual_seed(0)
+        sys.exit(f"unknown speaker {speaker!r}")
+    scenes_path = os.environ.get("VO_SCENES", "scripts/scenes.json")
+    out_dir = os.environ.get("VO_DIR", "assets")
+    os.makedirs(out_dir, exist_ok=True)
+    scenes = json.load(open(scenes_path, encoding="utf-8"))
+    if not scenes:
+        sys.exit("no scenes")
 
     print("loading codec ...", flush=True)
     config_path = hf_hub_download(repo_id=CODEC_ID, filename="model_config.json")
@@ -47,33 +56,30 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
     model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).eval()
 
-    prompt = f"<|im_start|>{speaker}: {script}<|speech_start|>"
-    inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
-
-    print("generating ...", flush=True)
-    with torch.no_grad():
-        generation_output = model.generate(
-            **inputs,
-            max_new_tokens=1024,
-            temperature=0.7,
-            do_sample=True,
-            repetition_penalty=1.1,
-        )
-
-    speech_token = (
-        tokenizer.decode(generation_output[0])
-        .split("<|speech_start|>")[-1]
-        .replace("<|endoftext|>", "")
-    )
-    numbers = [int(n) for n in re.findall(r"speech_(\d+)", speech_token)]
-    if not numbers:
-        sys.exit("model produced no speech tokens")
-
-    audio = codec.decode_from_codes(numbers, minus_token_offset=False)
-    samples = audio[0, 0].cpu().numpy()
-    import soundfile as sf
-    sf.write(out, samples, 24000)
-    print(f"wrote {out}: {len(samples) / 24000.0:.2f}s, {len(numbers)} tokens", flush=True)
+    for i, scene in enumerate(scenes, start=1):
+        text = scene["text"].strip()
+        torch.manual_seed(100 + i)
+        prompt = f"<|im_start|>{speaker}: {text}<|speech_start|>"
+        inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
+        print(f"[{i}/{len(scenes)}] generating {len(text)} chars ...", flush=True)
+        with torch.no_grad():
+            out = model.generate(
+                **inputs,
+                max_new_tokens=2048,
+                temperature=0.7,
+                do_sample=True,
+                repetition_penalty=1.1,
+            )
+        decoded = tokenizer.decode(out[0])
+        speech_token = decoded.split("<|speech_start|>")[-1].replace("<|endoftext|>", "")
+        numbers = [int(n) for n in re.findall(r"speech_(\d+)", speech_token)]
+        if not numbers:
+            sys.exit(f"scene {i}: model produced no speech tokens")
+        audio = codec.decode_from_codes(numbers, minus_token_offset=False)
+        samples = audio[0, 0].cpu().numpy()
+        path = os.path.join(out_dir, f"vo{i}.wav")
+        sf.write(path, samples, 24000)
+        print(f"[{i}/{len(scenes)}] {path}: {len(samples) / 24000.0:.2f}s, {len(numbers)} tokens", flush=True)
 
 
 if __name__ == "__main__":

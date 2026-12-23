@@ -2,19 +2,6 @@ name: render
 
 on:
   workflow_dispatch:
-    inputs:
-      script:
-        description: "Voiceover script (Bahasa Melayu; eja nombor dalam perkataan, max 700 aksara)"
-        required: true
-        type: string
-      speaker:
-        description: "Suara"
-        required: false
-        default: husein
-        type: choice
-        options:
-          - husein
-          - idayu
 
 permissions:
   contents: read
@@ -26,7 +13,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -48,17 +35,17 @@ jobs:
           pip install transformers soundfile huggingface_hub librosa matplotlib einops einx vector_quantize_pytorch tqdm
           pip install git+https://github.com/mesolitica/DistilCodec
 
-      - name: Generate voiceover (Malaysian-TTS-0.6B-v1, preset speaker)
+      - name: Generate voiceover per scene (Malaysian-TTS-0.6B-v1)
         env:
-          VO_SCRIPT: ${{ inputs.script }}
-          VO_SPEAKER: ${{ inputs.speaker }}
-          VO_OUT: assets/vo.wav
+          VO_SPEAKER: husein
+          VO_SCENES: scripts/scenes.json
+          VO_DIR: assets
         run: python scripts/make_vo.py
 
-      - name: Build composition from script + VO
+      - name: Build composition from scenes.json + VO wavs
         env:
-          VO_TEXT: ${{ inputs.script }}
-          VO_AUDIO: assets/vo.wav
+          VO_SCENES: scripts/scenes.json
+          VO_DIR: assets
           OUT_HTML: index.html
         run: python scripts/build_composition.py
 
@@ -86,4 +73,4 @@ jobs:
 
       - name: Drop rendered video from the runner
         if: always()
-        run: rm -rf renders .debug assets/vo.wav
+        run: rm -rf renders .debug assets/vo*.wav
