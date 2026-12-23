@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write index.html: 6 scene panels with per-scene voiceover (assets/voN.wav).
+"""Build index.html: 6 motion-graphic scenes with kinetic (word-synced) captions.
 
-Reads scripts/scenes.json ([{text, image}]).
+Reads scripts/scenes.json ([{text, image}]) and assets/vo1.wav..voN.wav.
 
 Env:
   VO_SCENES  default scripts/scenes.json
@@ -11,16 +11,42 @@ Env:
 import html
 import json
 import os
+import re
 import wave
 
 WIDTH, HEIGHT = 1080, 1920
-TAIL = 0.45          # seconds held after each scene's audio ends
-FADE_IN = 0.3
+TAIL = 0.45
+FADE = 0.28
+NEON = "#d8f63c"
+INK = "#17170f"
+CREAM = "#f4f1e6"
 
 
 def audio_duration(path):
     with wave.open(path, "rb") as w:
         return w.getnframes() / float(w.getframerate())
+
+
+def font_size(text):
+    n = len(text)
+    if n <= 45:
+        return 62
+    if n <= 70:
+        return 54
+    if n <= 95:
+        return 46
+    return 42
+
+
+def word_timings(text, dur):
+    words = text.split()
+    weights = [max(len(re.sub(r"[^\w]", "", w)), 1) + 0.6 for w in words]
+    total = sum(weights)
+    out, acc = [], 0.0
+    for w, wt in zip(words, weights):
+        out.append((w, dur * acc / total, dur * wt / total))
+        acc += wt
+    return out
 
 
 def main():
@@ -31,7 +57,7 @@ def main():
     if not scenes:
         raise SystemExit("no scenes")
 
-    clips, anims = [], []
+    blocks, anims = [], []
     t = 0.0
     for i, scene in enumerate(scenes, start=1):
         audio = os.path.join(vo_dir, f"vo{i}.wav")
@@ -39,18 +65,30 @@ def main():
         sdur = dur + TAIL
         text = scene["text"].strip()
         image = scene["image"]
-        clips.append(
-            f'      <div id="scene{i}" class="clip scene" data-start="{t:.2f}" '
-            f'data-duration="{sdur:.2f}" data-track-index="0">\n'
+        spans = []
+        for j, (w, ws, wd) in enumerate(word_timings(text, dur)):
+            wid = f"w{i}_{j}"
+            spans.append(f'<span id="{wid}" class="kw">{html.escape(w)}</span>')
+            at = t + ws
+            anims.append(
+                f'      tl.fromTo("#{wid}", {{opacity:0, y:26, scale:0.86}}, '
+                f'{{opacity:1, y:0, scale:1, duration:0.2, ease:"back.out(1.8)"}}, {at:.2f});\n'
+                f'      tl.set("#{wid}", {{backgroundColor:"{NEON}", color:"{INK}"}}, {at:.2f});\n'
+                f'      tl.set("#{wid}", {{backgroundColor:"rgba(0,0,0,0)", color:"{CREAM}"}}, {at + wd:.2f});'
+            )
+        anims.append(
+            f'      tl.fromTo("#scene{i}", {{opacity:0}}, {{opacity:1, duration:{FADE}, ease:"power2.out"}}, {t:.2f});\n'
+            f'      tl.fromTo("#sceneimg{i}", {{scale:1.05, y:26, opacity:0}}, '
+            f'{{scale:1.0, y:0, opacity:1, duration:0.5, ease:"power3.out"}}, {t:.2f});\n'
+            f'      tl.to("#sceneimg{i}", {{scale:1.03, duration:{max(sdur - 0.5, 0.4):.2f}, ease:"none"}}, {t + 0.5:.2f});'
+        )
+        blocks.append(
+            f'      <div id="scene{i}" class="clip scene" data-start="{t:.2f}" data-duration="{sdur:.2f}" data-track-index="0">\n'
             f'        <img id="sceneimg{i}" src="{image}" alt="scene {i}" />\n'
-            f'        <div class="caption"><span>{html.escape(text)}</span></div>\n'
+            f'        <div class="capband"><p class="kcap" style="font-size:{font_size(text)}px">{"".join(spans)}</p></div>\n'
             f'        <audio id="vo{i}" class="clip" src="assets/vo{i}.wav" data-start="{t:.2f}" '
             f'data-duration="{dur:.2f}" data-has-audio="true" data-track-index="1"></audio>\n'
             f'      </div>'
-        )
-        anims.append(
-            f'      tl.fromTo("#scene{i}", {{opacity: 0}}, {{opacity: 1, duration: {FADE_IN}, ease: "power2.out"}}, {t:.2f});\n'
-            f'      tl.fromTo("#sceneimg{i}", {{scale: 1.0}}, {{scale: 1.04, duration: {sdur:.2f}, ease: "none"}}, {t:.2f});'
         )
         t += sdur
     total = t
@@ -65,42 +103,46 @@ def main():
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{
         width: {WIDTH}px; height: {HEIGHT}px; overflow: hidden;
-        background: #f4f1e6;
+        background: {CREAM};
         font-family: "Helvetica Neue", Arial, sans-serif;
       }}
       #root {{ position: relative; width: 100%; height: 100%; }}
+      .brand {{
+        position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
+        z-index: 5; font-size: 24px; letter-spacing: 0.24em; font-weight: 700;
+        color: #1a1a14; opacity: 0.72;
+      }}
       .scene {{
         position: absolute; inset: 0;
         display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-        padding: 70px 30px 250px;
+        padding: 58px 30px 0;
       }}
       .scene img {{
-        width: 1020px; max-height: 1500px; object-fit: contain;
+        width: auto; height: auto; max-width: 1010px; max-height: 1355px;
         border-radius: 26px;
         box-shadow: 0 18px 40px rgba(20, 20, 10, 0.18);
         transform-origin: 50% 45%;
         background: #fbfaf4;
       }}
-      .caption {{
-        position: absolute; left: 60px; right: 60px; bottom: 70px;
+      .capband {{
+        position: absolute; left: 0; right: 0; bottom: 0; height: 410px;
+        background: #0f0f0c;
         display: flex; align-items: center; justify-content: center;
-        background: rgba(16, 16, 14, 0.92);
-        color: #f7f5ea; border-radius: 26px;
-        padding: 30px 36px; text-align: center;
-        font-size: 42px; line-height: 1.34; font-weight: 600; letter-spacing: -0.01em;
+        padding: 12px 54px;
+        border-top: 8px solid {NEON};
       }}
-      .brand {{
-        position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
-        font-size: 24px; letter-spacing: 0.24em; font-weight: 700; color: #1a1a14;
-        opacity: 0.72;
+      .kcap {{
+        color: {CREAM}; font-weight: 900; text-align: center;
+        line-height: 1.16; letter-spacing: -0.01em;
       }}
+      .kw {{ display: inline-block; padding: 2px 10px; margin: 6px 5px; border-radius: 12px; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total:.2f}"
          data-width="{WIDTH}" data-height="{HEIGHT}">
       <div class="brand">HAKIM SHUKOR</div>
-{chr(10).join(clips)}
+{chr(10).join(blocks)}
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
