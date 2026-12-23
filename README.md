@@ -1,6 +1,6 @@
 # hyperframe
 
-Video compositions built with [Hyperframes](https://hyperframes.heygen.com) — HTML + GSAP timeline rendered to MP4 by the Hyperframes CLI (`hyperframes@0.9.107`).
+Video compositions built with [Hyperframes](https://hyperframes.heygen.com) — HTML + GSAP timeline rendered to MP4 by the Hyperframes CLI (`hyperframes@0.10.65`).
 
 Scaffolded with `hyperframes init hyperframe --resolution portrait` (1080x1920).
 

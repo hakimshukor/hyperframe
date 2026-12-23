@@ -26,7 +26,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install Hyperframes CLI
-        run: npm install -g hyperframes@0.9.107
+        run: npm install -g hyperframes@0.10.65
 
       - name: Install TTS dependencies
         run: |
