@@ -53,6 +53,9 @@ jobs:
         continue-on-error: true
         run: npx --yes hyperframes lint --verbose
 
+      - name: Ensure ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       - name: Render composition
         env:
           CHROME_PATH: /usr/bin/google-chrome
