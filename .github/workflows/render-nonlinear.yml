@@ -8,6 +8,11 @@ on:
         type: choice
         options: [preview720p30, final1080p60]
         default: preview720p30
+      delete_file_id:
+        description: "Optional Drive file id to delete after a successful upload (e.g. the approved 30fps preview)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -121,6 +126,14 @@ jobs:
           FILE_PATH: nonlinear/renders/nonlinear_final_1080p60.mp4
           FILE_NAME: nonlinear_final_1080p60.mp4
         run: python3 scripts/upload_to_drive.py
+
+      - name: Delete superseded preview from Drive
+        if: inputs.delete_file_id != ''
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python3 scripts/delete_from_drive.py "${{ inputs.delete_file_id }}"
 
       - name: Clean workspace
         if: always()

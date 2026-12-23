@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Delete a file from Google Drive using an OAuth refresh token (stdlib only).
+
+Env: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
+Arg or env: DELETE_FILE_ID
+"""
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+
+def _env(name):
+    value = os.environ.get(name, "").strip()
+    if not value:
+        raise SystemExit(f"missing env: {name}")
+    return value
+
+
+def access_token():
+    body = urllib.parse.urlencode({
+        "client_id": _env("GOOGLE_CLIENT_ID"),
+        "client_secret": _env("GOOGLE_CLIENT_SECRET"),
+        "refresh_token": _env("GOOGLE_REFRESH_TOKEN"),
+        "grant_type": "refresh_token",
+    }).encode()
+    req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.load(resp)["access_token"]
+
+
+def main():
+    file_id = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("DELETE_FILE_ID", "")).strip()
+    if not file_id:
+        raise SystemExit("missing file id")
+    url = f"https://www.googleapis.com/drive/v3/files/{file_id}?supportsAllDrives=true"
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + access_token()}, method="DELETE")
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        print(f"deleted drive file {file_id} (HTTP {resp.status})")
+
+
+if __name__ == "__main__":
+    main()
