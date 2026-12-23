@@ -4,3 +4,4 @@ renders/
 nonlinear/renders/
 nonlinear/.hyperframes/
 nonlinear/assets/vo*.wav
+__pycache__/
