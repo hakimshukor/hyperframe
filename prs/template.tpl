@@ -11,7 +11,7 @@
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
         color: #111111; }
       #bg { position: absolute; inset: 0; background: #F7F7F2; z-index: 0; }
-      #wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #111111; z-index: 20; clip-path: inset(0% 0% 0% 100%); }
+      #wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #111111; z-index: 35; clip-path: inset(0% 0% 0% 100%); }
       #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 55%; }
       .odc { display: inline-block; overflow: hidden; height: 1em; width: 0.62em; text-align: center; vertical-align: bottom; }
       .odt { display: block; line-height: 1; }
@@ -167,7 +167,7 @@
       <!-- beat 12 -->
       <div id="labQ" class="h kicker lime" style="left:72px;top:250px">SOALAN KAU</div>
       <div id="bigQ" class="h bigrow" style="left:110px;top:380px;color:#F7F7F2"><span class="rm">RM</span></div>
-      <div id="cursor" class="h" style="left:268px;top:470px;width:54px;height:190px;background:#D7FF00"></div>
+      <div id="cursor" class="h" style="left:352px;top:398px;width:54px;height:160px;background:#D7FF00"></div>
       <div id="blankLine" class="h" style="left:110px;top:840px;width:900px;height:14px;background:#F7F7F2"></div>
 
       <!-- beat 13 end card -->
@@ -283,6 +283,10 @@
           return pts;
         }
         const AP = cubicPts([110, 1150], [480, 1120], [720, 900], [930, 430], 26);
+        (function () {
+          const el = q("#curveA"), L0 = el.getTotalLength();
+          for (let i = 0; i <= 25; i++) { const pt = el.getPointAtLength(L0 * i / 25); AP[i] = [pt.x, pt.y]; }
+        })();
         const BP = cubicPts([380, 1150], [620, 1120], [800, 950], [930, 640], 26);
         q("#areaFill").setAttribute("d",
           "M " + AP.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L ") +
@@ -352,10 +356,10 @@
         tl.to("#dot", { x: 44, y: 188, duration: 0.45, ease: "power2.inOut" }, TS(4, 0.2));
         tl.to("#dot", { x: 55, y: 745, duration: 0.45, ease: "power2.inOut" }, TS(4, 0.45));
         tl.fromTo("#bridge4", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 1.0, ease: "power2.inOut" }, TS(4, 0.95));
-        tl.to("#dot", { x: 955, y: 745, duration: 1.0, ease: "power2.inOut" }, TS(4, 0.95));
+        tl.to("#dot", { x: 991, y: 745, duration: 1.0, ease: "power2.inOut" }, TS(4, 0.95));
 
         /* ================= BEAT 5 ================= */
-        tl.fromTo("#labEPF", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(5, 0.1));
+        tl.fromTo("#labEPF", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(5, 0.72));
         tl.to("#bridge4", { y: 149, scaleY: 40, duration: 0.6, ease: "power3.inOut" }, TS(5, 0.08));
         tl.to("#dot", { x: 44, y: 698, duration: 0.5, ease: "power2.inOut" }, TS(5, 0.05));
         tl.fromTo("#labPRS", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(5, 0.4));
@@ -368,7 +372,7 @@
         tl.to("#bridge4", { scaleY: 4, y: 341, duration: 0.6, ease: "power3.inOut" }, TS(6, 0.06));
         tl.fromTo("#ticks .tick", { opacity: 0, scaleY: 0 }, { opacity: 0.55, scaleY: 1, duration: 0.22, stagger: 0.02, ease: "back.out(1.6)" }, TS(6, 0.22));
         tl.fromTo(["#lab6", "#lab6b"], { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(6, 0.25));
-        tl.to("#dot", { x: 76, y: 1072, scale: 1.5, duration: 0.45, ease: "power2.inOut" }, TS(6, 0.15));
+        tl.to("#dot", { x: 76, y: 1078, scale: 1.5, duration: 0.45, ease: "power2.inOut" }, TS(6, 0.15));
         tl.to("#dot", { x: 548, duration: 0.9, ease: "power2.inOut" }, TS(6, 0.45));
         tl.to("#dot", { x: 420, duration: 0.4, ease: "power2.inOut" }, TS(6, 1.35));
 
@@ -419,7 +423,7 @@
         tl.to("#cam", { scale: 1.035, duration: 2.6, ease: "power1.inOut" }, TS(10, 0.1));
         tl.fromTo(["#yr25", "#yr55"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(10, 0.1));
         const RIDE = 2.6;
-        tl.to("#curveA", { strokeDashoffset: 0, duration: RIDE, ease: "power1.inOut" }, TS(10, 0.12));
+        tl.to("#curveA", { strokeDashoffset: 0, duration: RIDE, ease: "none" }, TS(10, 0.12));
         tl.to("#dot", { x: AP[0][0] - 17, y: AP[0][1] - 17, duration: 0.3, ease: "power2.out" }, TS(10, 0.02));
         const seg = RIDE / (AP.length - 1);
         for (let i = 1; i < AP.length; i++) {
@@ -431,12 +435,12 @@
         tl.fromTo("#labAwal", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(11, 0.12));
         tl.fromTo("#labB", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(11, 0.25));
         tl.to("#areaFill", { opacity: 0.9, duration: 0.15 }, TS(11, 0.4));
-        tl.fromTo("#areaClipRect", { attr: { y: 1150, height: 0 } }, { attr: { y: 420, height: 730 }, duration: 0.6, ease: "power2.out" }, TS(11, 0.42));
+        tl.fromTo("#areaClipRect", { attr: { y: 1150, height: 0 } }, { attr: { y: 420, height: 730 }, duration: 0.9, ease: "power1.out" }, TS(11, 0.45));
         tl.fromTo("#gapWord", { opacity: 0, scale: 0.8, rotation: -7 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(1.8)" }, TS(11, 0.5));
-        tl.to("#dotB", { opacity: 0.9, duration: 0.3 }, TS(11, 1.0));
+        tl.to("#dotB", { opacity: 0.9, duration: 0.3 }, TS(11, 1.36));
 
         /* ================= BEAT 12 ================= */
-        tl.to(["#curveSvg", "#labAwal", "#labB", "#gapWord", "#k9"], { opacity: 0.18, duration: 0.4 }, TS(12, 0.02));
+        tl.to(["#curveSvg", "#labAwal", "#labB", "#gapWord", "#k9", "#axis10", "#yr25", "#yr55"], { opacity: 0, duration: 0.3 }, TS(12, 0.02));
         tl.to("#masaBig", { opacity: 0, duration: 0.4 }, TS(12, 0.02));
         tl.to("#cam", { scale: 1, duration: 0.8, ease: "power2.inOut" }, TS(12, 0.03));
         tl.fromTo("#labQ", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3 }, TS(12, 0.05));
@@ -453,7 +457,7 @@
         tl.to("#cam", { scale: 1.02, duration: 1.2, ease: "power1.out" }, TS(13, 0.03));
         tl.fromTo("#endBrand", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, TS(13, 0.2));
         tl.fromTo(["#endL1", "#endL2", "#endL3"], { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.08 }, TS(13, 0.3));
-        tl.to("#dot", { x: 70, y: 292, scale: 1, duration: 0.45 }, TS(13, 0.05));
+        tl.to("#dot", { x: 566, y: 532, scale: 1, duration: 0.45, ease: "power2.inOut" }, TS(13, 0.05));
 
         tl.set({}, {}, T.total);
         window.__timelines = window.__timelines || {};
