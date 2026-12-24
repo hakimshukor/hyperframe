@@ -49,7 +49,7 @@
       #barEPF, #barPRS { position: absolute; transform-origin: left center; z-index: 6; }
       #track { position: absolute; transform-origin: left center; background: #111111; z-index: 6; }
       #axis8 { position: absolute; transform-origin: left center; background: #111111; z-index: 6; }
-      #gate8 { position: absolute; transform-origin: bottom center; background: #111111; z-index: 6; }
+      #gate8 { position: absolute; transform-origin: top center; background: #111111; z-index: 6; }
       #b55 { position: absolute; font-weight: 900; letter-spacing: -0.05em;
         line-height: 0.9; color: #111111; z-index: 8; }
       #axis10 { position: absolute; transform-origin: left center; z-index: 6; }
@@ -140,10 +140,11 @@
 
       <!-- beat 8 -->
       <div id="axis8" class="h" style="left:72px;top:1136px;width:936px;height:4px;background:#111111"></div>
-      <div id="lab8" class="h lab" style="left:72px;top:600px;width:520px">SEBELUM UMUR 55</div>
-      <div id="gate8" class="h" style="left:800px;top:520px;width:4px;height:616px;background:#111111"></div>
-      <div id="b55" class="h" style="left:760px;top:420px;font-size:210px">55</div>
-      <div id="lab55" class="h lab" style="left:700px;top:1060px;width:308px;text-align:right">UMUR</div>
+      <div id="lab8" class="h" style="left:72px;top:700px;width:780px;font-size:84px;font-weight:900;letter-spacing:-0.035em;line-height:0.98;color:#111111;position:absolute;z-index:8">SEBELUM UMUR</div>
+      <div id="gate8" class="h" style="left:797px;top:612px;width:6px;height:524px;background:#111111"></div>
+      <div id="ripple8" class="h" style="left:764px;top:1100px;width:72px;height:72px;border:6px solid #111111;border-radius:50%;position:absolute;z-index:9;opacity:0"></div>
+      <div id="b55" class="h" style="left:592px;top:300px;font-size:330px">55</div>
+      <div id="lab55" class="h" style="left:72px;top:1000px;width:780px;font-size:40px;font-weight:900;letter-spacing:0.005em;color:#111111;position:absolute;z-index:8">PENGELUARAN AWAL KENA CUKAI</div>
 
       <!-- dark beats 9-12 -->
       <div id="k9" class="h kicker lime" style="left:96px;top:190px">MASA</div>
@@ -404,16 +405,19 @@
         tl.fromTo("#lab7", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(7, 0.3));
 
         /* ================= BEAT 8 ================= */
-        tl.to(["#riskSvg", "#lab7"], { opacity: 0, duration: 0.25 }, TS(8, 0.02));
-        tl.fromTo("#axis8", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, TS(8, 0.06));
-        tl.fromTo("#lab8", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(8, 0.12));
-        tl.fromTo("#gate8", { scaleY: 0 }, { scaleY: 1, opacity: 1, duration: 0.55, ease: "power3.out" }, TS(8, 0.28));
-        tl.fromTo("#b55", { opacity: 0, y: 60, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, TS(8, 0.42));
-        tl.to("#cam", { scale: 1.045, y: -8, duration: 0.8, ease: "power2.inOut" }, TS(8, 0.35));
-        tl.fromTo("#lab55", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(8, 0.52));
-        tl.to("#dot", { x: 76, y: 1113, scale: 1, duration: 0.4, ease: "power2.out" }, TS(8, 0.3));
-        tl.to("#dot", { x: 762, duration: 0.7, ease: "power2.inOut" }, TS(8, 0.55));
-        tl.to("#dot", { scale: 1.25, duration: 0.14, yoyo: true, repeat: 1 }, TS(8, 0.86));
+        tl.to(["#riskSvg", "#lab7"], { opacity: 0, duration: 0.22 }, TS(8, 0.02));
+        tl.to("#dot", { x: 59, y: 1121, scale: 1, duration: 0.3, ease: "power2.inOut" }, TS(8, 0.04));
+        tl.fromTo("#axis8", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, TS(8, 0.06));
+        tl.fromTo("#lab8", { opacity: 0, x: -24, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, x: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, TS(8, 0.3));
+        tl.fromTo("#b55", { opacity: 0, scale: 1.55, rotation: -7, y: 30, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, scale: 1, rotation: 0, y: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "back.out(1.5)" }, TS(8, 0.3));
+        tl.to("#cam", { scale: 1.06, x: -18, y: -22, duration: 0.9, ease: "power2.inOut" }, TS(8, 0.3));
+        tl.fromTo("#gate8", { scaleY: 0 }, { scaleY: 1, opacity: 1, duration: 0.45, ease: "power4.in" }, TS(8, 0.55));
+        tl.fromTo("#lab55", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, TS(8, 0.78));
+        tl.fromTo("#ripple8", { scale: 0.35, opacity: 0.95 }, { scale: 4.8, opacity: 0, duration: 0.75, ease: "power2.out" }, TS(8, 1.0));
+        tl.fromTo("#ripple8", { scale: 0.3, opacity: 0.7 }, { scale: 2.9, opacity: 0, duration: 0.7, ease: "power1.out" }, TS(8, 1.22));
+        tl.to("#dot", { x: 783, duration: 0.42, ease: "power3.out" }, TS(8, 0.95));
+        tl.to("#dot", { scale: 1.8, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, TS(8, 1.42));
+        tl.to("#cam", { scale: 1.075, duration: 2.2, ease: "power1.inOut" }, TS(8, 1.3));
 
         /* ================= BEAT 9 : invert ================= */
         tl.to(["#axis8", "#gate8", "#b55", "#lab55", "#lab8"], { opacity: 0, duration: 0.25 }, TS(9, 0.0));
@@ -424,7 +428,7 @@
         tl.to("#gridG", { stroke: PAPER, opacity: 0.16, duration: 0.16 }, TS(9, 0.42));
         tl.to([".hdr"], { color: PAPER, duration: 0.16 }, TS(9, 0.42));
         tl.to("#dot", { x: 44, y: 190, duration: 0.45 }, TS(9, 0.15));
-        tl.to("#cam", { scale: 1, y: 0, duration: 0.7, ease: "power2.inOut" }, TS(9, 0.05));
+        tl.to("#cam", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power2.inOut" }, TS(9, 0.05));
         tl.fromTo("#big9", { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, TS(9, 0.3));
         tl.fromTo("#strike9", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, TS(9, 0.78));
         tl.to(["#big9", "#strike9"], { scale: 0.3, opacity: 0, transformOrigin: "0% 0%", duration: 0.5, ease: "power3.in" }, TS(9, 1.6));
