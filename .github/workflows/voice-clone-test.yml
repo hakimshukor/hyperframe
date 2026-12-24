@@ -1,0 +1,68 @@
+name: voice-clone-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      gen_text:
+        description: "Text to speak with the cloned voice"
+        required: true
+        default: "Teks gerak beritahu. Motion graphic tunjukkan."
+
+permissions:
+  contents: read
+
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-f5-${{ runner.os }}-v1
+
+      - name: Decrypt reference voice clip
+        env:
+          VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref.flac.enc -out /tmp/ref.flac -pass env:VOICE_REF_KEY
+          ls -l /tmp/ref.flac
+
+      - name: Install F5-TTS
+        run: |
+          python -m pip install --upgrade pip
+          pip install f5-tts==1.2.0
+
+      - name: Generate cloned voice (Malaysian-F5-TTS-v3, zero-shot)
+        env:
+          REF_TEXT: "And then kau try generate, guna F5-TTS lah. Untuk suara aku. So kalau clear cakap clear, kalau tak clear aku boleh record lagi sekali."
+          GEN_TEXT: ${{ inputs.gen_text }}
+        run: |
+          f5-tts_infer-cli \
+            --model F5TTS_v1_Base \
+            --ckpt_file "hf://mesolitica/Malaysian-F5-TTS-v3/checkpoints/model_220000.pt" \
+            --ref_audio /tmp/ref.flac \
+            --ref_text "$REF_TEXT" \
+            --gen_text "$GEN_TEXT" \
+            --output_dir out \
+            --output_file voice_clone_test.wav \
+            --device cpu \
+            --remove_silence
+          ls -lh out
+
+      - name: Upload clone WAV to Google Drive
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: out/voice_clone_test.wav
+          FILE_NAME: voice_clone_test_hakim.wav
+        run: python3 scripts/upload_to_drive.py
