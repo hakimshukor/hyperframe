@@ -111,10 +111,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ inputs.vo_run_id || github.run_id }}
 
-      - name: Post voiceover (trim lead-in, tempo +20%, energy EQ/compressor)
+      - name: Post voiceover (trim lead-in, cut internal silences, tempo +20%, energy EQ/compressor)
         run: python scripts/post_vo.py prs/assets
 
-      - name: Build 58s composition (real VO durations)
+      - name: Build 54.5s composition (real VO durations)
         run: python prs/build.py
 
       - name: Lint composition (advisory)
