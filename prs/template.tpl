@@ -287,7 +287,8 @@
         tl.to("#dot", { scale: 1, duration: 0.45, ease: "back.out(2)" }, 0.15);
         tl.to("#cam", { scale: 1, duration: 1.3, ease: "power2.out" }, 0.2);
 
-        const TS = (i, sec) => S[i - 1] + sec;
+        const REF_L = [6.554, 3.754, 6.054, 3.454, 4.054, 3.554, 4.154, 4.554, 3.454, 4.954, 3.154, 4.754, 3.554];
+        const TS = (i, sec) => S[i - 1] + sec * (L[i - 1] / REF_L[i - 1]);
 
         /* ================= BEAT 1 ================= */
         tl.fromTo("#k1", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.3 }, TS(1, 0.02));

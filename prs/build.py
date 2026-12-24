@@ -17,7 +17,7 @@ import re
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOTAL = 56.0
+TOTAL = 58.0
 
 
 def audio_durations(audio_dir, n):

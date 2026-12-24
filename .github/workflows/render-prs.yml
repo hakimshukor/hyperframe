@@ -8,6 +8,11 @@ on:
         type: choice
         options: [preview720p30, final1080p60]
         default: preview720p30
+      vo_run_id:
+        description: "Reuse wav artifacts from an earlier run id (skips the F5 voice jobs)"
+        type: string
+        required: false
+        default: ""
       delete_file_id:
         description: "Optional Drive file id to delete after a successful upload (e.g. the approved 30fps preview)"
         type: string
@@ -16,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: render-prs
@@ -23,6 +29,7 @@ concurrency:
 
 jobs:
   vo:
+    if: inputs.vo_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -75,6 +82,7 @@ jobs:
 
   render:
     needs: vo
+    if: always() && (needs.vo.result == 'success' || inputs.vo_run_id != '')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -97,8 +105,13 @@ jobs:
           pattern: vo-*
           path: prs/assets
           merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.vo_run_id || github.run_id }}
 
-      - name: Build 56s composition (real VO durations)
+      - name: Trim leading silence from voiceover
+        run: python scripts/trim_vo.py prs/assets
+
+      - name: Build 58s composition (real VO durations)
         run: python prs/build.py
 
       - name: Lint composition (advisory)
