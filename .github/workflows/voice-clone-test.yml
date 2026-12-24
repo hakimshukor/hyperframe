@@ -40,6 +40,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install f5-tts==1.2.0
 
+      - name: Ensure ffmpeg (pydub needs ffprobe)
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       - name: Generate cloned voice (Malaysian-F5-TTS-v3, zero-shot)
         env:
           REF_TEXT: "And then kau try generate, guna F5-TTS lah. Untuk suara aku. So kalau clear cakap clear, kalau tak clear aku boleh record lagi sekali."
