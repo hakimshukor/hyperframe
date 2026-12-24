@@ -60,12 +60,19 @@ jobs:
             --remove_silence
           ls -lh out
 
+      - name: Polish voice (-1 semitone, tame highs, add warmth)
+        run: |
+          ffmpeg -y -v error -i out/voice_clone_test.wav \
+            -af "asetrate=24000*0.944,atempo=1.0593,equalizer=f=5000:t=q:w=0.8:g=-2.5,bass=g=2,aresample=24000" \
+            -c:a pcm_s16le out/voice_clone_final.wav
+          ls -lh out
+
       - name: Upload clone WAV to Google Drive
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
-          FILE_PATH: out/voice_clone_test.wav
-          FILE_NAME: voice_clone_test_hakim.wav
+          FILE_PATH: out/voice_clone_final.wav
+          FILE_NAME: voice_clone_test_hakim_processed.wav
         run: python3 scripts/upload_to_drive.py
