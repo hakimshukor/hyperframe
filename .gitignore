@@ -9,3 +9,7 @@ motiongraphic/renders/
 motiongraphic/.hyperframes/
 motiongraphic/assets/vo*.wav
 motiongraphic/__pycache__/
+prs/renders/
+prs/.hyperframes/
+prs/assets/vo*.wav
+prs/__pycache__/

@@ -80,7 +80,7 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.float32).eval()
 
     for i, scene in enumerate(scenes, start=1):
-        text = scene["text"].strip()
+        text = (scene.get("speak") or scene["text"]).strip()
         torch.manual_seed(100 + i)
         prompt = f"<|im_start|>{speaker}: {text}<|speech_start|>"
         inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
