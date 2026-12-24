@@ -11,6 +11,10 @@
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
         color: #111111; }
       #bg { position: absolute; inset: 0; background: #F7F7F2; z-index: 0; }
+      #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 55%; }
+      .odc { display: inline-block; overflow: hidden; height: 1em; width: 0.62em; text-align: center; vertical-align: bottom; }
+      .odt { display: block; line-height: 1; }
+      .odt div { height: 1em; line-height: 1; }
       #gridSvg { position: absolute; left: 0; top: 0; z-index: 1; }
       .hdr { position: absolute; top: 62px; font-size: 21px; font-weight: 700;
         letter-spacing: 0.24em; color: #111111; z-index: 5; }
@@ -73,6 +77,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="56.00"
          data-width="1080" data-height="1920">
+      <div id="cam">
       <div id="bg"></div>
       <svg id="gridSvg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
         <g id="gridG" stroke="#111111" stroke-width="1.5" opacity="0.10" fill="none">
@@ -89,7 +94,7 @@
 
       <!-- beat 1 -->
       <div id="k1" class="h kicker" style="left:72px;top:190px">01 — PELEPASAN CUKAI</div>
-      <div id="big1" class="h bigrow" style="left:132px;top:300px"><span class="rm">RM</span><span class="num" id="n1val">0</span></div>
+      <div id="big1" class="h bigrow" style="left:132px;top:300px"><span class="rm">RM</span><span class="num" id="n1val" style="display:inline-block">0</span></div>
       <div id="lab1" class="h lab" style="left:134px;top:600px">PELEPASAN CUKAI · SEHINGGA RM3,000 SETAHUN</div>
       <div id="segs"></div>
       <div id="lab12" class="h lab" style="left:72px;top:782px">RM250 × 12</div>
@@ -105,19 +110,20 @@
       </svg>
       <div id="pct" class="h" style="left:228px;top:959px;width:200px">11%</div>
       <div id="labPct" class="h lab" style="left:500px;top:972px">KADAR CUKAI</div>
-      <div id="big2" class="h bigrow" style="left:132px;top:400px"><span class="rm">RM</span><span class="num" id="n2val">0</span></div>
+      <div id="big2" class="h bigrow" style="left:132px;top:400px"><span class="rm">RM</span><span class="num" id="n2val" style="display:inline-block">0</span></div>
       <div id="lab3" class="h lab" style="left:134px;top:700px">ANGGARAN PENJIMATAN · RM3,000 × 11%</div>
       <div id="labIll" class="h lab muted" style="left:134px;top:744px">ANGKA ILUSTRASI SAHAJA</div>
 
+      <div id="bridge4" class="h" style="left:44px;top:762px;width:964px;height:2px;background:#111111;transform-origin:left center;position:absolute;z-index:5"></div>
       <!-- beat 4 -->
       <div id="k4" class="h kicker" style="left:96px;top:190px">02 — BUKAN SETAKAT CUKAI</div>
 
       <!-- beat 5 -->
       <div id="labPRS" class="h lab" style="left:96px;top:700px">PRS</div>
       <div id="barPRS" class="h" style="left:72px;top:744px;width:620px;height:80px;background:#D7FF00"></div>
-      <div id="labEPF" class="h lab" style="left:96px;top:826px">EPF</div>
+      <div id="labEPF" class="h lab" style="left:96px;top:826px">KWSP</div>
       <div id="barEPF" class="h" style="left:72px;top:872px;width:936px;height:80px;background:#111111"></div>
-      <div id="lab5r" class="h lab" style="left:72px;top:986px">SUKARELA · TAMBAHAN KEPADA EPF</div>
+      <div id="lab5r" class="h lab" style="left:72px;top:986px">SUKARELA · TAMBAHAN KEPADA KWSP</div>
 
       <!-- beat 6 -->
       <div id="track" class="h" style="left:72px;top:1100px;width:936px;height:8px;background:#111111"></div>
@@ -154,9 +160,12 @@
       <div id="labB" class="h lab light" style="left:726px;top:668px;width:254px;text-align:right;background:#F7F7F2;color:#111111;padding:6px 12px;z-index:9">MULA LAMBAT</div>
       <div id="gapWord" class="h" style="left:430px;top:740px;font-size:100px;line-height:1;font-weight:900;color:#111111;letter-spacing:-0.03em;position:absolute;z-index:9;background:#D7FF00;padding:14px 26px 20px;border-radius:22px">JURANG</div>
 
+      <div id="masaBig" class="h" style="left:-40px;top:300px;position:absolute;z-index:2;font-size:360px;font-weight:900;color:#D7FF00;letter-spacing:-0.05em;line-height:1;opacity:0">MASA</div>
+      <div id="big9" class="h" style="left:72px;top:470px;position:absolute;z-index:9;font-weight:900;font-size:196px;line-height:0.92;letter-spacing:-0.04em;color:#F7F7F2">BUKAN<br>CUKAI.</div>
+      <div id="strike9" class="h" style="position:absolute;left:60px;top:726px;width:880px;height:26px;background:#D7FF00;z-index:10;transform-origin:left center"></div>
       <!-- beat 12 -->
       <div id="labQ" class="h kicker lime" style="left:72px;top:250px">SOALAN KAU</div>
-      <div id="bigQ" class="h bigrow" style="left:110px;top:380px"><span class="rm">RM</span></div>
+      <div id="bigQ" class="h bigrow" style="left:110px;top:380px;color:#F7F7F2"><span class="rm">RM</span></div>
       <div id="cursor" class="h" style="left:268px;top:470px;width:54px;height:190px;background:#D7FF00"></div>
       <div id="blankLine" class="h" style="left:110px;top:840px;width:900px;height:14px;background:#F7F7F2"></div>
 
@@ -166,8 +175,9 @@
       <div id="endBrand" class="h" style="left:72px;top:700px">HAKIM SHUKOR</div>
       <div id="endL1" class="h" style="left:72px;top:820px">Edukasi sahaja — bukan nasihat pelaburan.</div>
       <div id="endL2" class="h" style="left:72px;top:864px">Baca dan fahami PDS sebelum melabur.</div>
-      <div id="endL3" class="h" style="left:72px;top:940px;width:860px">Penjimatan cukai ialah anggaran dan bergantung pada kadar cukai marginal individu.</div>
+      <div id="endL3" class="h" style="left:72px;top:940px;width:860px;font-size:26px;color:rgba(247,247,242,0.65)">Penjimatan cukai ialah anggaran dan bergantung pada kadar cukai marginal individu.</div>
 
+      </div>
       <div id="caption"></div>
       <div id="dot"></div>
 <!--AUDIO-->
@@ -184,6 +194,24 @@
         const qa = s => Array.from(document.querySelectorAll(s));
         const tl = gsap.timeline({ paused: true });
         const INK = "#111111", PAPER = "#F7F7F2", LIME = "#D7FF00";
+        function buildOdo(el, nDigits, commaAfter) {
+          el.innerHTML = ""; const cols = [];
+          for (let pos = 0; pos < nDigits; pos++) {
+            const place = nDigits - 1 - pos;
+            const c = document.createElement("span"); c.className = "odc";
+            const t = document.createElement("span"); t.className = "odt";
+            for (let d = 0; d < 10; d++) { const dd = document.createElement("div"); dd.textContent = d; t.appendChild(dd); }
+            c.appendChild(t); el.appendChild(c); cols.push({ t: t, place: place });
+            if (pos === commaAfter) { const cm = document.createElement("span"); cm.textContent = ","; cm.style.cssText = "display:inline-block;width:.32em;text-align:left;vertical-align:bottom"; el.appendChild(cm); }
+          }
+          return cols;
+        }
+        function odoSet(cols, v, emPx) {
+          cols.forEach(function (c) { var f = (v / Math.pow(10, c.place)) % 10; c.t.style.transform = "translateY(" + (-f * emPx) + "px)"; });
+        }
+        const cols1 = buildOdo(q("#n1val"), 4, 0);
+        const cols2 = buildOdo(q("#n2val"), 3, -1);
+        odoSet(cols1, 0, 236); odoSet(cols2, 0, 236);
 
         /* ---------- build caption blocks ---------- */
         const capRoot = q("#caption");
@@ -255,17 +283,21 @@
 
         /* ---------- initial states ---------- */
         gsap.set("#dot", { x: 44, y: 360, scale: 0 });
+        gsap.set("#cam", { scale: 1.02 });
         tl.to("#dot", { scale: 1, duration: 0.45, ease: "back.out(2)" }, 0.15);
+        tl.to("#cam", { scale: 1, duration: 1.3, ease: "power2.out" }, 0.2);
 
         const TS = (i, sec) => S[i - 1] + sec;
 
         /* ================= BEAT 1 ================= */
         tl.fromTo("#k1", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.3 }, TS(1, 0.02));
-        tl.fromTo("#big1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, TS(1, 0.05));
+        tl.fromTo("#big1", { opacity: 0, y: 40, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, TS(1, 0.05));
         tl.to("#dot", { x: 84, y: 392, duration: 0.5, ease: "power2.inOut" }, TS(1, 0.05));
+        tl.to("#cam", { scale: 1.045, duration: 0.9, ease: "power2.inOut" }, TS(3, 0.4));
+        tl.to("#cam", { scale: 1, duration: 0.7, ease: "power2.inOut" }, TS(3, 2.35));
         const c1 = { v: 0 };
         tl.to(c1, { v: 3000, duration: 1.1, ease: "power2.out",
-          onUpdate: () => { q("#n1val").textContent = Math.round(c1.v).toLocaleString("en-US"); } }, TS(1, 0.18));
+          onUpdate: () => { odoSet(cols1, c1.v, 236); } }, TS(1, 0.18));
         tl.fromTo("#lab1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(1, 0.35));
         segs.forEach((seg, i) => {
           tl.fromTo(seg, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, TS(1, 3.55) + i * 0.035);
@@ -279,7 +311,7 @@
           backgroundColor: INK, duration: 0.8, ease: "power3.inOut", stagger: 0.012 }, TS(2, 0.08));
         tl.to("#dot", { x: 44, y: 662, duration: 0.45, ease: "power2.inOut" }, TS(2, 0.2));
         tl.fromTo("#lab2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(2, 0.25));
-        tl.fromTo("#chip", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(2, 0.4));
+        tl.fromTo("#chip", { opacity: 0, rotation: -6, y: -30 }, { opacity: 1, rotation: -2, y: 0, duration: 0.3, ease: "back.out(1.4)" }, TS(2, 0.4));
         tl.to("#chip", { y: 170, x: -100, duration: 0.5, ease: "power2.inOut" }, TS(2, 0.75));
         tl.to("#chipTxt", { opacity: 1, duration: 0.2 }, TS(2, 0.45));
 
@@ -297,10 +329,10 @@
         tl.fromTo("#pct", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, TS(3, 0.9));
         tl.fromTo("#labPct", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(3, 0.95));
         tl.to(["#ringSvg", "#pct", "#labPct", "#chip"], { opacity: 0, duration: 0.3 }, TS(3, 2.3));
-        tl.fromTo("#big2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35 }, TS(3, 2.45));
+        tl.fromTo("#big2", { opacity: 0, y: 40, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, TS(3, 2.45));
         const c2 = { v: 0 };
         tl.to(c2, { v: 330, duration: 0.9, ease: "power2.out",
-          onUpdate: () => { q("#n2val").textContent = Math.round(c2.v).toLocaleString("en-US"); } }, TS(3, 2.5));
+          onUpdate: () => { odoSet(cols2, c2.v, 236); } }, TS(3, 2.5));
         tl.fromTo("#lab3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(3, 2.7));
         tl.fromTo("#labIll", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(3, 2.8));
         tl.to("#dot", { x: 84, y: 488, opacity: 1, duration: 0.45, ease: "power2.inOut" }, TS(3, 2.45));
@@ -310,6 +342,7 @@
         tl.fromTo("#k4", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.3 }, TS(4, 0.15));
         tl.to("#dot", { x: 44, y: 188, duration: 0.45, ease: "power2.inOut" }, TS(4, 0.2));
         tl.to("#dot", { x: 44, y: 698, duration: 2.0, ease: "power1.inOut" }, TS(4, 0.9));
+        tl.fromTo("#bridge4", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 1.1, ease: "power3.out" }, TS(4, 0.55));
 
         /* ================= BEAT 5 ================= */
         tl.fromTo("#labEPF", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(5, 0.1));
@@ -317,6 +350,8 @@
         tl.fromTo("#labPRS", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(5, 0.4));
         tl.fromTo("#barPRS", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.65, ease: "power3.out" }, TS(5, 0.42));
         tl.fromTo("#lab5r", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(5, 0.6));
+        tl.to("#bridge4", { opacity: 0, duration: 0.25 }, TS(5, 0.02));
+        tl.to("#cam", { scale: 1.028, duration: 1.4, ease: "power1.inOut" }, TS(5, 0.2));
 
         /* ================= BEAT 6 ================= */
         tl.to(["#barPRS", "#barEPF", "#labPRS", "#labEPF", "#lab5r"], { opacity: 0, y: -20, duration: 0.3 }, TS(6, 0.02));
@@ -340,7 +375,8 @@
         tl.fromTo("#axis8", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.out" }, TS(8, 0.06));
         tl.fromTo("#lab8", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(8, 0.12));
         tl.fromTo("#gate8", { scaleY: 0 }, { scaleY: 1, opacity: 1, duration: 0.55, ease: "power3.out" }, TS(8, 0.28));
-        tl.fromTo("#b55", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, TS(8, 0.42));
+        tl.fromTo("#b55", { opacity: 0, y: 60, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, TS(8, 0.42));
+        tl.to("#cam", { scale: 1.045, y: -8, duration: 0.8, ease: "power2.inOut" }, TS(8, 0.35));
         tl.fromTo("#lab55", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(8, 0.52));
         tl.to("#dot", { x: 76, y: 1113, scale: 1, duration: 0.4, ease: "power2.out" }, TS(8, 0.3));
         tl.to("#dot", { x: 762, duration: 0.7, ease: "power2.inOut" }, TS(8, 0.55));
@@ -353,10 +389,16 @@
         tl.to("#gridG", { stroke: PAPER, opacity: 0.16, duration: 0.55 }, TS(9, 0.05));
         tl.to([".hdr"], { color: PAPER, duration: 0.55 }, TS(9, 0.05));
         tl.to("#dot", { x: 44, y: 190, duration: 0.45 }, TS(9, 0.15));
-        tl.fromTo("#k9", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3 }, TS(9, 0.28));
+        tl.to("#cam", { scale: 1, y: 0, duration: 0.7, ease: "power2.inOut" }, TS(9, 0.05));
+        tl.fromTo("#big9", { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, TS(9, 0.3));
+        tl.fromTo("#strike9", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, TS(9, 0.78));
+        tl.to(["#big9", "#strike9"], { scale: 0.3, opacity: 0, transformOrigin: "0% 0%", duration: 0.5, ease: "power3.in" }, TS(9, 1.6));
+        tl.fromTo("#k9", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3 }, TS(9, 2.05));
 
         /* ================= BEAT 10 ================= */
         tl.fromTo("#axis10", { scaleX: 0 }, { scaleX: 1, opacity: 0.8, duration: 0.5 }, TS(10, 0.02));
+        tl.fromTo("#masaBig", { opacity: 0, x: -30 }, { opacity: 0.1, x: 20, duration: 6.5, ease: "none" }, TS(10, 0.05));
+        tl.to("#cam", { scale: 1.035, duration: 2.6, ease: "power1.inOut" }, TS(10, 0.1));
         tl.fromTo(["#yr25", "#yr55"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(10, 0.1));
         const RIDE = 2.6;
         tl.to("#curveA", { strokeDashoffset: 0, duration: RIDE, ease: "power1.inOut" }, TS(10, 0.12));
@@ -371,11 +413,13 @@
         tl.fromTo("#labAwal", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(11, 0.12));
         tl.fromTo("#labB", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(11, 0.25));
         tl.to("#areaFill", { opacity: 0.9, duration: 0.45 }, TS(11, 0.4));
-        tl.fromTo("#gapWord", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, TS(11, 0.5));
+        tl.fromTo("#gapWord", { opacity: 0, scale: 0.8, rotation: -7 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(1.8)" }, TS(11, 0.5));
         tl.to("#dotB", { opacity: 0.9, duration: 0.3 }, TS(11, 1.0));
 
         /* ================= BEAT 12 ================= */
         tl.to(["#curveSvg", "#labAwal", "#labB", "#gapWord", "#k9"], { opacity: 0.18, duration: 0.4 }, TS(12, 0.02));
+        tl.to("#masaBig", { opacity: 0, duration: 0.4 }, TS(12, 0.02));
+        tl.to("#cam", { scale: 1, duration: 0.8, ease: "power2.inOut" }, TS(12, 0.03));
         tl.fromTo("#labQ", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3 }, TS(12, 0.05));
         tl.fromTo("#bigQ", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, TS(12, 0.1));
         tl.fromTo("#blankLine", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, TS(12, 0.2));
@@ -385,7 +429,8 @@
 
         /* ================= BEAT 13 ================= */
         tl.to(["#curveSvg", "#bigQ", "#blankLine", "#labQ", "#cursor", "#gapWord", "#labAwal", "#labB"], { opacity: 0, duration: 0.4 }, TS(13, 0.02));
-        tl.fromTo("#endPRS", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, TS(13, 0.06));
+        tl.fromTo("#endPRS", { opacity: 0, y: 30, rotation: -4 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "power3.out" }, TS(13, 0.06));
+        tl.to("#cam", { scale: 1.02, duration: 1.2, ease: "power1.out" }, TS(13, 0.03));
         tl.fromTo("#endRule", { scaleX: 0 }, { scaleX: 1, opacity: 1, duration: 0.4 }, TS(13, 0.16));
         tl.fromTo("#endBrand", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, TS(13, 0.2));
         tl.fromTo(["#endL1", "#endL2", "#endL3"], { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.08 }, TS(13, 0.3));

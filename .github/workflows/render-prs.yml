@@ -22,7 +22,59 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  vo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        beats: ["1 2 3", "4 5 6", "7 8 9", "10 11 12 13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-f5-${{ runner.os }}-v1
+
+      - name: Decrypt reference voice clip
+        env:
+          VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref.flac.enc -out /tmp/ref.flac -pass env:VOICE_REF_KEY
+          ls -l /tmp/ref.flac
+
+      - name: Install F5-TTS
+        run: |
+          python -m pip install --upgrade pip
+          pip install f5-tts==1.2.0
+
+      - name: Ensure ffmpeg (pydub needs ffprobe)
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Generate cloned voice beats (speaker clone, F5-TTS)
+        env:
+          VO_SCENES: prs/scenes.json
+          VO_DIR: prs/assets
+          REF_AUDIO: /tmp/ref.flac
+          REF_TEXT: ""
+          BEATS: ${{ matrix.beats }}
+        run: python scripts/make_vo_f5.py
+
+      - name: Upload wav chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: vo-${{ strategy.job-index }}
+          path: prs/assets/vo*.wav
+          if-no-files-found: error
+
   render:
+    needs: vo
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -39,40 +91,12 @@ jobs:
       - name: Install Hyperframes CLI
         run: npm install -g hyperframes@0.10.65
 
-      - name: Cache pip
-        uses: actions/cache@v4
+      - name: Download wav chunks
+        uses: actions/download-artifact@v4
         with:
-          path: ~/.cache/pip
-          key: pip-ml-${{ runner.os }}-v1
-
-      - name: Cache Hugging Face models
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: hf-mesolitica-tts-v1
-
-      - name: Cache voiceover WAVs (keyed on scenes + TTS script + build)
-        id: vo-cache
-        uses: actions/cache@v4
-        with:
-          path: prs/assets/vo*.wav
-          key: vo-prs-${{ hashFiles('prs/scenes.json', 'scripts/make_vo.py', 'prs/build.py') }}
-
-      - name: Install TTS dependencies
-        if: steps.vo-cache.outputs.cache-hit != 'true'
-        run: |
-          python -m pip install --upgrade pip
-          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install transformers soundfile huggingface_hub librosa matplotlib einops einx vector_quantize_pytorch tqdm wandb loguru pyyaml tensorboard
-          pip install git+https://github.com/mesolitica/DistilCodec
-
-      - name: Generate voiceover (Malaysian-TTS-0.6B-v1)
-        if: steps.vo-cache.outputs.cache-hit != 'true'
-        env:
-          VO_SPEAKER: husein
-          VO_SCENES: prs/scenes.json
-          VO_DIR: prs/assets
-        run: python scripts/make_vo.py
+          pattern: vo-*
+          path: prs/assets
+          merge-multiple: true
 
       - name: Build 56s composition (real VO durations)
         run: python prs/build.py

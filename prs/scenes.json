@@ -1,15 +1,44 @@
 [
-  {"text": "Kalau kau bayar cukai, caruman PRS beri pelepasan sampai tiga ribu ringgit setahun.", "speak": "Kalau kau bayar cukai, caruman Pi Ar Es beri pelepasan sampai tiga ribu ringgit setahun."},
-  {"text": "Bukan rebat. Dia tolak pendapatan bercukai kau."},
-  {"text": "Di kadar sebelas peratus, kau boleh jimat anggaran tiga ratus tiga puluh ringgit."},
-  {"text": "Tapi PRS bukan sekadar potongan cukai.", "speak": "Tapi Pi Ar Es bukan sekadar potongan cukai."},
-  {"text": "Ini skim persaraan sukarela, tambahan kepada EPF.", "speak": "Ini skim persaraan sukarela, tambahan kepada I Pi Ef."},
-  {"text": "Kau pilih berapa nak masuk, dan dana mana."},
-  {"text": "Dana dilaburkan. Ada risiko, pulangan tak dijamin."},
-  {"text": "Dan sebelum lima puluh lima, pengeluaran awal kena cukai."},
-  {"text": "Tapi cerita sebenarnya bukan pasal cukai."},
-  {"text": "Pasal masa. Setiap ringgit ada lebih banyak tahun untuk bekerja."},
-  {"text": "Mula awal, jurangnya boleh jadi besar."},
-  {"text": "Jadi jangan tunggu cukup. Tanya: berapa kau nak ada masa berhenti?"},
-  {"text": "Edukasi sahaja, bukan nasihat pelaburan."}
+  {
+    "text": "Kalau kau bayar cukai, caruman PRS beri pelepasan sampai tiga ribu ringgit setahun.",
+    "speak": "Kalau kau bayar cukai, caruman P R S beri pelepasan sampai tiga ribu ringgit setahun."
+  },
+  {
+    "text": "Bukan rebat. Dia tolak pendapatan bercukai kau."
+  },
+  {
+    "text": "Di kadar sebelas peratus, kau boleh jimat anggaran tiga ratus tiga puluh ringgit."
+  },
+  {
+    "text": "Tapi PRS bukan sekadar potongan cukai.",
+    "speak": "Tapi P R S bukan sekadar potongan cukai."
+  },
+  {
+    "text": "Ini skim persaraan sukarela, tambahan kepada KWSP.",
+    "speak": "Ini skim persaraan sukarela, tambahan kepada K W S P."
+  },
+  {
+    "text": "Kau pilih berapa nak masuk, dan dana mana."
+  },
+  {
+    "text": "Dana dilaburkan. Ada risiko, pulangan tak dijamin."
+  },
+  {
+    "text": "Dan sebelum lima puluh lima, pengeluaran awal kena cukai."
+  },
+  {
+    "text": "Tapi cerita sebenarnya bukan pasal cukai."
+  },
+  {
+    "text": "Pasal masa. Setiap ringgit ada lebih banyak tahun untuk bekerja."
+  },
+  {
+    "text": "Mula awal, jurangnya boleh jadi besar."
+  },
+  {
+    "text": "Jadi jangan tunggu cukup. Tanya: berapa kau nak ada masa berhenti?"
+  },
+  {
+    "text": "Edukasi sahaja, bukan nasihat pelaburan."
+  }
 ]
