@@ -45,14 +45,13 @@ jobs:
 
       - name: Generate cloned voice (Malaysian-F5-TTS-v3, zero-shot)
         env:
-          REF_TEXT: "Now ni suara aku. Tak tahu lah, clear ke tak. So make sure kau kena take note apa suara aku ni macam mana."
           GEN_TEXT: ${{ inputs.gen_text }}
         run: |
           f5-tts_infer-cli \
             --model F5TTS_v1_Base \
             --ckpt_file "hf://mesolitica/Malaysian-F5-TTS-v3/checkpoints/model_220000.pt" \
             --ref_audio /tmp/ref.flac \
-            --ref_text "$REF_TEXT" \
+            --ref_text "" \
             --gen_text "$GEN_TEXT" \
             --output_dir out \
             --output_file voice_clone_test.wav \
@@ -67,12 +66,22 @@ jobs:
             -c:a pcm_s16le out/voice_clone_final.wav
           ls -lh out
 
-      - name: Upload clone WAV to Google Drive
+      - name: Upload raw clone WAV to Google Drive
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: out/voice_clone_test.wav
+          FILE_NAME: voice_clone_fullref_raw.wav
+        run: python3 scripts/upload_to_drive.py
+
+      - name: Upload polished clone WAV to Google Drive
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
           FILE_PATH: out/voice_clone_final.wav
-          FILE_NAME: voice_clone_test_hakim_processed.wav
+          FILE_NAME: voice_clone_fullref_processed.wav
         run: python3 scripts/upload_to_drive.py
