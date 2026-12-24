@@ -17,7 +17,7 @@ import re
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOTAL = 58.0
+TOTAL = 46.8
 
 
 def audio_durations(audio_dir, n):
@@ -59,7 +59,7 @@ def main():
     if len(durs) != n:
         raise SystemExit("duration count != scene count")
     tail = (TOTAL - sum(durs)) / n
-    if tail < 0.12:
+    if tail < 0.05:
         raise SystemExit(f"voiceover too long: {sum(durs):.2f}s for {TOTAL}s total (tail {tail:.2f}s)")
 
     S, t = [], 0.0
