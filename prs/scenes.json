@@ -1,44 +1,117 @@
 [
   {
     "text": "Kalau kau bayar cukai, caruman PRS beri pelepasan sampai tiga ribu ringgit setahun.",
-    "speak": "Kalau kau bayar cukai, caruman P R S beri pelepasan sampai tiga ribu ringgit setahun."
+    "speak": "Kalau kau bayar cukai, caruman P R S beri pelepasan sampai tiga ribu ringgit setahun.",
+    "em": [
+      5,
+      9,
+      10
+    ],
+    "tail": 0.8
   },
   {
-    "text": "Bukan rebat. Dia tolak pendapatan bercukai kau."
+    "text": "Bukan rebat. Dia tolak pendapatan bercukai kau.",
+    "em": [
+      0,
+      3
+    ],
+    "tail": 0.6
   },
   {
-    "text": "Di kadar sebelas peratus, kau boleh jimat anggaran tiga ratus tiga puluh ringgit."
+    "text": "Di kadar sebelas peratus, kau boleh jimat anggaran tiga ratus tiga puluh ringgit.",
+    "em": [
+      2,
+      10,
+      11
+    ],
+    "tail": 1.8
   },
   {
     "text": "Tapi PRS bukan sekadar potongan cukai.",
-    "speak": "Tapi P R S bukan sekadar potongan cukai."
+    "speak": "Tapi P R S bukan sekadar potongan cukai.",
+    "em": [
+      1,
+      2
+    ],
+    "tail": 0.6
   },
   {
     "text": "Ini skim persaraan sukarela, tambahan kepada KWSP.",
-    "speak": "Ini skim persaraan sukarela, tambahan kepada K W S P."
+    "speak": "Ini skim persaraan sukarela, tambahan kepada K W S P.",
+    "em": [
+      2,
+      6
+    ],
+    "tail": 0.7
   },
   {
-    "text": "Kau pilih berapa nak masuk, dan dana mana."
+    "text": "Kau pilih berapa nak masuk, dan dana mana.",
+    "em": [
+      1,
+      6
+    ],
+    "tail": 0.6
   },
   {
-    "text": "Dana dilaburkan. Ada risiko, pulangan tak dijamin."
+    "text": "Dana dilaburkan. Ada risiko, pulangan tak dijamin.",
+    "em": [
+      3,
+      5,
+      6
+    ],
+    "tail": 0.7
   },
   {
-    "text": "Dan sebelum lima puluh lima, pengeluaran awal kena cukai."
+    "text": "Dan sebelum lima puluh lima, pengeluaran awal kena cukai.",
+    "em": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "tail": 1.3
   },
   {
-    "text": "Tapi cerita sebenarnya bukan pasal cukai."
+    "text": "Tapi cerita sebenarnya bukan pasal cukai.",
+    "em": [
+      1,
+      3,
+      5
+    ],
+    "tail": 1.2
   },
   {
-    "text": "Pasal masa. Setiap ringgit ada lebih banyak tahun untuk bekerja."
+    "text": "Pasal masa. Setiap ringgit ada lebih banyak tahun untuk bekerja.",
+    "em": [
+      1,
+      3,
+      7
+    ],
+    "tail": 0.7
   },
   {
-    "text": "Mula awal, jurangnya boleh jadi besar."
+    "text": "Mula awal, jurangnya boleh jadi besar.",
+    "em": [
+      1,
+      2,
+      5
+    ],
+    "tail": 1.6
   },
   {
-    "text": "Jadi jangan tunggu cukup. Tanya: berapa kau nak ada masa berhenti?"
+    "text": "Jadi jangan tunggu cukup. Tanya: berapa kau nak ada masa berhenti?",
+    "em": [
+      3,
+      9,
+      10
+    ],
+    "tail": 1.3
   },
   {
-    "text": "Edukasi sahaja, bukan nasihat pelaburan."
+    "text": "Edukasi sahaja, bukan nasihat pelaburan.",
+    "em": [
+      2
+    ],
+    "tail": 2.0
   }
 ]

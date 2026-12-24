@@ -17,7 +17,7 @@ import re
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOTAL = 46.8
+TOTAL = 58.0
 
 
 def audio_durations(audio_dir, n):
@@ -31,13 +31,14 @@ def audio_durations(audio_dir, n):
     return durs
 
 
-def word_timings(text, dur):
+def word_timings(text, dur, em=()):
     words = text.split()
     weights = [max(len(re.sub(r"[^\w]", "", w)), 1) + 0.6 for w in words]
     total = sum(weights)
     out, acc = [], 0.0
-    for w, wt in zip(words, weights):
-        out.append({"w": w, "ws": round(dur * acc / total, 3), "wd": round(dur * wt / total, 3)})
+    for j, (w, wt) in enumerate(zip(words, weights)):
+        out.append({"w": w, "ws": round(dur * acc / total, 3), "wd": round(dur * wt / total, 3),
+                    "em": j in em})
         acc += wt
     return out
 
@@ -58,20 +59,22 @@ def main():
             else audio_durations(args.audio_dir, n))
     if len(durs) != n:
         raise SystemExit("duration count != scene count")
-    tail = (TOTAL - sum(durs)) / n
-    if tail < 0.05:
-        raise SystemExit(f"voiceover too long: {sum(durs):.2f}s for {TOTAL}s total (tail {tail:.2f}s)")
+    rem = TOTAL - sum(durs)
+    wts = [float(sc.get("tail", 1.0)) for sc in scenes]
+    tails = [rem * w / sum(wts) for w in wts]
+    if min(tails) < 0.10:
+        raise SystemExit(f"voiceover too long: {sum(durs):.2f}s for {TOTAL}s total (min tail {min(tails):.2f}s)")
 
     S, t = [], 0.0
-    for d in durs:
+    for d, tl_ in zip(durs, tails):
         S.append(round(t, 3))
-        t += d + tail
+        t += d + tl_
     beats = []
     audio_tags = []
     for i, sc in enumerate(scenes, start=1):
         beats.append({
-            "s": S[i - 1], "L": round(durs[i - 1] + tail, 3), "dur": round(durs[i - 1], 3),
-            "words": word_timings(sc["text"].strip(), durs[i - 1]),
+            "s": S[i - 1], "L": round(durs[i - 1] + tails[i - 1], 3), "dur": round(durs[i - 1], 3),
+            "words": word_timings(sc["text"].strip(), durs[i - 1], set(sc.get("em", []))),
         })
         if not args.no_audio:
             audio_tags.append(
@@ -86,7 +89,7 @@ def main():
     doc = doc.replace("<!--AUDIO-->", "\n".join(audio_tags))
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(doc)
-    print(f"wrote {args.out}: total {TOTAL:.2f}s, {n} beats, tail {tail:.2f}s, "
+    print(f"wrote {args.out}: total {TOTAL:.2f}s, {n} beats, tails {min(tails):.2f}-{max(tails):.2f}s, "
           f"VO {sum(durs):.2f}s, audio={'no' if args.no_audio else 'yes'}")
 
 
