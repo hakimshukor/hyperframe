@@ -82,6 +82,7 @@ def main():
     timing = json.dumps({"total": TOTAL, "beats": beats}, ensure_ascii=False, separators=(",", ":"))
     tpl = open(args.template, encoding="utf-8").read()
     doc = tpl.replace("/*__TIMING__*/null", timing)
+    doc = doc.replace('data-duration="56.00"', f'data-duration="{TOTAL:.2f}"')
     doc = doc.replace("<!--AUDIO-->", "\n".join(audio_tags))
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(doc)
