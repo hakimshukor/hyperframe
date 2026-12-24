@@ -201,14 +201,26 @@
             const place = nDigits - 1 - pos;
             const c = document.createElement("span"); c.className = "odc";
             const t = document.createElement("span"); t.className = "odt";
-            for (let d = 0; d < 10; d++) { const dd = document.createElement("div"); dd.textContent = d; t.appendChild(dd); }
+            for (let d = 0; d < 11; d++) { const dd = document.createElement("div"); dd.textContent = d % 10; t.appendChild(dd); }
             c.appendChild(t); el.appendChild(c); cols.push({ t: t, place: place });
             if (pos === commaAfter) { const cm = document.createElement("span"); cm.textContent = ","; cm.style.cssText = "display:inline-block;width:.32em;text-align:left;vertical-align:bottom"; el.appendChild(cm); }
           }
           return cols;
         }
         function odoSet(cols, v, emPx) {
-          cols.forEach(function (c) { var f = (v / Math.pow(10, c.place)) % 10; c.t.style.transform = "translateY(" + (-f * emPx) + "px)"; });
+          cols.forEach(function (c) {
+            var coord;
+            if (c.place === 0) {
+              coord = v % 10;                       // units roll continuously
+            } else {
+              var p10 = Math.pow(10, c.place);
+              var digit = Math.floor(v / p10) % 10;
+              var lower = v % p10;
+              var t = Math.max(0, (lower / p10 - 0.9) / 0.1);   // mechanical carry in last 10% only
+              coord = digit + t;
+            }
+            c.t.style.transform = "translateY(" + (-coord * emPx) + "px)";
+          });
         }
         const cols1 = buildOdo(q("#n1val"), 4, 0);
         const cols2 = buildOdo(q("#n2val"), 3, -1);
@@ -308,7 +320,7 @@
         tl.to("#cam", { scale: 1.045, duration: 0.9, ease: "power2.inOut" }, TS(3, 0.4));
         tl.to("#cam", { scale: 1, duration: 0.7, ease: "power2.inOut" }, TS(3, 2.35));
         const c1 = { v: 0 };
-        tl.to(c1, { v: 3000, duration: 1.1, ease: "power2.out",
+        tl.to(c1, { v: 3000, duration: 1.6, ease: "power3.out",
           onUpdate: () => { odoSet(cols1, c1.v, 236); } }, TS(1, 0.18));
         tl.fromTo("#lab1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(1, 0.35));
         segs.forEach((seg, i) => {
@@ -332,12 +344,13 @@
         tl.to("#dot", { opacity: 0, duration: 0.2 }, TS(3, 0.05));
         tl.to("#segs", { opacity: 0, duration: 0.3 }, TS(3, 0.05));
         tl.to("#lab2", { opacity: 0, duration: 0.25 }, TS(3, 0.05));
-        tl.to("#chip", { x: -550, y: -10, width: 240, height: 240, borderRadius: "50%",
+        tl.to("#chip", { x: -550, y: 160, width: 240, height: 240, borderRadius: "50%",
           backgroundColor: "rgba(0,0,0,0)", borderWidth: 20, borderStyle: "solid", borderColor: LIME,
           duration: 0.65, ease: "power3.inOut" }, TS(3, 0.05));
-        tl.to("#chip", { opacity: 0, duration: 0.3 }, TS(3, 0.72));
-        tl.to("#ringSvg", { opacity: 1, duration: 0.2 }, TS(3, 0.72));
-        tl.to("#ringArc", { strokeDashoffset: RING_C * (1 - 0.11), duration: 0.55, ease: "power2.out" }, TS(3, 0.78));
+        tl.to("#chip", { borderColor: INK, duration: 0.22, ease: "power1.inOut" }, TS(3, 0.5));
+        tl.to("#chip", { opacity: 0, duration: 0.28 }, TS(3, 0.70));
+        tl.to("#ringSvg", { opacity: 1, duration: 0.2 }, TS(3, 0.70));
+        tl.to("#ringArc", { strokeDashoffset: RING_C * (1 - 0.11), duration: 0.55, ease: "power2.out" }, TS(3, 0.72));
         tl.fromTo("#pct", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, TS(3, 0.9));
         tl.fromTo("#labPct", { opacity: 0 }, { opacity: 1, duration: 0.3 }, TS(3, 0.95));
         tl.to(["#ringSvg", "#pct", "#labPct", "#chip"], { opacity: 0, duration: 0.3 }, TS(3, 2.3));
