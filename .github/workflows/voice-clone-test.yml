@@ -45,7 +45,7 @@ jobs:
 
       - name: Generate cloned voice (Malaysian-F5-TTS-v3, zero-shot)
         env:
-          REF_TEXT: "And then kau try generate, guna F5-TTS lah. Untuk suara aku. So kalau clear cakap clear, kalau tak clear aku boleh record lagi sekali."
+          REF_TEXT: "Now ni suara aku. Tak tahu lah, clear ke tak. So make sure kau kena take note apa suara aku ni macam mana."
           GEN_TEXT: ${{ inputs.gen_text }}
         run: |
           f5-tts_infer-cli \
