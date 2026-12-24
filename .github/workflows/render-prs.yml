@@ -99,6 +99,9 @@ jobs:
       - name: Install Hyperframes CLI
         run: npm install -g hyperframes@0.10.65
 
+      - name: Ensure ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       - name: Download wav chunks
         uses: actions/download-artifact@v4
         with:
@@ -117,9 +120,6 @@ jobs:
       - name: Lint composition (advisory)
         continue-on-error: true
         run: cd prs && npx --yes hyperframes lint --verbose
-
-      - name: Ensure ffmpeg
-        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - name: Render preview 720p30
         if: inputs.mode == 'preview720p30'
