@@ -113,6 +113,8 @@ jobs:
           run-id: ${{ inputs.vo_run_id || github.run_id }}
 
       - name: Post voiceover (trim lead-in, cut internal silences, tempo +20%, energy EQ/compressor)
+        env:
+          TEMPO: "1.2"
         run: python scripts/post_vo.py nanti/assets
 
       - name: Build composition (real VO durations)

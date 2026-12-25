@@ -108,11 +108,18 @@
         <div id="lbl40" class="h tlbl" style="left:414px;width:64px;text-align:center">40</div>
         <div id="lbl55" class="h tlbl" style="right:72px">55</div>
         <div id="labYear" class="h" style="position:absolute;left:0;top:0;font-size:62px;font-weight:900;letter-spacing:-0.02em;color:#111111;z-index:8;opacity:0">30</div>
+        <div id="umurL" class="h lab" style="left:72px;top:1088px">UMUR</div>
+        <div id="tick31" class="h tk" style="left:107px"></div>
+        <div id="tick33" class="h tk" style="left:182px"></div>
+        <div id="tick36" class="h tk" style="left:295px"></div>
+        <div id="lb31" class="h tlbl" style="left:91px;width:36px;text-align:center;font-size:26px">31</div>
+        <div id="lb33" class="h tlbl" style="left:166px;width:36px;text-align:center;font-size:26px">33</div>
+        <div id="lb36" class="h tlbl" style="left:279px;width:36px;text-align:center;font-size:26px">36</div>
 
         <!-- beat 2-3 : salary bar + weight chips -->
         <div id="barGaji" class="h" style="position:absolute;left:72px;top:250px;width:560px;height:46px;background:#111111;transform-origin:left center;z-index:6"></div>
         <div id="labGajiL" class="h lab" style="left:72px;top:200px">GAJI SAMA</div>
-        <div id="labGajiR" class="h lab" style="left:352px;top:200px;width:280px;text-align:right;font-size:26px;letter-spacing:0.08em">RM500 / BULAN</div>
+        <div id="labGajiR" class="h lab" style="left:352px;top:200px;width:280px;text-align:right;font-size:28px;letter-spacing:0.05em">RM500 / BULAN</div>
         <div id="chipNaik" class="h chip lime" style="left:660px;top:246px;width:190px;font-size:28px">GAJI NAIK</div>
         <div id="stack" style="position:absolute;left:0;top:0;width:0;height:0;z-index:10">
           <div id="chipN" class="h chip ink" style="left:371px;top:1056px;width:150px">NANTI</div>
@@ -375,10 +382,16 @@
         /* ================= BEAT 1 : hook ================= */
         tl.set(dotA, { opacity: 1 }, 0);
         tl.to("#cam", { scale: 1, duration: 1.8, ease: "power1.out" }, TS(1, 0.1));
+        tl.fromTo("#umurL", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(1, 0.12));
+        tl.fromTo("#labYear", { opacity: 0 }, { opacity: 1, duration: 0.22 }, TS(1, 0.18));
         tl.to(stR, { x: xOf(40), duration: Math.max(0.4, TS(1, 2.25) - TS(1, 0.1)), ease: "power1.inOut",
           onUpdate: () => {
             renderAxis(0, (stR.x - X0) / (X1 - X0));
             setDot(dotA, stR.x, bendY(stR.x, 0));
+            const ly = q("#labYear");
+            const frac = (stR.x - X0) / (xOf(40) - X0);
+            ly.textContent = String(Math.round(30 + frac * 10));
+            gsap.set(ly, { x: stR.x + 22, y: bendY(stR.x, 0) - 82 });
           } }, TS(1, 0.1));
         stAxis.reveal = (xOf(40) - X0) / (X1 - X0);
         tl.fromTo("#nantiWord", { opacity: 0, y: -120, scale: 1.28, clipPath: "inset(0% 0% 100% 0%)" },
@@ -389,6 +402,7 @@
         tl.fromTo("#rip1", { scale: 0.3, opacity: 0.9 }, { scale: 3.4, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, TS(1, 2.86));
 
         /* ================= BEAT 2 : two people ================= */
+        tl.to(["#labYear", "#umurL"], { opacity: 0, duration: 0.2 }, TS(2, 0.02));
         tl.to("#pin1", { scaleY: 0, duration: 0.2, ease: "power2.in" }, TS(2, 0.04));
         tl.to("#nantiWord", { scale: 0.17, x: -74, y: 244, opacity: 0, duration: 0.46, ease: "power3.inOut" }, TS(2, 0.2));
         tl.fromTo("#chipN", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.8)" }, TS(2, 0.56));
@@ -417,10 +431,13 @@
         tl.to(stW, { depth: 0, duration: 0.5, ease: "power2.out", onUpdate: updW }, TS(4, 0.02));
         tl.to("#stack", { y: 0, duration: 0.5, ease: "power2.out" }, TS(4, 0.02));
         tl.to(["#tick40", "#lbl40"], { opacity: 1, duration: 0.25 }, TS(4, 0.06));
-        tl.to("#chipN", { opacity: 0, y: -16, scale: 0.85, duration: 0.28, ease: "power2.in" }, TS(4, 0.26));
+        tl.to("#chipN", { opacity: 0, y: -16, scale: 0.85, duration: 0.2, ease: "power2.in" }, TS(4, 0.04));
         tl.fromTo("#labYear", { opacity: 0 }, { opacity: 1, duration: 0.22 }, TS(4, 0.32));
-        stA.age = 30; updA();
-        tl.to(stA, { age: 36, duration: Math.max(0.5, TS(4, 2.35) - TS(4, 0.32)), ease: "power1.inOut", onUpdate: updA }, TS(4, 0.32));
+        tl.fromTo(stA, { age: 30 }, { age: 36, duration: Math.max(0.5, TS(4, 2.35) - TS(4, 0.32)), ease: "power1.inOut", onUpdate: updA }, TS(4, 0.32));
+        [["#tick31", "#lb31", 0.9], ["#tick33", "#lb33", 1.34], ["#tick36", "#lb36", 2.36]].forEach((tk) => {
+          tl.fromTo(tk[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.2, ease: "back.out(2)" }, TS(4, tk[2]));
+          tl.fromTo(tk[1], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2 }, TS(4, tk[2]));
+        });
         tl.to("#labYear", { opacity: 0, duration: 0.2 }, TS(4, 2.38));
         tl.to("#cam", { scale: 1.02, duration: 2.0, ease: "power1.inOut" }, TS(4, 0.4));
 
@@ -437,7 +454,7 @@
         tl.to("#chipN", { scale: 1, duration: 0.2 }, TS(5, 2.2));
 
         /* ================= BEAT 6 : ten empty years ================= */
-        tl.to(["#tick30", "#lbl30", "#tick40", "#lbl40"], { opacity: 0, duration: 0.25 }, TS(6, 0.06));
+        tl.to(["#tick30", "#lbl30", "#tick40", "#lbl40", "#tick31", "#tick33", "#tick36", "#lb31", "#lb33", "#lb36"], { opacity: 0, duration: 0.25 }, TS(6, 0.06));
         tl.fromTo("#block10y", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" },
           { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out" }, TS(6, 0.14));
         tl.to(dotB, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1 }, TS(6, 0.5));
@@ -445,14 +462,13 @@
         /* ================= BEAT 7 : two curves ================= */
         tl.to(["#block10y", "#chipN", "#barGaji", "#labGajiL", "#labGajiR", "#chipNaik"], { opacity: 0, duration: 0.26 }, TS(7, 0.02));
         tl.to("#cam", { scale: 1.0, duration: 0.8, ease: "power2.inOut" }, TS(7, 0.05));
-        stA.age = 37.5; stB.age = 40; updRide(); stRide.t = 0;
-        updA(); updB();
-        tl.to(stRide, { t: 1, duration: 2.6, ease: "power1.inOut", onUpdate: updRide }, TS(7, 0.15));
+        tl.fromTo(stA, { age: 37.5 }, { age: 55, duration: 2.6, ease: "power1.inOut", onUpdate: updA }, TS(7, 0.15));
+        tl.fromTo(stB, { age: 40 }, { age: 55, duration: 2.6, ease: "power1.inOut", onUpdate: updB }, TS(7, 0.15));
         tl.fromTo("#plateJ", { opacity: 0, scale: 0.7, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.38, ease: "back.out(1.8)" }, TS(7, 2.05));
         tl.to("#cam", { scale: 1.02, duration: 2.6, ease: "power1.inOut" }, TS(7, 0.15));
 
         /* ================= BEAT 8 : payoff ================= */
-        tl.to(["#plotSvg", "#axisSvg", "#tick30", "#tick40", "#tick55", "#lbl30", "#lbl40", "#lbl55", "#plateJ", "#dotA", "#dotB"],
+        tl.to(["#plotSvg", "#axisSvg", "#tick30", "#tick40", "#tick55", "#tick31", "#tick33", "#tick36", "#lbl30", "#lbl40", "#lbl55", "#lb31", "#lb33", "#lb36", "#plateJ", "#dotA", "#dotB"],
           { opacity: 0.08, duration: 0.35 }, TS(8, 0.02));
         tl.fromTo("#labA8", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.24 }, TS(8, 0.06));
         tl.fromTo("#rowA8", { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.out" }, TS(8, 0.06));
@@ -475,7 +491,7 @@
         tl.to(["#ruleTop", "#ruleBottom"], { stroke: PAPER, duration: 0.16 }, TS(9, 0.42));
         tl.to("#gridG", { stroke: PAPER, opacity: 0.14, duration: 0.16 }, TS(9, 0.42));
         tl.to(qa(".hdr"), { color: PAPER, duration: 0.16 }, TS(9, 0.42));
-        tl.to(["#plotSvg", "#axisSvg", "#tick30", "#tick40", "#tick55", "#lbl30", "#lbl40", "#lbl55", "#plateJ", "#dotA",
+        tl.to(["#plotSvg", "#axisSvg", "#tick30", "#tick40", "#tick55", "#tick31", "#tick33", "#tick36", "#lbl30", "#lbl40", "#lbl55", "#lb31", "#lb33", "#lb36", "#plateJ", "#dotA",
                "#labA8", "#labB8", "#rowA8", "#rowB8", "#labC8", "#gapPlate", "#rowG8", "#labG8", "#barGaji", "#labGajiL", "#labGajiR", "#chipNaik", "#chipN"],
           { opacity: 0, duration: 0.26 }, TS(9, 0.0));
         tl.to("#cam", { scale: 1.02, x: 0, y: 0, duration: 0.7, ease: "power2.inOut" }, TS(9, 0.05));
