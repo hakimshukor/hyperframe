@@ -13,3 +13,8 @@ prs/renders/
 prs/.hyperframes/
 prs/assets/vo*.wav
 prs/__pycache__/
+voice/clean_raw.flac
+nanti/renders/
+nanti/.hyperframes/
+nanti/assets/vo*.wav
+nanti/__pycache__/

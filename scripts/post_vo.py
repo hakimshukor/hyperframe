@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
 """Post-process per-beat voiceover WAVs.
 
-1. Trim F5-TTS lead-in silence (keep 0.06s).
+1. Trim F5-TTS lead-in silence (keep 0.05s).
 2. Compress internal + trailing silences longer than MIN_GAP (keep KEEP).
-   Short gaps between words are untouched, so delivery stays natural but
-   dead air (F5 pauses) is removed -> tighter, faster narration.
-3. ffmpeg atempo (pitch-preserving), presence EQ, low-mid cut, compressor
-   + makeup gain for an energetic voice.
+3. Denoise (afftdn), high-pass 110Hz, presence EQ +2.5dB @3.2k, low-mid cut -2dB
+   @160Hz, compressor + makeup gain. Optional tempo (TEMPO, default 1.0).
+4. QA: print noise floor (10th percentile of 20ms RMS, dBFS); flag > QA_FLOOR.
 
-Usage: python scripts/post_vo.py <dir>   (TEMPO env, default 1.2)
+Usage: python scripts/post_vo.py <dir>
 """
 import array
 import glob
+import math
 import os
 import subprocess
 import sys
 import wave
 
-THRESH = 328          # ~-40 dBFS in int16
-MIN_GAP = 0.18        # only silences longer than this get compressed
-KEEP = 0.07           # kept from each long silence
-TEMPO = os.environ.get("TEMPO", "1.2")
+THRESH = 328          # ~-40 dBFS int16
+MIN_GAP = 0.16
+KEEP = 0.06
+TEMPO = os.environ.get("TEMPO", "1.0")
+NF = os.environ.get("DENOISE_NF", "-38")
+NR = os.environ.get("DENOISE_NR", "8")
+QA_FLOOR = float(os.environ.get("QA_FLOOR", "-42"))
 
 
 def read_wav(f):
@@ -37,14 +40,13 @@ def write_wav(f, params, a):
 def trim_lead(f):
     p, a = read_wav(f)
     sr = p.framerate
-    n = len(a)
     i = 0
-    while i < n and abs(a[i]) <= THRESH:
+    while i < len(a) and abs(a[i]) <= THRESH:
         i += 1
-    cut = max(0, i - int(0.06 * sr))
+    cut = max(0, i - int(0.05 * sr))
     if cut:
         write_wav(f, p, a[cut:])
-    return n / sr, (n - cut) / sr
+    return len(a) / sr, (len(a) - cut) / sr
 
 
 def cut_gaps(f):
@@ -54,8 +56,8 @@ def cut_gaps(f):
     keep_n = int(KEEP * sr)
     min_n = int(MIN_GAP * sr)
     out = array.array("h")
-    removed = 0
     cuts = 0
+    removed = 0
     i = 0
     while i < n:
         if abs(a[i]) <= THRESH:
@@ -74,26 +76,50 @@ def cut_gaps(f):
             out.append(a[i])
             i += 1
     write_wav(f, p, out)
-    return n / sr, len(out) / sr, cuts, removed / sr
+    return len(out) / sr, cuts, removed / sr
+
+
+def noise_floor(f):
+    p, a = read_wav(f)
+    sr = p.framerate
+    fl = int(0.02 * sr)
+    n = len(a) // fl
+    if n < 3:
+        return -90.0
+    rms = []
+    for k in range(n):
+        seg = a[k * fl:(k + 1) * fl]
+        s = 0
+        for v in seg:
+            s += v * v
+        rms.append(math.sqrt(s / fl) + 1e-9)
+    rms.sort()
+    return 20 * math.log10(max(rms[max(0, int(n * 0.1) - 1)], 1e-9))
 
 
 def main():
-    d = sys.argv[1] if len(sys.argv) > 1 else "prs/assets"
+    d = sys.argv[1] if len(sys.argv) > 1 else "nanti/assets"
     files = sorted(glob.glob(os.path.join(d, "vo*.wav")),
                    key=lambda p: int("".join(c for c in os.path.basename(p) if c.isdigit()) or 0))
-    chain = (f"atempo={TEMPO},highpass=f=85,"
-             "equalizer=f=3200:t=q:w=1.0:g=2.5,equalizer=f=160:t=q:w=1.0:g=-2,"
-             "acompressor=threshold=-20dB:ratio=3.5:attack=4:release=90:makeup=2")
+    parts = []
+    if TEMPO != "1.0":
+        parts.append(f"atempo={TEMPO}")
+    parts += ["highpass=f=110", f"afftdn=nf={NF}:nr={NR}",
+              "equalizer=f=3200:t=q:w=1.0:g=2.5", "equalizer=f=160:t=q:w=1.0:g=-2",
+              "acompressor=threshold=-20dB:ratio=3.5:attack=4:release=90:makeup=2"]
+    chain = ",".join(parts)
     for f in files:
-        a, b = trim_lead(f)
-        b1, c, cuts, rem = cut_gaps(f)
+        trim_lead(f)
+        cut_gaps(f)
         tmp = f + ".tmp.wav"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f, "-af", chain,
                         "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", tmp], check=True)
         os.replace(tmp, f)
         p, arr = read_wav(f)
         dur = len(arr) / float(p.framerate)
-        print(f"{os.path.basename(f)}: {a:.2f} lead {b:.2f} gaps {c:.2f} ({cuts} cuts -{rem:.2f}s) -> {dur:.2f}s", flush=True)
+        nf = noise_floor(f)
+        flag = "" if nf <= QA_FLOOR else "  <-- NOISY"
+        print(f"{os.path.basename(f)}: {dur:.2f}s floor {nf:.1f} dB{flag}", flush=True)
 
 
 if __name__ == "__main__":

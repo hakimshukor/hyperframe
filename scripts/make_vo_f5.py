@@ -56,7 +56,7 @@ def main():
         audio, sr, _ = infer_process(
             ref_audio, ref_text_proc, text, ema_model, vocoder,
             mel_spec_type="vocos", nfe_step=nfe, cfg_strength=2.0,
-            sway_sampling_coef=-1.0, speed=1.0, device=device,
+            sway_sampling_coef=-1.0, speed=float(os.environ.get("SPEED", "1.0")), device=device,
         )
         path = os.path.join(out_dir, f"vo{i}.wav")
         sf.write(path, audio, sr)

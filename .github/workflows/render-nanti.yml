@@ -1,0 +1,178 @@
+name: render-nanti
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview720p30 (approval copy) or final1080p60"
+        type: choice
+        options: [preview720p30, final1080p60]
+        default: preview720p30
+      vo_run_id:
+        description: "Reuse wav artifacts from an earlier run id (skips the F5 voice jobs)"
+        type: string
+        required: false
+        default: ""
+      delete_file_id:
+        description: "Optional Drive file id to delete after a successful upload (e.g. the approved 30fps preview)"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: render-nanti
+  cancel-in-progress: false
+
+jobs:
+  vo:
+    if: inputs.vo_run_id == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        beats: ["1 2 3", "4 5 6", "7 8 9", "10 11 12 13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-f5-${{ runner.os }}-v1
+
+      - name: Decrypt reference voice clip
+        env:
+          VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref-clean.flac.enc -out /tmp/ref.flac -pass env:VOICE_REF_KEY
+          ls -l /tmp/ref.flac
+
+      - name: Install F5-TTS
+        run: |
+          python -m pip install --upgrade pip
+          pip install f5-tts==1.2.0
+
+      - name: Ensure ffmpeg (pydub needs ffprobe)
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Generate cloned voice beats (speaker clone, F5-TTS)
+        env:
+          VO_SCENES: nanti/scenes.json
+          VO_DIR: nanti/assets
+          REF_AUDIO: /tmp/ref.flac
+          REF_TEXT: "ini suara aku tak tahulah clear ke tak so make sure kau kena take note apa suara aku ni macam mana tune"
+          SPEED: "1.18"
+          BEATS: ${{ matrix.beats }}
+        run: python scripts/make_vo_f5.py
+
+      - name: Upload wav chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: vo-${{ strategy.job-index }}
+          path: nanti/assets/vo*.wav
+          if-no-files-found: error
+
+  render:
+    needs: vo
+    if: always() && (needs.vo.result == 'success' || inputs.vo_run_id != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Hyperframes CLI
+        run: npm install -g hyperframes@0.10.65
+
+      - name: Ensure ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Download wav chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: vo-*
+          path: nanti/assets
+          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.vo_run_id || github.run_id }}
+
+      - name: Post voiceover (trim lead-in, cut internal silences, tempo +20%, energy EQ/compressor)
+        run: python scripts/post_vo.py nanti/assets
+
+      - name: Build composition (real VO durations)
+        run: python nanti/build.py
+
+      - name: Lint composition (advisory)
+        continue-on-error: true
+        run: cd nanti && npx --yes hyperframes lint --verbose
+
+      - name: Render preview 720p30
+        if: inputs.mode == 'preview720p30'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        working-directory: nanti
+        run: |
+          mkdir -p renders
+          hyperframes render . --format mp4 --fps 30 --quality draft --output renders/raw1080p30.mp4
+          ffmpeg -y -v error -i renders/raw1080p30.mp4 -vf scale=720:-2 -c:v libx264 -crf 23 -preset veryfast -c:a copy renders/nanti_preview_720p30.mp4
+          ls -lh renders/
+
+      - name: Render final 1080p60
+        if: inputs.mode == 'final1080p60'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        working-directory: nanti
+        run: |
+          mkdir -p renders
+          hyperframes render . --format mp4 --fps 60 --output renders/nanti_final_1080p60.mp4
+          ls -lh renders/
+
+      - name: Upload preview 720p30 to Google Drive
+        if: inputs.mode == 'preview720p30'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: nanti/renders/nanti_preview_720p30.mp4
+          FILE_NAME: nanti_preview_720p30_run${{ github.run_number }}.mp4
+        run: python3 scripts/upload_to_drive.py
+
+      - name: Upload final 1080p60 to Google Drive
+        if: inputs.mode == 'final1080p60'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: nanti/renders/nanti_final_1080p60.mp4
+          FILE_NAME: nanti_final_1080p60.mp4
+        run: python3 scripts/upload_to_drive.py
+
+      - name: Delete superseded preview from Drive
+        if: inputs.delete_file_id != ''
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python3 scripts/delete_from_drive.py "${{ inputs.delete_file_id }}"
+
+      - name: Clean workspace
+        if: always()
+        run: rm -rf nanti/renders nanti/.debug nanti/assets/vo*.wav
