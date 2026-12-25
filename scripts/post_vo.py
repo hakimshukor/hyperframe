@@ -21,8 +21,8 @@ THRESH = 328          # ~-40 dBFS int16
 MIN_GAP = 0.16
 KEEP = 0.06
 TEMPO = os.environ.get("TEMPO", "1.0")
-NF = os.environ.get("DENOISE_NF", "-38")
-NR = os.environ.get("DENOISE_NR", "8")
+NF = os.environ.get("DENOISE_NF", "-34")
+NR = os.environ.get("DENOISE_NR", "12")
 QA_FLOOR = float(os.environ.get("QA_FLOOR", "-42"))
 
 
@@ -94,7 +94,7 @@ def noise_floor(f):
             s += v * v
         rms.append(math.sqrt(s / fl) + 1e-9)
     rms.sort()
-    return 20 * math.log10(max(rms[max(0, int(n * 0.1) - 1)], 1e-9))
+    return 20 * math.log10(max(rms[max(0, int(n * 0.1) - 1)] / 32768.0, 1e-9))
 
 
 def main():
