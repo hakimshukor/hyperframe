@@ -19,7 +19,7 @@ def main():
         caps.append(f'<div class="cap" id="cap{i}">'+ ' '.join(bits) +'</div>')
         beats.append({'s':s,'L':round(d+tails[i-1],3),'dur':round(d,3)})
         if not args.no_audio:audio.append(f'<audio id="vo{i}" class="clip" src="assets/vo{i}.wav" data-start="{s:.2f}" data-duration="{d:.2f}" data-has-audio="true" data-track-index="1"></audio>')
-    template=open(os.path.join(HERE,'template.tpl'),encoding='utf-8').read();doc=template.replace('/*__TIMING__*/null',json.dumps({'total':total,'beats':beats},ensure_ascii=False,separators=(',',':'))).replace('<!--CAPTIONS-->',''.join(caps)).replace('<!--AUDIO-->','\n'.join(audio)).replace('data-duration="0"',f'data-duration="{total:.2f}"',1)
+    template=open(os.path.join(HERE,'template2.tpl'),encoding='utf-8').read();doc=template.replace('/*__TIMING__*/null',json.dumps({'total':total,'beats':beats},ensure_ascii=False,separators=(',',':'))).replace('<!--CAPTIONS-->',''.join(caps)).replace('<!--AUDIO-->','\n'.join(audio)).replace('data-duration="0"',f'data-duration="{total:.2f}"',1)
     out=os.path.join(HERE,'index.html');open(out,'w',encoding='utf-8').write(doc)
     print(f'wrote {out}: {total:.2f}s; voice={sum(durs):.2f}s; {n} scenes; audio={not args.no_audio}')
 if __name__=='__main__':main()
