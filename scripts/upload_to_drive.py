@@ -13,6 +13,8 @@ import json
 import mimetypes
 import os
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -33,8 +35,21 @@ def access_token():
         "grant_type": "refresh_token",
     }).encode()
     req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body)
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.load(resp)["access_token"]
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.load(resp)["access_token"]
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:400]
+            if e.code >= 500 and attempt < 3:
+                time.sleep(4 * attempt)
+                continue
+            raise SystemExit(f"OAuth token refresh failed: HTTP {e.code} {detail}")
+        except urllib.error.URLError as e:
+            if attempt < 3:
+                time.sleep(4 * attempt)
+                continue
+            raise SystemExit(f"OAuth token refresh network error: {e}")
 
 
 def upload(token, path, name, folder_id):
@@ -60,8 +75,12 @@ def upload(token, path, name, folder_id):
         "Authorization": "Bearer " + token,
         "Content-Type": f"multipart/related; boundary={boundary}",
     })
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        return json.load(resp)
+    try:
+        with urllib.request.urlopen(req, timeout=600) as resp:
+            return json.load(resp)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:500]
+        raise SystemExit(f"Drive upload failed: HTTP {e.code} {detail}")
 
 
 def main():
