@@ -433,7 +433,7 @@
         tl.to(["#tick40", "#lbl40"], { opacity: 1, duration: 0.25 }, TS(4, 0.06));
         tl.to("#chipN", { opacity: 0, y: -16, scale: 0.85, duration: 0.2, ease: "power2.in" }, TS(4, 0.04));
         tl.fromTo("#labYear", { opacity: 0 }, { opacity: 1, duration: 0.22 }, TS(4, 0.32));
-        tl.fromTo(stA, { age: 30 }, { age: 36, duration: Math.max(0.5, TS(4, 2.35) - TS(4, 0.32)), ease: "power1.inOut", onUpdate: updA }, TS(4, 0.32));
+        tl.fromTo(stA, { age: 30 }, { age: 36, duration: Math.max(0.5, TS(4, 2.35) - TS(4, 0.32)), ease: "power1.inOut", onUpdate: updA, immediateRender: false }, TS(4, 0.32));
         [["#tick31", "#lb31", 0.9], ["#tick33", "#lb33", 1.34], ["#tick36", "#lb36", 2.36]].forEach((tk) => {
           tl.fromTo(tk[0], { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.2, ease: "back.out(2)" }, TS(4, tk[2]));
           tl.fromTo(tk[1], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2 }, TS(4, tk[2]));
@@ -462,8 +462,8 @@
         /* ================= BEAT 7 : two curves ================= */
         tl.to(["#block10y", "#chipN", "#barGaji", "#labGajiL", "#labGajiR", "#chipNaik"], { opacity: 0, duration: 0.26 }, TS(7, 0.02));
         tl.to("#cam", { scale: 1.0, duration: 0.8, ease: "power2.inOut" }, TS(7, 0.05));
-        tl.fromTo(stA, { age: 37.5 }, { age: 55, duration: 2.6, ease: "power1.inOut", onUpdate: updA }, TS(7, 0.15));
-        tl.fromTo(stB, { age: 40 }, { age: 55, duration: 2.6, ease: "power1.inOut", onUpdate: updB }, TS(7, 0.15));
+        tl.fromTo(stA, { age: 37.5 }, { age: 55, duration: 2.6, ease: "power1.inOut", onUpdate: updA, immediateRender: false }, TS(7, 0.15));
+        tl.fromTo(stB, { age: 40 }, { age: 55, duration: 2.6, ease: "power1.inOut", onUpdate: updB, immediateRender: false }, TS(7, 0.15));
         tl.fromTo("#plateJ", { opacity: 0, scale: 0.7, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.38, ease: "back.out(1.8)" }, TS(7, 2.05));
         tl.to("#cam", { scale: 1.02, duration: 2.6, ease: "power1.inOut" }, TS(7, 0.15));
 
