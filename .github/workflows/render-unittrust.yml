@@ -1,0 +1,103 @@
+name: render-unittrust
+on:
+  push:
+    branches: ["video/unittrust"]
+    paths:
+      - "unittrust/**"
+      - ".github/workflows/render-unittrust.yml"
+      - "scripts/make_vo_f5.py"
+      - "scripts/post_vo.py"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: render-unittrust
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        beats: ["1 2 3", "4 5 6"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Decrypt Hakim voice reference
+        env:
+          VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref-clean.flac.enc -out /tmp/ref.flac -pass env:VOICE_REF_KEY
+      - name: Install F5-TTS
+        run: |
+          python -m pip install --upgrade pip
+          pip install f5-tts==1.2.0
+      - name: Ensure ffmpeg and ffprobe
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Generate cloned VO
+        env:
+          VO_SCENES: unittrust/scenes.json
+          VO_DIR: unittrust/assets
+          REF_AUDIO: /tmp/ref.flac
+          REF_TEXT: "ini suara aku tak tahulah clear ke tak so make sure kau kena take note apa suara aku ni macam mana tune"
+          SPEED: "1.18"
+          BEATS: ${{ matrix.beats }}
+        run: python scripts/make_vo_f5.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unittrust-vo-${{ strategy.job-index }}
+          path: unittrust/assets/vo*.wav
+          if-no-files-found: error
+  render:
+    needs: voice
+    if: always() && needs.voice.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Hyperframes
+        run: npm install -g hyperframes@0.10.65
+      - name: Ensure ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Download VO chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: unittrust-vo-*
+          path: unittrust/assets
+          merge-multiple: true
+      - name: Post-process VO
+        env:
+          TEMPO: "1.12"
+        run: python scripts/post_vo.py unittrust/assets
+      - name: Build composition from real VO durations
+        run: python unittrust/build.py
+      - name: Lint composition
+        working-directory: unittrust
+        run: npx --yes hyperframes@0.10.65 lint --verbose
+      - name: Render approval preview 720p30
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          mkdir -p unittrust/renders
+          hyperframes render unittrust --format mp4 --fps 30 --quality draft --output unittrust/renders/unittrust_preview_raw_1080p30.mp4
+          ffmpeg -y -v error -i unittrust/renders/unittrust_preview_raw_1080p30.mp4 -vf scale=720:-2 -c:v libx264 -crf 23 -preset veryfast -c:a copy unittrust/renders/unittrust_preview_720p30.mp4
+      - name: Upload approval preview to Drive
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: unittrust/renders/unittrust_preview_720p30.mp4
+          FILE_NAME: unittrust_preview_720p30.mp4
+        run: python3 scripts/upload_to_drive.py
+      - name: Clean workspace
+        if: always()
+        run: rm -rf unittrust/renders unittrust/.debug unittrust/assets/vo*.wav
