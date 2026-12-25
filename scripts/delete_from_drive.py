@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Delete a file from Google Drive using an OAuth refresh token (stdlib only).
+"""Delete one or more files from Google Drive using an OAuth refresh token (stdlib only).
 
 Env: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
-Arg or env: DELETE_FILE_ID
+Arg or env: DELETE_FILE_ID  (comma-separated ids allowed; 404s are skipped)
 """
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -31,13 +32,22 @@ def access_token():
 
 
 def main():
-    file_id = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("DELETE_FILE_ID", "")).strip()
-    if not file_id:
+    raw = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("DELETE_FILE_ID", "")).strip()
+    ids = [s.strip() for s in raw.split(",") if s.strip()]
+    if not ids:
         raise SystemExit("missing file id")
-    url = f"https://www.googleapis.com/drive/v3/files/{file_id}?supportsAllDrives=true"
-    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + access_token()}, method="DELETE")
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        print(f"deleted drive file {file_id} (HTTP {resp.status})")
+    token = access_token()
+    for file_id in ids:
+        url = f"https://www.googleapis.com/drive/v3/files/{file_id}?supportsAllDrives=true"
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token}, method="DELETE")
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                print(f"deleted drive file {file_id} (HTTP {resp.status})", flush=True)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                print(f"skip missing drive file {file_id}", flush=True)
+                continue
+            raise
 
 
 if __name__ == "__main__":
