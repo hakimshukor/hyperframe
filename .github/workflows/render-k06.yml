@@ -1,0 +1,162 @@
+name: render-k06
+
+on:
+  push:
+    branches: ["video/k06"]
+    paths:
+      - "k06/**"
+      - ".github/workflows/render-k06.yml"
+      - "scripts/make_vo_f5.py"
+      - "scripts/post_vo.py"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview720p30 or final1080p60"
+        type: choice
+        options: [preview720p30, final1080p60]
+        default: preview720p30
+      vo_run_id:
+        description: "Reuse wav artifacts from an earlier run id (skips the F5 voice jobs)"
+        type: string
+        required: false
+        default: ""
+      delete_file_id:
+        description: "Optional Drive file id(s) to delete after a successful upload"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: render-k06
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    if: github.event_name == 'push' || inputs.vo_run_id == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        beats: ["1 2 3 4", "5 6 7 8", "9 10 11 12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-f5-${{ runner.os }}-v1
+      - name: Decrypt Hakim voice reference
+        env:
+          VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref-clean.flac.enc -out /tmp/ref.flac -pass pass:$VOICE_REF_KEY
+          ls -l /tmp/ref.flac
+      - name: Install F5-TTS
+        run: |
+          python -m pip install --upgrade pip
+          pip install f5-tts==1.2.0
+      - name: Ensure ffmpeg and ffprobe
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Generate cloned VO
+        env:
+          VO_SCENES: k06/scenes.json
+          VO_DIR: k06/assets
+          REF_AUDIO: /tmp/ref.flac
+          REF_TEXT: "ini suara aku tak tahulah clear ke tak so make sure kau kena take note apa suara aku ni macam mana tune"
+          SPEED: "1.18"
+          BEATS: ${{ matrix.beats }}
+        run: python scripts/make_vo_f5.py
+      - name: Upload wav chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: k06-vo-${{ strategy.job-index }}
+          path: k06/assets/vo*.wav
+          if-no-files-found: error
+
+  render:
+    needs: voice
+    if: always() && (needs.voice.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.vo_run_id != ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Hyperframes
+        run: npm install -g hyperframes@0.10.65
+      - name: Ensure ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Download VO chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: k06-vo-*
+          path: k06/assets
+          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.vo_run_id || github.run_id }}
+      - name: Post-process VO
+        env:
+          TEMPO: "1.12"
+        run: python scripts/post_vo.py k06/assets
+      - name: Build composition from real VO durations
+        run: python k06/build.py
+      - name: Lint composition
+        working-directory: k06
+        run: npx --yes hyperframes@0.10.65 lint --verbose
+      - name: Render approval preview 720p30
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          mkdir -p k06/renders
+          hyperframes render k06 --format mp4 --fps 30 --quality draft --workers 2 --output k06/renders/k06_preview_raw_1080p30.mp4
+          ffmpeg -y -v error -i k06/renders/k06_preview_raw_1080p30.mp4 -vf scale=720:-2 -c:v libx264 -crf 23 -preset veryfast -c:a copy k06/renders/k06_preview_720p30.mp4
+          ls -lh k06/renders/
+      - name: Upload approval preview to Drive
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: k06/renders/k06_preview_720p30.mp4
+          FILE_NAME: k06_preview_720p30_run${{ github.run_number }}.mp4
+        run: python3 scripts/upload_to_drive.py
+      - name: Render final 1080p60
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'final1080p60'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          mkdir -p k06/renders
+          hyperframes render k06 --format mp4 --fps 60 --workers 2 --output k06/renders/k06_final_1080p60.mp4
+          ls -lh k06/renders/
+      - name: Upload final to Drive
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'final1080p60'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: k06/renders/k06_final_1080p60.mp4
+          FILE_NAME: k06_final_1080p60.mp4
+        run: python3 scripts/upload_to_drive.py
+      - name: Delete superseded preview from Drive
+        if: inputs.delete_file_id != ''
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python3 scripts/delete_from_drive.py "${{ inputs.delete_file_id }}"
+      - name: Clean workspace
+        if: always()
+        run: rm -rf k06/renders k06/.debug k06/assets/vo*.wav

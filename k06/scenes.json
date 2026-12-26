@@ -1,0 +1,114 @@
+[
+  {
+    "text": "Gaji masuk hari ni? Sebelum sentuh apa-apa, aku bahagi enam mangkuk dulu.",
+    "speak": "Gaji masuk hari ni? Sebelum sentuh apa-apa, aku bahagi enam mangkuk dulu.",
+    "tail": 0.35,
+    "ref": 4.19,
+    "em": [
+      9,
+      10
+    ]
+  },
+  {
+    "text": "Contoh RM3,000 sebulan. Satu bar, satu angka.",
+    "speak": "Contoh RM tiga ribu sebulan. Satu bar, satu angka.",
+    "tail": 0.3,
+    "ref": 2.93,
+    "em": [
+      1,
+      4
+    ]
+  },
+  {
+    "text": "Mangkuk satu, keperluan. Sewa, bil, barang dapur. Empat puluh peratus, RM1,200.",
+    "speak": "Mangkuk satu, keperluan. Sewa, bil, barang dapur. Empat puluh peratus, RM seribu dua ratus.",
+    "tail": 0.6,
+    "ref": 5.39,
+    "em": [
+      10
+    ]
+  },
+  {
+    "text": "Mangkuk dua, makan. Dua puluh peratus, RM600.",
+    "speak": "Mangkuk dua, makan. Dua puluh peratus, RM enam ratus.",
+    "tail": 0.35,
+    "ref": 3.14,
+    "em": [
+      6
+    ]
+  },
+  {
+    "text": "Mangkuk tiga, hutang. Lima belas peratus, RM450.",
+    "speak": "Mangkuk tiga, hutang. Lima belas peratus, RM empat ratus lima puluh.",
+    "tail": 0.35,
+    "ref": 3.93,
+    "em": [
+      6
+    ]
+  },
+  {
+    "text": "Mangkuk empat, transport. Sepuluh peratus, RM300.",
+    "speak": "Mangkuk empat, transport. Sepuluh peratus, RM tiga ratus.",
+    "tail": 0.35,
+    "ref": 3.35,
+    "em": [
+      5
+    ]
+  },
+  {
+    "text": "Mangkuk lima, simpanan. Sepuluh peratus, RM300. Yang ni paling penting.",
+    "speak": "Mangkuk lima, simpanan. Sepuluh peratus, RM tiga ratus. Yang ni paling penting.",
+    "tail": 0.8,
+    "ref": 4.96,
+    "em": [
+      2,
+      8
+    ]
+  },
+  {
+    "text": "Mangkuk enam, lain-lain. Lima peratus, RM150.",
+    "speak": "Mangkuk enam, lain lain. Lima peratus, RM seratus lima puluh.",
+    "tail": 0.45,
+    "ref": 3.66,
+    "em": [
+      5
+    ]
+  },
+  {
+    "text": "Enam-enam penuh, kau nampak duit kau pergi mana.",
+    "speak": "Enam-enam penuh, kau nampak duit kau pergi mana.",
+    "tail": 0.75,
+    "ref": 3.28,
+    "em": [
+      6
+    ]
+  },
+  {
+    "text": "Yang selalu terbalik, belanja dulu, simpan tunggu baki.",
+    "speak": "Yang selalu terbalik, belanja dulu, simpan tunggu baki.",
+    "tail": 0.6,
+    "ref": 3.49,
+    "em": [
+      7
+    ]
+  },
+  {
+    "text": "Tukar urutan. Auto-transfer RM300 pada hari gaji.",
+    "speak": "Tukar urutan. Auto transfer RM tiga ratus pada hari gaji.",
+    "tail": 0.9,
+    "ref": 3.9,
+    "em": [
+      2
+    ]
+  },
+  {
+    "text": "Gaji masuk, bahagi dulu. Kau yang tentukan, bukan baki.",
+    "speak": "Gaji masuk, bahagi dulu. Kau yang tentukan, bukan baki.",
+    "tail": 1.8,
+    "ref": 4.69,
+    "em": [
+      2,
+      7
+    ]
+  }
+]
