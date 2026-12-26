@@ -32,6 +32,15 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     torch.set_num_threads(max(1, os.cpu_count() or 4))
 
+    # torch 2.16 dropped torch.jit.script; voxcpm 2.0.3 only uses it as a
+    # decorator on an elementwise helper (snake), so a pass-through is safe.
+    if not hasattr(torch.jit, "script"):
+        def _noop_script(obj=None, *a, **k):
+            if callable(obj):
+                return obj
+            return lambda f: f
+        torch.jit.script = _noop_script
+
     from voxcpm import VoxCPM
 
     t0 = time.time()
