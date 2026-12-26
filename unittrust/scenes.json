@@ -2,7 +2,7 @@
   {"text":"Kau ada duit sikit-sikit tiap bulan. Semua letak satu tempat?","speak":"Kau ada duit sikit-sikit tiap bulan. Semua letak satu tempat?","tail":0.28,"ref":4.8,"em":[2,8]},
   {"text":"Unit trust ni, duit ramai pelabur dikumpulkan dalam satu fund.","speak":"Unit trust ni, duit ramai pelabur dikumpulkan dalam satu fund.","tail":0.26,"ref":4.5,"em":[4,9]},
   {"text":"Fund manager urus fund tu ikut objective dia.","speak":"Fund manager urus fund tu ikut objective dia.","tail":0.24,"ref":3.5,"em":[0,5]},
-  {"text":"Tapi setiap fund lain isi, lain risiko, lain caj.","speak":"Tapi setiap fund lain isi, lain risiko, lain caj.","tail":0.24,"ref":3.7,"em":[3,6,9]},
+  {"text":"Tapi setiap fund lain isi, lain risiko, lain caj.","speak":"Tapi setiap fund lain isi, lain risiko dan lain caj.","tail":0.24,"ref":3.7,"em":[3,6,9]},
   {"text":"Nilai unit boleh naik, boleh turun. Bukan confirm untung.","speak":"Nilai unit boleh naik, boleh turun. Bukan confirm untung.","tail":0.30,"ref":4.3,"em":[1,5,9]},
-  {"text":"So jangan pilih sebab nama nampak cun je. Faham dulu fund tu nak buat apa, risiko dia macam mana, caj dia berapa. Baru kau tahu apa yang kau pegang.","speak":"So jangan pilih sebab nama nampak cun je. Faham dulu fund tu nak buat apa, risiko dia macam mana, caj dia berapa. Baru kau tahu apa yang kau pegang.","tail":0.80,"ref":9.2,"em":[5,9,16,21,27]}
+  {"text":"So jangan pilih sebab nama nampak cun je. Faham dulu fund tu nak buat apa, risiko dia macam mana, caj dia berapa. Baru kau tahu apa yang kau pegang.","speak":"So jangan pilih sebab nama nampak cun je. Faham dulu fund tu nak buat apa dan risiko dia macam mana, caj dia berapa. Baru kau tahu apa yang kau pegang.","tail":0.80,"ref":9.2,"em":[5,9,16,21,27]}
 ]
