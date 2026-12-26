@@ -60,6 +60,7 @@ jobs:
           GEN_TEXT: ${{ inputs.gen_text }}
           TIMESTEPS: ${{ inputs.timesteps }}
           OUT_DIR: out
+          MODES: "ref,ultimate"
         run: python scripts/make_vo_voxcpm2.py
 
       - name: Upload ref-only clone WAV to Google Drive
