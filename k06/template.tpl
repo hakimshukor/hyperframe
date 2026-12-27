@@ -372,11 +372,11 @@
           { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.out" }, TS(10, 0.52));
         tl.fromTo("#limeBlock", { opacity: 0 }, { opacity: 1, duration: 0.24 }, TS(10, 0.56));
         tl.fromTo(cS, { v: 300 }, { v: 0, duration: 1.25, ease: "power2.inOut",
-          onUpdate: () => odoLead(colsS, q('#nSisa'), cS.v, 220), immediateRender: false }, TS(10, 0.95));
-        tl.to("#limeBlock", { scaleX: 0, duration: 1.25, ease: "power2.inOut" }, TS(10, 0.95));
-        tl.fromTo("#labSisa2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(10, 1.0));
+          onUpdate: () => odoLead(colsS, q('#nSisa'), cS.v, 220), immediateRender: false }, TS(10, 1.15));
+        tl.to("#limeBlock", { scaleX: 0, duration: 1.25, ease: "power2.inOut" }, TS(10, 1.15));
+        tl.fromTo("#labSisa2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(10, 1.2));
         tl.fromTo("#kosong", { opacity: 0, scale: 1.3, clipPath: "inset(0% 0% 100% 0%)" },
-          { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, TS(10, 2.4));
+          { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, TS(10, 2.7));
 
         /* ================= BEAT 11 : swap order ================= */
         tl.to(["#labSisa", "#numRow2", "#limeBlock", "#kosong", "#labSisa2"], { opacity: 0, duration: 0.2 }, TS(11, 0.0));
@@ -389,12 +389,12 @@
         tl.to(qa(".hdr"), { color: INK, duration: 0.16 }, TS(11, 0.34));
         tl.to("#cam", { scale: 1.0, duration: 0.7, ease: "power2.inOut" }, TS(11, 0.03));
         tl.set("#bar", { opacity: 1 }, TS(11, 0.54));
-        tl.to("#seg5", { y: -58, duration: 0.22, ease: "power2.out" }, TS(11, 0.9));
-        tl.to("#seg5", { x: -795.6, duration: 0.78, ease: "power2.inOut" }, TS(11, 1.05));
-        tl.to(["#seg1", "#seg2", "#seg3", "#seg4"], { x: 93.6, duration: 0.78, ease: "power2.inOut" }, TS(11, 1.05));
-        tl.to("#seg5", { y: 0, duration: 0.26, ease: "back.out(1.6)" }, TS(11, 1.82));
-        tl.fromTo("#tagAuto", { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, TS(11, 1.98));
-        tl.fromTo("#subBar", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.28 }, TS(11, 2.3));
+        tl.to("#seg5", { y: -58, duration: 0.22, ease: "power2.out" }, TS(11, 1.3));
+        tl.to("#seg5", { x: -795.6, duration: 0.78, ease: "power2.inOut" }, TS(11, 1.45));
+        tl.to(["#seg1", "#seg2", "#seg3", "#seg4"], { x: 93.6, duration: 0.78, ease: "power2.inOut" }, TS(11, 1.45));
+        tl.to("#seg5", { y: 0, duration: 0.26, ease: "back.out(1.6)" }, TS(11, 2.22));
+        tl.fromTo("#tagAuto", { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, TS(11, 2.38));
+        tl.fromTo("#subBar", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.28 }, TS(11, 2.7));
         tl.to("#cam", { scale: 1.02, duration: 1.4, ease: "power1.inOut" }, TS(11, 0.6));
 
         /* ================= BEAT 12 : end card ================= */
