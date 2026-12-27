@@ -56,11 +56,11 @@
     "em": [5]
   },
   {
-    "text": "ENAM MANGKUK PENUH. TIAP RINGGIT ADA TEMPAT.",
-    "speak": "Enam mangkuk penuh. Sekarang tiap ringgit ada tempat.",
+    "text": "SETTLE DAH EXPENSES KITA SEBULAN. TIAP RINGGIT ADA TEMPAT.",
+    "speak": "Settle dah expenses kita sebulan. Sekarang tiap ringgit ada tempat.",
     "tail": 0.7,
     "ref": 3.49,
-    "em": [6]
+    "em": [8]
   },
   {
     "text": "BELANJA DULU, TUNGGU BAKI. NAMPAK BETUL, KAN? BAKI TU KOSONG.",
@@ -70,15 +70,15 @@
     "em": [9]
   },
   {
-    "text": "HARI GAJI: RM300 AUTO-TRANSFER DULU, TINGGAL RM2,700.",
-    "speak": "Jadi, hari gaji, tiga ratus ringgit auto-transfer dulu. Tinggal dua ribu tujuh ratus ringgit.",
+    "text": "HARI GAJI: RM300 AUTO DEBIT DULU, TINGGAL RM2,700.",
+    "speak": "Jadi, hari gaji, tiga ratus ringgit auto debit dulu. Tinggal dua ribu tujuh ratus ringgit.",
     "tail": 0.45,
     "ref": 4.82,
     "em": [6]
   },
   {
-    "text": "NI CONTOH JE, IKUT ANGKA KAU SENDIRI.",
-    "speak": "Ni contoh je, ikut angka kau sendiri. Cuba hari gaji ni.",
+    "text": "JANGAN LUPA LIKE, SHARE DAN FOLLOW! CIAO!",
+    "speak": "Jangan lupa like, share dan follow! Ciao!",
     "tail": 1.3,
     "ref": 4.25,
     "em": [6]

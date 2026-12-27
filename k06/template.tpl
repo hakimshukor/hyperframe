@@ -127,7 +127,7 @@
           <line id="ruleTop" x1="72" y1="106" x2="1008" y2="106" stroke="#111111" stroke-width="2"/>
           <line id="ruleBottom" x1="72" y1="1410" x2="1008" y2="1410" stroke="#111111" stroke-width="2"/>
         </svg>
-        <div class="hdr" id="hdrL">K06 · ENAM MANGKUK</div>
+        <div class="hdr" id="hdrL">K06 · AGIHAN GAJI</div>
         <div class="hdr" id="hdrR">GAJI RM3,000 / BULAN</div>
 
         <!-- beat 1 : hook -->
@@ -155,9 +155,9 @@
           <div class="seg" id="seg6" style="left:889.2px;width:46.8px"></div>
         </div>
 
-        <div id="labDiv" class="h">RM3,000 ÷ 6 MANGKUK</div>
+        <div id="labDiv" class="h">AGIHAN CONTOH · RM3,000</div>
         <div id="subBar" class="h">BAKI UNTUK BELANJA · RM2,700</div>
-        <div id="tagAuto" class="h">AUTO-TRANSFER · HARI GAJI</div>
+        <div id="tagAuto" class="h">AUTO DEBIT · HARI GAJI</div>
 
         <!-- ledger -->
         <div id="ledger">
@@ -400,7 +400,7 @@
         tl.to("#gridG", { stroke: INK, opacity: 0.10, duration: 0.16 }, TS(11, 0.34));
         tl.to(qa(".hdr"), { color: INK, duration: 0.16 }, TS(11, 0.34));
         tl.to("#cam", { scale: 1.0, duration: 0.7, ease: "power2.inOut" }, TS(11, 0.03));
-        const aT = WT(11, "auto-transfer", 2.0);
+        const aT = WT(11, "auto", 2.0);
         tl.set("#bar", { opacity: 1 }, TS(11, 0.5));
         tl.to("#seg5", { y: -58, duration: 0.2, ease: "power2.out" }, aT - 0.1);
         tl.to("#seg5", { x: -795.6, duration: 0.72, ease: "power2.inOut" }, aT + 0.08);
