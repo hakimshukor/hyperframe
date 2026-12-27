@@ -22,7 +22,7 @@
         .free-s02 .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
           color: var(--rf-muted-text, #5b5850); }
         .free-s02 .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
-          display: flex; transform-origin: left center; }
+          display: flex; gap: 0.36vw; transform-origin: left center; }
         .free-s02 .seg { height: 100%; background: var(--rf-text, #111111); }
         .free-s02 .seg.on { background: var(--rf-accent, #D7FF00); }
         .free-s02 .num { position: absolute; left: 8vw; font-weight: 900;
@@ -57,10 +57,8 @@
           tl.fromTo("#l2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05);
           tl.fromTo(".bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.1);
           tl.fromTo(".num", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.1);
-          tl.fromTo(p, { v: 0 }, { v: 3000, duration: 1.1, ease: "power2.out", immediateRender: false,
-            onUpdate: () => { document.getElementById("n2").textContent = fmt(p.v); } }, 0.15);
-          tl.to("#n2", { color: "var(--rf-accent, #D7FF00)", duration: 0.2 }, 0.55);
-          tl.to("#n2", { color: "var(--rf-text, #111111)", duration: 0.2 }, 1.0);
+          tl.fromTo(p, { v: 0 }, { v: 3000, duration: 1.0, ease: "power2.out", immediateRender: false,
+            onUpdate: () => { document.getElementById("n2").textContent = fmt(p.v); } }, 0.1);
 
           window.__timelines = window.__timelines || {};
           window.__timelines["free-s02"] = tl;

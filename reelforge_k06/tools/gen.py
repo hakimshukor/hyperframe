@@ -11,8 +11,8 @@ import re
 import subprocess
 
 ROOT = "/home/ubuntu/projects/reelforge"
-PROJ = os.path.join(ROOT, "projects/k06")
-SCENES = json.load(open("/home/ubuntu/projects/hfrepo/k06/scenes.json", encoding="utf-8"))
+PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCENES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenes-source.json"), encoding="utf-8"))
 AUDIO = os.path.join(PROJ, "assets/audio")
 SRC = os.path.join(PROJ, "scenes-src")
 DIR = os.path.join(PROJ, "direction")
@@ -103,7 +103,7 @@ CSS = """
         .free-%(sid)s .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
           color: var(--rf-muted-text, #5b5850); }
         .free-%(sid)s .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
-          display: flex; transform-origin: left center; }
+          display: flex; gap: 0.36vw; transform-origin: left center; }
         .free-%(sid)s .seg { height: 100%; background: var(--rf-text, #111111); }
         .free-%(sid)s .seg.on { background: var(--rf-accent, #D7FF00); }
         .free-%(sid)s .num { position: absolute; left: 8vw; font-weight: 900;
@@ -183,10 +183,8 @@ def html_parts():
           tl.fromTo("#l2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05);
           tl.fromTo(".bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.1);
           tl.fromTo(".num", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.1);
-          tl.fromTo(p, { v: 0 }, { v: 3000, duration: 1.1, ease: "power2.out", immediateRender: false,
-            onUpdate: () => { document.getElementById("n2").textContent = fmt(p.v); } }, 0.15);
-          tl.to("#n2", { color: "var(--rf-accent, #D7FF00)", duration: 0.2 }, 0.55);
-          tl.to("#n2", { color: "var(--rf-text, #111111)", duration: 0.2 }, 1.0);
+          tl.fromTo(p, { v: 0 }, { v: 3000, duration: 1.0, ease: "power2.out", immediateRender: false,
+            onUpdate: () => { document.getElementById("n2").textContent = fmt(p.v); } }, 0.1);
 """
     out["s02"] = frag("s02", body, script)
 
@@ -221,7 +219,7 @@ def html_parts():
           tl.fromTo(".bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.32, ease: "power2.out" }}, 0.02);
           tl.fromTo(".bar .seg.on", {{ y: 0 }}, {{ y: "-1.6vh", duration: 0.22, ease: "power2.out" }}, 0.12);
           tl.fromTo(p, {{ v: {frm} }}, {{ v: {to}, duration: 0.8, ease: "power2.out", immediateRender: false,
-            onUpdate: () => {{ amt.textContent = fmt(p.v); }} }}, 0.55);
+            onUpdate: () => {{ amt.textContent = fmt(p.v); }} }}, 0.35);
           tl.to(".bar .seg.on", {{ filter: "brightness(1.06)", duration: 0.4, yoyo: true, repeat: -1 }}, 0.5);
 """
         out[sid] = frag(sid, f"{body0}\n{big_num}\n{word}\n{bar}", script, extra)
@@ -381,7 +379,7 @@ def main():
             "keywordColor": "#111111", "keywordStrokeColor": "#F7F7F2",
             "backgroundColor": "#D7FF00", "borderRadius": 10, "boxShadow": "none",
             "bottomOffset": 96, "maxWidth": 940, "lineHeight": 1.3, "maxCharsPerLine": 24,
-            "visible": True,
+            "visible": False,
         },
         "fonts": {
             role: {"family": "Pretendard",

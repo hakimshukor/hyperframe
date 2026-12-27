@@ -22,7 +22,7 @@
         .free-s07 .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
           color: var(--rf-muted-text, #5b5850); }
         .free-s07 .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
-          display: flex; transform-origin: left center; }
+          display: flex; gap: 0.36vw; transform-origin: left center; }
         .free-s07 .seg { height: 100%; background: var(--rf-text, #111111); }
         .free-s07 .seg.on { background: var(--rf-accent, #D7FF00); }
         .free-s07 .num { position: absolute; left: 8vw; font-weight: 900;
@@ -67,7 +67,7 @@
           tl.fromTo(".bar", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "power2.out" }, 0.02);
           tl.fromTo(".bar .seg.on", { y: 0 }, { y: "-1.6vh", duration: 0.22, ease: "power2.out" }, 0.12);
           tl.fromTo(p, { v: 450 }, { v: 150, duration: 0.8, ease: "power2.out", immediateRender: false,
-            onUpdate: () => { amt.textContent = fmt(p.v); } }, 0.55);
+            onUpdate: () => { amt.textContent = fmt(p.v); } }, 0.35);
           tl.to(".bar .seg.on", { filter: "brightness(1.06)", duration: 0.4, yoyo: true, repeat: -1 }, 0.5);
 
           window.__timelines = window.__timelines || {};
