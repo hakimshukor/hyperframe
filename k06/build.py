@@ -31,9 +31,21 @@ def audio_durations(audio_dir, n):
     return durs
 
 
+PAUSE_END = {",": 1.6, ".": 2.6, "?": 2.6, "!": 2.6, ":": 1.2, ";": 1.6}
+
+
+def word_weights(words):
+    out = []
+    for w in words:
+        wt = max(len(re.sub(r"[\W_]", "", w)), 1) + 0.7
+        wt += PAUSE_END.get(w[-1] if w else "", 0.0)
+        out.append(wt)
+    return out
+
+
 def word_timings(text, dur, em=()):
     words = text.split()
-    weights = [max(len(re.sub(r"[^\w]", "", w)), 1) + 0.6 for w in words]
+    weights = word_weights(words)
     total = sum(weights)
     out, acc = [], 0.0
     for j, (w, wt) in enumerate(zip(words, weights)):
@@ -78,6 +90,7 @@ def main():
             "ref": float(sc.get("ref", durs[i - 1] + tails[i - 1])),
             "words": ([] if sc.get("nocap") else
                       word_timings(sc["text"].strip(), durs[i - 1], set(sc.get("em", [])))),
+            "swords": word_timings(sc.get("speak", sc["text"]).strip(), durs[i - 1]),
         })
         if not args.no_audio:
             audio_tags.append(

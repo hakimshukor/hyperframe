@@ -8,49 +8,49 @@
   },
   {
     "text": "CONTOH: RM3,000. SATU BAR, ENAM BAHAGIAN.",
-    "speak": "Contoh, RM tiga ribu sebulan. Satu bar, enam bahagian.",
+    "speak": "Contoh, tiga ribu ringgit sebulan. Satu bar, enam bahagian.",
     "tail": 0.35,
     "ref": 3.19,
     "em": [1, 4]
   },
   {
     "text": "PERTAMA: KEPERLUAN 40% = RM1,200",
-    "speak": "Pertama, keperluan. Empat puluh peratus, RM seribu dua ratus.",
+    "speak": "Pertama, keperluan. Empat puluh percent, seribu dua ratus ringgit.",
     "tail": 0.3,
     "ref": 3.51,
     "em": [4]
   },
   {
     "text": "KEDUA: MAKAN 20% = RM600",
-    "speak": "Kedua, makan. Dua puluh peratus, RM enam ratus.",
+    "speak": "Kedua, makan. Dua puluh percent, enam ratus ringgit.",
     "tail": 0.3,
     "ref": 2.77,
     "em": [4]
   },
   {
     "text": "KETIGA: HUTANG 15% = RM450",
-    "speak": "Ketiga, hutang. Lima belas peratus, RM empat ratus lima puluh.",
+    "speak": "Ketiga, hutang. Lima belas percent, empat ratus lima puluh ringgit.",
     "tail": 0.3,
     "ref": 3.56,
     "em": [4]
   },
   {
     "text": "KEEMPAT: TRANSPORT 10% = RM300",
-    "speak": "Keempat, transport. Sepuluh peratus, RM tiga ratus.",
+    "speak": "Keempat, transport. Sepuluh percent, tiga ratus ringgit.",
     "tail": 0.3,
     "ref": 2.98,
     "em": [4]
   },
   {
     "text": "KELIMA: SIMPANAN 10% = RM300",
-    "speak": "Kelima, simpanan. Sepuluh peratus, RM tiga ratus. Ni yang kena pindah dulu.",
+    "speak": "Kelima, simpanan. Sepuluh percent, tiga ratus ringgit. Ni yang kena pindah dulu.",
     "tail": 1.0,
     "ref": 4.95,
     "em": [1, 4]
   },
   {
     "text": "KEENAM: LAIN-LAIN 5% = RM150. HABIS.",
-    "speak": "Keenam, lain-lain. Lima peratus, RM seratus lima puluh. Habis.",
+    "speak": "Keenam, lain-lain. Lima percent, seratus lima puluh ringgit. Habis.",
     "tail": 0.4,
     "ref": 3.66,
     "em": [5]
@@ -63,15 +63,15 @@
     "em": [6]
   },
   {
-    "text": "BELANJA DULU, TUNGGU BAKI. NAMPAK BETUL, KAN?",
+    "text": "BELANJA DULU, TUNGGU BAKI. NAMPAK BETUL, KAN? BAKI TU KOSONG.",
     "speak": "Belanja dulu, tunggu baki nak simpan. Nampak betul, kan? Baki tu kosong.",
     "tail": 1.0,
     "ref": 4.79,
-    "em": [6]
+    "em": [9]
   },
   {
-    "text": "HARI GAJI: RM300 PINDAH DULU, TINGGAL RM2,700.",
-    "speak": "Jadi, hari gaji, RM tiga ratus auto-transfer dulu. Tinggal RM dua ribu tujuh ratus.",
+    "text": "HARI GAJI: RM300 AUTO-TRANSFER DULU, TINGGAL RM2,700.",
+    "speak": "Jadi, hari gaji, tiga ratus ringgit auto-transfer dulu. Tinggal dua ribu tujuh ratus ringgit.",
     "tail": 0.45,
     "ref": 4.82,
     "em": [6]

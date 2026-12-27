@@ -214,6 +214,15 @@
         const TS = (i, sec) => S[i - 1] + sec * (L[i - 1] / REF[i - 1]);
         const END = (i) => S[i - 1] + L[i - 1];
         const DARK_BEATS = [10];
+        const DUR = (i) => T.beats[i - 1].dur;
+        const SW = (i) => (T.beats[i - 1].swords || T.beats[i - 1].words || []);
+        const norm = (s) => s.toLowerCase().replace(/[^\w%-]/g, "");
+        const WT = (i, target, fallback) => {
+          const ws = SW(i), t = norm(target);
+          for (let j = 0; j < ws.length; j++) { if (norm(ws[j].w) === t) return S[i - 1] + ws[j].ws; }
+          for (let j = 0; j < ws.length; j++) { if (norm(ws[j].w).indexOf(t) === 0) return S[i - 1] + ws[j].ws; }
+          return S[i - 1] + (fallback || 0);
+        };
 
         /* ---------- odometer ---------- */
         function buildOdo(el, nDigits, commaAfter) {
@@ -301,9 +310,10 @@
         tl.to("#cam", { scale: 1, duration: 1.8, ease: "power1.out" }, TS(1, 0.08));
         tl.fromTo("#gajiWord", { opacity: 0, y: -110, scale: 1.26, clipPath: "inset(0% 0% 100% 0%)" },
           { opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "power4.out" }, TS(1, 0.16));
-        tl.to("#gajiWord", { y: -150, opacity: 0, scale: 0.86, duration: 0.32, ease: "power2.in" }, END(1) - 1.55);
-        tl.set("#bar", { opacity: 1 }, END(1) - 1.36);
-        tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, END(1) - 1.35);
+        const gOut = S[0] + DUR(1) * 0.78;
+        tl.to("#gajiWord", { y: -150, opacity: 0, scale: 0.86, duration: 0.32, ease: "power2.in" }, gOut);
+        tl.set("#bar", { opacity: 1 }, gOut + 0.16);
+        tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.46, ease: "power3.out" }, gOut + 0.18);
 
         /* ================= BEAT 2 : total ================= */
         tl.to("#bar", { scaleY: 1, duration: 0.4, ease: "power3.out" }, TS(2, 0.04));
@@ -315,12 +325,12 @@
 
         /* ================= BEATS 3-8 : six bowls ================= */
         const bowls = [
-          { i: 3, seg: "#seg1", cut: "#cut1", row: "#row1", from: 3000, to: 1800, roll: 3.05 },
-          { i: 4, seg: "#seg2", cut: "#cut2", row: "#row2", from: 1800, to: 1200, roll: 1.35 },
-          { i: 5, seg: "#seg3", cut: "#cut3", row: "#row3", from: 1200, to: 750, roll: 1.5 },
-          { i: 6, seg: "#seg4", cut: "#cut4", row: "#row4", from: 750, to: 450, roll: 1.4 },
-          { i: 7, seg: "#seg5", cut: "#cut5", row: "#row5", from: 450, to: 150, roll: 2.35 },
-          { i: 8, seg: "#seg6", cut: null, row: "#row6", from: 150, to: 0, roll: 1.75 }
+          { i: 3, seg: "#seg1", cut: "#cut1", row: "#row1", from: 3000, to: 1800, amt: "seribu", rollDur: 0.72 },
+          { i: 4, seg: "#seg2", cut: "#cut2", row: "#row2", from: 1800, to: 1200, amt: "enam", rollDur: 0.62 },
+          { i: 5, seg: "#seg3", cut: "#cut3", row: "#row3", from: 1200, to: 750, amt: "empat", rollDur: 0.62 },
+          { i: 6, seg: "#seg4", cut: "#cut4", row: "#row4", from: 750, to: 450, amt: "tiga", rollDur: 0.62 },
+          { i: 7, seg: "#seg5", cut: "#cut5", row: "#row5", from: 450, to: 150, amt: "tiga", rollDur: 0.62 },
+          { i: 8, seg: "#seg6", cut: null, row: "#row6", from: 150, to: 0, amt: "seratus", rollDur: 0.62 }
         ];
         const ALLSEG = ["#seg1", "#seg2", "#seg3", "#seg4", "#seg5", "#seg6"];
         bowls.forEach(function (b) {
@@ -336,8 +346,8 @@
             tl.fromTo(b.cut, { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.24, ease: "power3.out" }, TS(b.i, 0.18));
           }
           tl.fromTo(b.row, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }, TS(b.i, 0.14));
-          tl.fromTo(cG, { v: b.from }, { v: b.to, duration: 0.62, ease: "power2.out",
-            onUpdate: () => odoLead(colsG, q('#nGaji'), cG.v, 190), immediateRender: false }, TS(b.i, b.roll));
+          tl.fromTo(cG, { v: b.from }, { v: b.to, duration: b.rollDur, ease: "power2.out",
+            onUpdate: () => odoLead(colsG, q('#nGaji'), cG.v, 190), immediateRender: false }, WT(b.i, b.amt, 1.2) - 0.08);
           tl.to(b.seg, { y: 0, duration: 0.24, ease: "power2.inOut" }, END(b.i) - 0.32);
           tl.to(others, { opacity: 1, duration: 0.22 }, END(b.i) - 0.3);
         });
@@ -347,14 +357,15 @@
         tl.to("#labGaji", { opacity: 0, duration: 0.2 }, TS(3, 0.4));
 
         /* beat 8 extra: RM0 */
-        tl.to("#numRow", { opacity: 0, duration: 0.18 }, TS(8, 2.18));
-        tl.fromTo("#zero", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power3.out" }, TS(8, 2.2));
+        const zT = WT(8, "seratus", 1.2) + 0.78;
+        tl.to("#numRow", { opacity: 0, duration: 0.18 }, zT);
+        tl.fromTo("#zero", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power3.out" }, zT + 0.02);
 
         /* ================= BEAT 9 : recap ================= */
-        tl.to("#cam", { scale: 1.02, duration: 1.2, ease: "power1.inOut" }, TS(9, 0.05));
-        tl.to(qa(".row"), { borderBottomColor: "rgba(17,17,17,0.85)", duration: 0.3, stagger: 0.05 }, TS(9, 0.15));
-        tl.fromTo("#labDiv", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.26 }, TS(9, 0.3));
-        tl.to(ALLSEG, { y: -6, duration: 0.12, yoyo: true, repeat: 1, stagger: 0.05, ease: "power1.out" }, TS(9, 1.3));
+        tl.to("#cam", { scale: 1.02, duration: 1.2, ease: "power1.inOut" }, S[8] + 0.02);
+        tl.to(qa(".row"), { borderBottomColor: "rgba(17,17,17,0.85)", duration: 0.3, stagger: 0.05 }, S[8] + 0.05);
+        tl.fromTo("#labDiv", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.26 }, WT(9, "Sekarang", 0.9) - 0.18);
+        tl.to(ALLSEG, { y: -6, duration: 0.12, yoyo: true, repeat: 1, stagger: 0.05, ease: "power1.out" }, WT(9, "tiap", 1.5) - 0.1);
 
         /* ================= BEAT 10 : dark, baki = 0 ================= */
         tl.to(["#numRow", "#zero", "#labBaki", "#labDiv", "#bar", "#ledger", "#row5plate", "#gajiWord", "#subBar", "#tagAuto"],
@@ -371,12 +382,13 @@
         tl.fromTo("#numRow2", { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
           { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.out" }, TS(10, 0.52));
         tl.fromTo("#limeBlock", { opacity: 0 }, { opacity: 1, duration: 0.24 }, TS(10, 0.56));
-        tl.fromTo(cS, { v: 300 }, { v: 0, duration: 1.25, ease: "power2.inOut",
-          onUpdate: () => odoLead(colsS, q('#nSisa'), cS.v, 220), immediateRender: false }, TS(10, 1.15));
-        tl.to("#limeBlock", { scaleX: 0, duration: 1.25, ease: "power2.inOut" }, TS(10, 1.15));
-        tl.fromTo("#labSisa2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, TS(10, 1.2));
+        const kT = WT(10, "kosong", 2.2);
+        tl.fromTo(cS, { v: 300 }, { v: 0, duration: 0.95, ease: "power2.inOut",
+          onUpdate: () => odoLead(colsS, q('#nSisa'), cS.v, 220), immediateRender: false }, kT - 1.02);
+        tl.to("#limeBlock", { scaleX: 0, duration: 0.95, ease: "power2.inOut" }, kT - 1.02);
+        tl.fromTo("#labSisa2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, kT - 0.95);
         tl.fromTo("#kosong", { opacity: 0, scale: 1.3, clipPath: "inset(0% 0% 100% 0%)" },
-          { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power4.out" }, TS(10, 2.7));
+          { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "power4.out" }, kT - 0.04);
 
         /* ================= BEAT 11 : swap order ================= */
         tl.to(["#labSisa", "#numRow2", "#limeBlock", "#kosong", "#labSisa2"], { opacity: 0, duration: 0.2 }, TS(11, 0.0));
@@ -388,13 +400,14 @@
         tl.to("#gridG", { stroke: INK, opacity: 0.10, duration: 0.16 }, TS(11, 0.34));
         tl.to(qa(".hdr"), { color: INK, duration: 0.16 }, TS(11, 0.34));
         tl.to("#cam", { scale: 1.0, duration: 0.7, ease: "power2.inOut" }, TS(11, 0.03));
-        tl.set("#bar", { opacity: 1 }, TS(11, 0.54));
-        tl.to("#seg5", { y: -58, duration: 0.22, ease: "power2.out" }, TS(11, 1.3));
-        tl.to("#seg5", { x: -795.6, duration: 0.78, ease: "power2.inOut" }, TS(11, 1.45));
-        tl.to(["#seg1", "#seg2", "#seg3", "#seg4"], { x: 93.6, duration: 0.78, ease: "power2.inOut" }, TS(11, 1.45));
-        tl.to("#seg5", { y: 0, duration: 0.26, ease: "back.out(1.6)" }, TS(11, 2.22));
-        tl.fromTo("#tagAuto", { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, TS(11, 2.38));
-        tl.fromTo("#subBar", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.28 }, TS(11, 2.7));
+        const aT = WT(11, "auto-transfer", 2.0);
+        tl.set("#bar", { opacity: 1 }, TS(11, 0.5));
+        tl.to("#seg5", { y: -58, duration: 0.2, ease: "power2.out" }, aT - 0.1);
+        tl.to("#seg5", { x: -795.6, duration: 0.72, ease: "power2.inOut" }, aT + 0.08);
+        tl.to(["#seg1", "#seg2", "#seg3", "#seg4"], { x: 93.6, duration: 0.72, ease: "power2.inOut" }, aT + 0.08);
+        tl.to("#seg5", { y: 0, duration: 0.24, ease: "back.out(1.6)" }, aT + 0.78);
+        tl.fromTo("#tagAuto", { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, aT + 0.94);
+        tl.fromTo("#subBar", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.28 }, WT(11, "dua", 3.4) - 0.12);
         tl.to("#cam", { scale: 1.02, duration: 1.4, ease: "power1.inOut" }, TS(11, 0.6));
 
         /* ================= BEAT 12 : end card ================= */
