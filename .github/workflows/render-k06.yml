@@ -116,6 +116,12 @@ jobs:
         env:
           TEMPO: "1.12"
         run: python scripts/post_vo.py k06/assets
+      - name: Pace the voice (fast start, progressively slower finish)
+        env:
+          RATE_START: "22.0"
+          RATE_END: "15.0"
+          RATE_CLAMP: "0.30"
+        run: python scripts/rate_vo.py k06/scenes.json k06/assets
       - name: Build composition from real VO durations
         run: python k06/build.py
       - name: Lint composition
