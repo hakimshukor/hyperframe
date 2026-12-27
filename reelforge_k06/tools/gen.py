@@ -227,14 +227,15 @@ def html_parts():
     # s09 recap
     rows = []
     for i, (name, pct, rm, *_rest) in enumerate(BOWLS):
-        rows.append(f'          <div class="row" data-i="{i}" style="top:{32 + i * 7.4}vh">'
+        rows.append(f'          <div class="row" data-i="{i}" style="top:{28 + i * 7.0}vh">'
                     f'<span class="rn">0{i + 1}</span><span class="rname">{name}</span>'
                     f'<span class="rpct">{pct}</span><span class="rrm">{rm}</span></div>')
-    body = ('        <div class="ink lbl" id="s9l" style="left:8vw;top:8vh">AGIHAN CONTOH · RM3,000</div>\n'
+    body = ('        <div class="ink lbl" id="s9l" style="left:8vw;top:6vh">AGIHAN CONTOH · RM3,000</div>\n'
             + build_bar(None).replace('class="bar"', 'class="bar live" id="bar9"') + "\n"
             '        <div class="ink" id="tbl" style="left:8vw;right:8vw;top:0;height:100vh">\n'
             + "\n".join(rows) + "\n        </div>")
     extra = """
+        .free-s09 #bar9 { top: 12vh; }
         .free-s09 .row { position: absolute; left: 8vw; right: 8vw; height: 6.2vh;
           display: flex; align-items: center; border-bottom: 1px solid rgba(17,17,17,0.16);
           font-weight: 900; }
