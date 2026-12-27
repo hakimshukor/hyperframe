@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "s01",
+  "status": "passed",
+  "checkedAt": "2026-12-27T13:51:36Z",
+  "evidence": {
+    "strip": "k06-reelforge-pilot-s01-strip (GH run 52116714302)",
+    "notes": "entrance 0.4s ok; GAJI. slam readable; subtitle karaoke boxes render; living loop pending check"
+  }
+}
