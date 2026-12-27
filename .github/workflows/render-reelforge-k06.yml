@@ -50,17 +50,20 @@ jobs:
           cp -r reelforge_k06/. /tmp/rf/projects/k06/
           ls /tmp/rf/projects/k06
       - name: Pilot gate — compile + render s01 alone, make strip
+        id: pilot
+        if: hashFiles('reelforge_k06/direction/pilot.json') == ''
         run: |
           cd /tmp/rf
           python3 projects/k06/tools/pilot_setup.py
           node bin/vf compile projects/_pilot_k06 --preset projects/k06/k06-preset.json --format 9:16 --fps 30
           cd projects/_pilot_k06/build
-          CHROME_PATH=/usr/bin/google-chrome npx hyperframes render . --workers 2 --quality draft -o ../renders/pilot.mp4
+          CHROME_PATH=/usr/bin/google-chrome npx --yes hyperframes@0.10.65 render . --format mp4 --fps 30 --quality draft --workers 2 --output ../renders/pilot.mp4
           cd ..
           mkdir -p strip
           ffmpeg -y -v error -i renders/pilot.mp4 -vf "fps=4,scale=300:-2,tile=4x1" -frames:v 1 strip/pilot-strip.png
           ls -la renders strip
       - name: Upload pilot strip
+        if: steps.pilot.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: k06-reelforge-pilot-s01-strip
@@ -79,7 +82,7 @@ jobs:
         if: steps.full.outputs.ready == '1' && (github.event_name == 'push' || inputs.mode == 'preview720p30')
         run: |
           cd /tmp/rf/projects/k06/build
-          CHROME_PATH=/usr/bin/google-chrome npx hyperframes render . --workers 3 --quality draft -o ../renders/k06_rf_raw.mp4
+          CHROME_PATH=/usr/bin/google-chrome npx --yes hyperframes@0.10.65 render . --format mp4 --fps 30 --quality draft --workers 2 --output ../renders/k06_rf_raw.mp4
           ffmpeg -y -v error -i ../renders/k06_rf_raw.mp4 -vf scale=720:-2 -c:v libx264 -crf 23 -preset veryfast -c:a aac ../renders/k06_reelforge_720p30.mp4
           ls -lh ../renders
       - name: Upload preview to Drive
@@ -96,7 +99,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'final1080p60'
         run: |
           cd /tmp/rf/projects/k06/build
-          CHROME_PATH=/usr/bin/google-chrome npx hyperframes render . --fps 60 --quality high --workers 3 -o ../renders/k06_reelforge_1080p60.mp4
+          CHROME_PATH=/usr/bin/google-chrome npx --yes hyperframes@0.10.65 render . --format mp4 --fps 60 --workers 2 --output ../renders/k06_reelforge_1080p60.mp4
           ls -lh ../renders
       - name: Upload final to Drive
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'final1080p60'
