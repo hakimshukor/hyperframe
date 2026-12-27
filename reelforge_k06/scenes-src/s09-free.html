@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ms">
+  <body>
+    <template>
+      <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        main.free-s09 {
+          position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+          background: var(--rf-bg, #F7F7F2); color: var(--rf-text, #111111);
+          font-family: var(--rf-font-sans, "Pretendard", system-ui, sans-serif);
+        }
+        .free-s09 .ink { position: absolute; }
+        .free-s09 .hud {
+          position: absolute; top: 4.4vh; font-size: 2.0vw; font-weight: 700;
+          letter-spacing: 0.2em; color: var(--rf-muted-text, #5b5850); opacity: 0.85;
+        }
+        .free-s09 .hud-l { left: 8vw; }
+        .free-s09 .hud-r { right: 8vw; }
+        .free-s09 .rule { position: absolute; left: 8vw; right: 8vw; height: 1px;
+          background: var(--rf-hairline-strong, #111111); opacity: 0.18; }
+        .free-s09 .big { font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; }
+        .free-s09 .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
+          color: var(--rf-muted-text, #5b5850); }
+        .free-s09 .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
+          display: flex; transform-origin: left center; }
+        .free-s09 .seg { height: 100%; background: var(--rf-text, #111111); }
+        .free-s09 .seg.on { background: var(--rf-accent, #D7FF00); }
+        .free-s09 .num { position: absolute; left: 8vw; font-weight: 900;
+          letter-spacing: -0.05em; line-height: 0.9; }
+        .free-s09 .rm { font-size: 8vw; font-weight: 900; letter-spacing: -0.02em; }
+        @keyframes s09-breathe { from { opacity: 0.86; filter: brightness(0.96); }
+          to { opacity: 1; filter: brightness(1.05); } }
+        .free-s09 .live { animation: s09-breathe 2.2s ease-in-out infinite alternate;
+          animation-delay: calc(var(--rf-scene-start, 0s) + 1.0s); }
+
+        .free-s09 .row { position: absolute; left: 8vw; right: 8vw; height: 6.2vh;
+          display: flex; align-items: center; border-bottom: 1px solid rgba(17,17,17,0.16);
+          font-weight: 900; }
+        .free-s09 .rn { width: 8vw; font-size: 2.1vw; letter-spacing: 0.14em; opacity: 0.55; }
+        .free-s09 .rname { flex: 1; font-size: 4.2vw; letter-spacing: -0.01em; }
+        .free-s09 .rpct { width: 10vw; text-align: right; font-size: 3vw; opacity: 0.65; }
+        .free-s09 .rrm { width: 16vw; text-align: right; font-size: 4.2vw; }
+        .free-s09 #bar9 .seg:nth-child(5) { background: var(--rf-accent, #D7FF00); }
+
+      </style>
+      <main class="free-s09" data-composition-id="free-s09" data-rf-fragment-version="1.0">
+        <div class="hud hud-l">K06 · AGIHAN GAJI</div>
+        <div class="hud hud-r">GAJI RM3,000 / BULAN</div>
+        <div class="ink lbl" id="s9l" style="left:8vw;top:8vh">AGIHAN CONTOH · RM3,000</div>
+        <div class="bar live" id="bar9">
+          <div class="seg" data-bowl="1" style="width:40%"></div>
+          <div class="seg" data-bowl="2" style="width:20%"></div>
+          <div class="seg" data-bowl="3" style="width:15%"></div>
+          <div class="seg" data-bowl="4" style="width:10%"></div>
+          <div class="seg" data-bowl="5" style="width:10%"></div>
+          <div class="seg" data-bowl="6" style="width:5%"></div>
+        </div>
+        <div class="ink" id="tbl" style="left:8vw;right:8vw;top:0;height:100vh">
+          <div class="row" data-i="0" style="top:32.0vh"><span class="rn">01</span><span class="rname">KEPERLUAN</span><span class="rpct">40%</span><span class="rrm">RM1,200</span></div>
+          <div class="row" data-i="1" style="top:39.4vh"><span class="rn">02</span><span class="rname">MAKAN</span><span class="rpct">20%</span><span class="rrm">RM600</span></div>
+          <div class="row" data-i="2" style="top:46.8vh"><span class="rn">03</span><span class="rname">HUTANG</span><span class="rpct">15%</span><span class="rrm">RM450</span></div>
+          <div class="row" data-i="3" style="top:54.2vh"><span class="rn">04</span><span class="rname">TRANSPORT</span><span class="rpct">10%</span><span class="rrm">RM300</span></div>
+          <div class="row" data-i="4" style="top:61.6vh"><span class="rn">05</span><span class="rname">SIMPANAN</span><span class="rpct">10%</span><span class="rrm">RM300</span></div>
+          <div class="row" data-i="5" style="top:69.0vh"><span class="rn">06</span><span class="rname">LAIN-LAIN</span><span class="rpct">5%</span><span class="rrm">RM150</span></div>
+        </div>
+      </main>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#s9l", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.03);
+          tl.fromTo("#bar9", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.05);
+          tl.fromTo(".row", { opacity: 0, x: "-2vw" }, { opacity: 1, x: 0, duration: 0.26, stagger: 0.09 }, 0.15);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["free-s09"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

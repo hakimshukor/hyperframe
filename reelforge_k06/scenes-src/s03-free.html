@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ms">
+  <body>
+    <template>
+      <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        main.free-s03 {
+          position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+          background: var(--rf-bg, #F7F7F2); color: var(--rf-text, #111111);
+          font-family: var(--rf-font-sans, "Pretendard", system-ui, sans-serif);
+        }
+        .free-s03 .ink { position: absolute; }
+        .free-s03 .hud {
+          position: absolute; top: 4.4vh; font-size: 2.0vw; font-weight: 700;
+          letter-spacing: 0.2em; color: var(--rf-muted-text, #5b5850); opacity: 0.85;
+        }
+        .free-s03 .hud-l { left: 8vw; }
+        .free-s03 .hud-r { right: 8vw; }
+        .free-s03 .rule { position: absolute; left: 8vw; right: 8vw; height: 1px;
+          background: var(--rf-hairline-strong, #111111); opacity: 0.18; }
+        .free-s03 .big { font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; }
+        .free-s03 .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
+          color: var(--rf-muted-text, #5b5850); }
+        .free-s03 .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
+          display: flex; transform-origin: left center; }
+        .free-s03 .seg { height: 100%; background: var(--rf-text, #111111); }
+        .free-s03 .seg.on { background: var(--rf-accent, #D7FF00); }
+        .free-s03 .num { position: absolute; left: 8vw; font-weight: 900;
+          letter-spacing: -0.05em; line-height: 0.9; }
+        .free-s03 .rm { font-size: 8vw; font-weight: 900; letter-spacing: -0.02em; }
+        @keyframes s03-breathe { from { opacity: 0.86; filter: brightness(0.96); }
+          to { opacity: 1; filter: brightness(1.05); } }
+        .free-s03 .live { animation: s03-breathe 2.2s ease-in-out infinite alternate;
+          animation-delay: calc(var(--rf-scene-start, 0s) + 1.0s); }
+
+        .free-s03 .bar .seg { opacity: 0.16; }
+        .free-s03 .bar .seg.on { opacity: 1; }
+        
+      </style>
+      <main class="free-s03" data-composition-id="free-s03" data-rf-fragment-version="1.0">
+        <div class="hud hud-l">K06 · AGIHAN GAJI</div>
+        <div class="hud hud-r">GAJI RM3,000 / BULAN</div>
+        <div class="ink lbl" id="l" style="left:8vw;top:6vh">CONTOH</div>
+        <div class="num" style="left:8vw;top:9vh"><span class="rm">RM</span><span id="n" class="big" style="font-size:15vw">1,800</span></div>
+        <div class="ink big" id="w" style="left:8vw;top:26vh;font-size:11.5vw">KEPERLUAN</div>
+        <div class="ink big live" id="amt" style="left:8vw;top:35vh;font-size:6vw">40% · RM1,200</div>
+        <div class="bar">
+          <div class="seg on" data-bowl="1" style="width:40%"></div>
+          <div class="seg" data-bowl="2" style="width:20%"></div>
+          <div class="seg" data-bowl="3" style="width:15%"></div>
+          <div class="seg" data-bowl="4" style="width:10%"></div>
+          <div class="seg" data-bowl="5" style="width:10%"></div>
+          <div class="seg" data-bowl="6" style="width:5%"></div>
+        </div>
+      </main>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const p = { v: 3000 };
+          const fmt = (v) => Math.round(v).toLocaleString("en-US");
+          const amt = document.getElementById("n");
+          amt.textContent = fmt(3000);
+          tl.fromTo("#n", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+          tl.fromTo("#l", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+          tl.fromTo("#w", { opacity: 0, y: "3vh" }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+          tl.fromTo("#amt", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.12);
+          tl.fromTo(".bar", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "power2.out" }, 0.02);
+          tl.fromTo(".bar .seg.on", { y: 0 }, { y: "-1.6vh", duration: 0.22, ease: "power2.out" }, 0.12);
+          tl.fromTo(p, { v: 3000 }, { v: 1800, duration: 0.8, ease: "power2.out", immediateRender: false,
+            onUpdate: () => { amt.textContent = fmt(p.v); } }, 0.55);
+          tl.to(".bar .seg.on", { filter: "brightness(1.06)", duration: 0.4, yoyo: true, repeat: -1 }, 0.5);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["free-s03"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

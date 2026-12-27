@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ms">
+  <body>
+    <template>
+      <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        main.free-s02 {
+          position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+          background: var(--rf-bg, #F7F7F2); color: var(--rf-text, #111111);
+          font-family: var(--rf-font-sans, "Pretendard", system-ui, sans-serif);
+        }
+        .free-s02 .ink { position: absolute; }
+        .free-s02 .hud {
+          position: absolute; top: 4.4vh; font-size: 2.0vw; font-weight: 700;
+          letter-spacing: 0.2em; color: var(--rf-muted-text, #5b5850); opacity: 0.85;
+        }
+        .free-s02 .hud-l { left: 8vw; }
+        .free-s02 .hud-r { right: 8vw; }
+        .free-s02 .rule { position: absolute; left: 8vw; right: 8vw; height: 1px;
+          background: var(--rf-hairline-strong, #111111); opacity: 0.18; }
+        .free-s02 .big { font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; }
+        .free-s02 .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
+          color: var(--rf-muted-text, #5b5850); }
+        .free-s02 .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
+          display: flex; transform-origin: left center; }
+        .free-s02 .seg { height: 100%; background: var(--rf-text, #111111); }
+        .free-s02 .seg.on { background: var(--rf-accent, #D7FF00); }
+        .free-s02 .num { position: absolute; left: 8vw; font-weight: 900;
+          letter-spacing: -0.05em; line-height: 0.9; }
+        .free-s02 .rm { font-size: 8vw; font-weight: 900; letter-spacing: -0.02em; }
+        @keyframes s02-breathe { from { opacity: 0.86; filter: brightness(0.96); }
+          to { opacity: 1; filter: brightness(1.05); } }
+        .free-s02 .live { animation: s02-breathe 2.2s ease-in-out infinite alternate;
+          animation-delay: calc(var(--rf-scene-start, 0s) + 1.0s); }
+
+      </style>
+      <main class="free-s02" data-composition-id="free-s02" data-rf-fragment-version="1.0">
+        <div class="hud hud-l">K06 · AGIHAN GAJI</div>
+        <div class="hud hud-r">GAJI RM3,000 / BULAN</div>
+        <div class="ink lbl" id="l2" style="left:8vw;top:16vh">CONTOH GAJI SEBULAN</div>
+        <div class="num" style="top:21vh"><span class="rm">RM</span><span id="n2" class="big" style="font-size:26vw">0</span></div>
+        <div class="bar">
+          <div class="seg" data-bowl="1" style="width:40%"></div>
+          <div class="seg" data-bowl="2" style="width:20%"></div>
+          <div class="seg" data-bowl="3" style="width:15%"></div>
+          <div class="seg" data-bowl="4" style="width:10%"></div>
+          <div class="seg" data-bowl="5" style="width:10%"></div>
+          <div class="seg" data-bowl="6" style="width:5%"></div>
+        </div>
+        <div class="rule" style="top:60vh"></div>
+      </main>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const p = { v: 0 };
+          const fmt = (v) => Math.round(v).toLocaleString("en-US");
+          tl.fromTo("#l2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05);
+          tl.fromTo(".bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.1);
+          tl.fromTo(".num", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.1);
+          tl.fromTo(p, { v: 0 }, { v: 3000, duration: 1.1, ease: "power2.out", immediateRender: false,
+            onUpdate: () => { document.getElementById("n2").textContent = fmt(p.v); } }, 0.15);
+          tl.to("#n2", { color: "var(--rf-accent, #D7FF00)", duration: 0.2 }, 0.55);
+          tl.to("#n2", { color: "var(--rf-text, #111111)", duration: 0.2 }, 1.0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["free-s02"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

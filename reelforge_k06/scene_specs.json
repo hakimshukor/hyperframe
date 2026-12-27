@@ -1,0 +1,350 @@
+{
+  "version": "1.0.0",
+  "projectId": "k06-agihan-gaji",
+  "scenes": [
+    {
+      "sceneId": "s01",
+      "sceneNumber": 1,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s01-free.html",
+      "narration": "GAJI MASUK. KE MANA DUIT TU PERGI?",
+      "narration_tts": "Gaji masuk, tapi kau tak tahu duit tu pergi mana.",
+      "altText": "Skrin krim dengan perkataan besar GAJI. hitam, garis halus di bawahnya memanjang.",
+      "mood": "urgent",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "GAJI.",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s02",
+      "sceneNumber": 2,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s02-free.html",
+      "narration": "CONTOH: RM3,000. JOM KITA TENGOK KE MANA DUIT TU PERGI.",
+      "narration_tts": "Contoh, tiga ribu ringgit sebulan. Jom kita tengok ke mana duit tu pergi.",
+      "altText": "Nombor besar RM 3,000 naik dari sifar; bar hitam panjang tumbuh di bawahnya.",
+      "mood": "informative",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "RM 3,000",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s03",
+      "sceneNumber": 3,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s03-free.html",
+      "narration": "PERTAMA: KEPERLUAN 40% = RM1,200",
+      "narration_tts": "Pertama, keperluan. Empat puluh percent, seribu dua ratus ringgit.",
+      "altText": "Bar pecah dua: segmen kanan keperluan menyala lime, baki malap; nombor turun ke RM 1,800.",
+      "mood": "informative",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "KEPERLUAN",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s04",
+      "sceneNumber": 4,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s04-free.html",
+      "narration": "KEDUA: MAKAN 20% = RM600",
+      "narration_tts": "Kedua, makan. Dua puluh percent, enam ratus ringgit.",
+      "altText": "Segmen makan menyala lime dan terangkat; bar lain redam; nombor turun ke RM 1,200.",
+      "mood": "informative",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "MAKAN",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s05",
+      "sceneNumber": 5,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s05-free.html",
+      "narration": "KETIGA: HUTANG 15% = RM450",
+      "narration_tts": "Ketiga, hutang. Lima belas percent, empat ratus lima puluh ringgit.",
+      "altText": "Segmen hutang menyala lime; nombor turun ke RM 750.",
+      "mood": "informative",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "HUTANG",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s06",
+      "sceneNumber": 6,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s06-free.html",
+      "narration": "KEEMPAT: TRANSPORT 10% = RM300",
+      "narration_tts": "Keempat, transport. Sepuluh percent, tiga ratus ringgit.",
+      "altText": "Segmen transport menyala lime; nombor turun ke RM 450.",
+      "mood": "informative",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "TRANSPORT",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s07",
+      "sceneNumber": 7,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s07-free.html",
+      "narration": "KELIMA: SIMPANAN 10% = RM300",
+      "narration_tts": "Kelima, simpanan. Sepuluh percent, tiga ratus ringgit. Ni yang kena pindah dulu.",
+      "altText": "Segmen simpanan menyala lime dan naik paling tinggi; nombor turun ke RM 150.",
+      "mood": "triumphant",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "SIMPANAN",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s08",
+      "sceneNumber": 8,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s08-free.html",
+      "narration": "KEENAM: LAIN-LAIN 5% = RM150. HABIS.",
+      "narration_tts": "Keenam, lain-lain. Lima percent, seratus lima puluh ringgit. Habis.",
+      "altText": "Segmen kecil lain-lain menyala; nombor jatuh ke RM 0 dan bertukar kepada RM 0.",
+      "mood": "informative",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "LAIN-LAIN",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s09",
+      "sceneNumber": 9,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s09-free.html",
+      "narration": "SETTLE DAH EXPENSES KITA SEBULAN. TIAP RINGGIT ADA TEMPAT.",
+      "narration_tts": "Settle dah expenses kita sebulan. Sekarang tiap ringgit ada tempat.",
+      "altText": "Bar penuh enam segmen; enam baris agihan dengan jumlah RM terpapar.",
+      "mood": "contemplative",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "SETTLE DAH EXPENSES",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s10",
+      "sceneNumber": 10,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s10-free.html",
+      "narration": "BELANJA DULU, TUNGGU BAKI. NAMPAK BETUL, KAN? BAKI TU KOSONG.",
+      "narration_tts": "Belanja dulu, tunggu baki nak simpan. Nampak betul, kan? Baki tu kosong.",
+      "altText": "Latar hitam: RM 300 turun ke sifar, jalur lime mengecut, perkataan KOSONG. melantun masuk.",
+      "mood": "somber",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "KOSONG.",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s11",
+      "sceneNumber": 11,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s11-free.html",
+      "narration": "HARI GAJI: RM300 AUTO DEBIT DULU, TINGGAL RM2,700.",
+      "narration_tts": "Jadi, hari gaji, tiga ratus ringgit auto debit dulu. Tinggal dua ribu tujuh ratus ringgit.",
+      "altText": "Bar disusun semula: segmen lime di depan, tag AUTO DEBIT · HARI GAJI, label RM2,700.",
+      "mood": "triumphant",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "AUTO DEBIT",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    },
+    {
+      "sceneId": "s12",
+      "sceneNumber": 12,
+      "layout": "free",
+      "sourceHtml": "scenes-src/s12-free.html",
+      "narration": "JANGAN LUPA LIKE, SHARE DAN FOLLOW! CIAO!",
+      "narration_tts": "Jangan lupa like, share dan follow! Ciao!",
+      "altText": "Kad akhir: GAJI MASUK, / BAHAGI DULU. atas plat lime, nama HAKIM SHUKOR dan nota kecil.",
+      "mood": "triumphant",
+      "reveal": "fade_in",
+      "emphasis": "keyword",
+      "headline": "BAHAGI DULU.",
+      "items": [],
+      "source": "K06 · Video Content Bank (ReelForge rebuild)",
+      "visual_kind": "none",
+      "kenBurns": {
+        "enabled": false,
+        "zoomFactor": 1,
+        "zoomDirection": "in",
+        "panDirection": "none"
+      },
+      "subtitleMode": "karaoke"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s01",
+      "to": "s02",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s02",
+      "to": "s03",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s03",
+      "to": "s04",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s04",
+      "to": "s05",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s05",
+      "to": "s06",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s06",
+      "to": "s07",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s07",
+      "to": "s08",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s08",
+      "to": "s09",
+      "type": "cut",
+      "duration": 0
+    },
+    {
+      "from": "s09",
+      "to": "s10",
+      "type": "fade",
+      "duration": 0.2
+    },
+    {
+      "from": "s10",
+      "to": "s11",
+      "type": "fade",
+      "duration": 0.2
+    },
+    {
+      "from": "s11",
+      "to": "s12",
+      "type": "fade",
+      "duration": 0.2
+    }
+  ]
+}

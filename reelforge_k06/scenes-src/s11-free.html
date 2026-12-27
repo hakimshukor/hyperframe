@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms">
+  <body>
+    <template>
+      <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        main.free-s11 {
+          position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+          background: var(--rf-bg, #F7F7F2); color: var(--rf-text, #111111);
+          font-family: var(--rf-font-sans, "Pretendard", system-ui, sans-serif);
+        }
+        .free-s11 .ink { position: absolute; }
+        .free-s11 .hud {
+          position: absolute; top: 4.4vh; font-size: 2.0vw; font-weight: 700;
+          letter-spacing: 0.2em; color: var(--rf-muted-text, #5b5850); opacity: 0.85;
+        }
+        .free-s11 .hud-l { left: 8vw; }
+        .free-s11 .hud-r { right: 8vw; }
+        .free-s11 .rule { position: absolute; left: 8vw; right: 8vw; height: 1px;
+          background: var(--rf-hairline-strong, #111111); opacity: 0.18; }
+        .free-s11 .big { font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; }
+        .free-s11 .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
+          color: var(--rf-muted-text, #5b5850); }
+        .free-s11 .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
+          display: flex; transform-origin: left center; }
+        .free-s11 .seg { height: 100%; background: var(--rf-text, #111111); }
+        .free-s11 .seg.on { background: var(--rf-accent, #D7FF00); }
+        .free-s11 .num { position: absolute; left: 8vw; font-weight: 900;
+          letter-spacing: -0.05em; line-height: 0.9; }
+        .free-s11 .rm { font-size: 8vw; font-weight: 900; letter-spacing: -0.02em; }
+        @keyframes s11-breathe { from { opacity: 0.86; filter: brightness(0.96); }
+          to { opacity: 1; filter: brightness(1.05); } }
+        .free-s11 .live { animation: s11-breathe 2.2s ease-in-out infinite alternate;
+          animation-delay: calc(var(--rf-scene-start, 0s) + 1.0s); }
+
+        .free-s11 .bar .seg { opacity: 0.9; }
+        .free-s11 .bar .seg:first-child { transform: translateY(-1.2vh); }
+
+      </style>
+      <main class="free-s11" data-composition-id="free-s11" data-rf-fragment-version="1.0">
+        <div class="hud hud-l">K06 · AGIHAN GAJI</div>
+        <div class="hud hud-r">GAJI RM3,000 / BULAN</div>
+        <div class="ink big" id="tag11" style="left:8vw;top:24vh;font-size:5vw;background:var(--rf-accent,#D7FF00);padding:1.4vh 2.2vw">AUTO DEBIT · HARI GAJI</div>
+        <div class="bar live" id="bar11" style="top:44vh">
+          <div class="seg on" style="width:10%"></div>          <div class="seg" style="width:40%"></div>          <div class="seg" style="width:20%"></div>          <div class="seg" style="width:15%"></div>          <div class="seg" style="width:10%"></div>          <div class="seg" style="width:5%"></div>
+        </div>
+        <div class="ink big" id="sub11" style="left:8vw;top:58vh;font-size:4.2vw">BAKI UNTUK BELANJA · RM2,700</div>
+      </main>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#bar11", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.05);
+          tl.fromTo("#tag11", { opacity: 0, y: "-2vh", scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 0.35);
+          tl.fromTo("#sub11", { opacity: 0, x: "-2vw" }, { opacity: 1, x: 0, duration: 0.3 }, 0.6);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["free-s11"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+name: render-reelforge-k06
+
+on:
+  push:
+    branches: ["video/k06-reelforge"]
+    paths:
+      - "reelforge_k06/**"
+      - ".github/workflows/render-reelforge-k06.yml"
+      - "scripts/upload_to_drive.py"
+      - "scripts/delete_from_drive.py"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview720p30 or final1080p60"
+        type: choice
+        options: [preview720p30, final1080p60]
+        default: preview720p30
+      delete_file_id:
+        description: "Optional Drive file id to delete after a successful upload"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-reelforge-k06
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ensure ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Clone ReelForge engine (gongnyang/reelforge) into the runner
+        run: |
+          git clone --depth 1 https://github.com/gongnyang/reelforge.git /tmp/rf
+          cd /tmp/rf
+          npm install --omit=dev --no-audit --no-fund
+      - name: Install K06 project into the engine
+        run: |
+          mkdir -p /tmp/rf/projects/k06
+          cp -r reelforge_k06/. /tmp/rf/projects/k06/
+          ls /tmp/rf/projects/k06
+      - name: Pilot gate — compile + render s01 alone, make strip
+        run: |
+          cd /tmp/rf
+          python3 projects/k06/tools/pilot_setup.py
+          node bin/vf compile projects/_pilot_k06 --preset projects/k06/k06-preset.json --format 9:16 --fps 30
+          cd projects/_pilot_k06/build
+          CHROME_PATH=/usr/bin/google-chrome npx hyperframes render . --workers 2 --quality draft -o ../renders/pilot.mp4
+          cd ..
+          mkdir -p strip
+          ffmpeg -y -v error -i renders/pilot.mp4 -vf "fps=4,scale=300:-2,tile=4x1" -frames:v 1 strip/pilot-strip.png
+          ls -la renders strip
+      - name: Upload pilot strip
+        uses: actions/upload-artifact@v4
+        with:
+          name: k06-reelforge-pilot-s01-strip
+          path: /tmp/rf/projects/_pilot_k06/strip/pilot-strip.png
+          if-no-files-found: error
+      - name: Compile full project (needs direction/pilot.json)
+        id: full
+        run: |
+          cd /tmp/rf
+          if [ ! -f projects/k06/direction/pilot.json ]; then
+            echo "pilot.json missing — stopping after pilot gate"; echo "ready=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          node bin/vf compile projects/k06 --preset projects/k06/k06-preset.json --format 9:16 --fps 30
+          echo "ready=1" >> "$GITHUB_OUTPUT"
+      - name: Render draft 720p30 preview
+        if: steps.full.outputs.ready == '1' && (github.event_name == 'push' || inputs.mode == 'preview720p30')
+        run: |
+          cd /tmp/rf/projects/k06/build
+          CHROME_PATH=/usr/bin/google-chrome npx hyperframes render . --workers 3 --quality draft -o ../renders/k06_rf_raw.mp4
+          ffmpeg -y -v error -i ../renders/k06_rf_raw.mp4 -vf scale=720:-2 -c:v libx264 -crf 23 -preset veryfast -c:a aac ../renders/k06_reelforge_720p30.mp4
+          ls -lh ../renders
+      - name: Upload preview to Drive
+        if: steps.full.outputs.ready == '1' && (github.event_name == 'push' || inputs.mode == 'preview720p30')
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: /tmp/rf/projects/k06/renders/k06_reelforge_720p30.mp4
+          FILE_NAME: k06_reelforge_preview_720p30_run${{ github.run_number }}.mp4
+        run: python3 scripts/upload_to_drive.py
+      - name: Render final 1080p60
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'final1080p60'
+        run: |
+          cd /tmp/rf/projects/k06/build
+          CHROME_PATH=/usr/bin/google-chrome npx hyperframes render . --fps 60 --quality high --workers 3 -o ../renders/k06_reelforge_1080p60.mp4
+          ls -lh ../renders
+      - name: Upload final to Drive
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'final1080p60'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          FILE_PATH: /tmp/rf/projects/k06/renders/k06_reelforge_1080p60.mp4
+          FILE_NAME: k06_reelforge_final_1080p60.mp4
+        run: python3 scripts/upload_to_drive.py
+      - name: Delete superseded preview from Drive
+        if: inputs.delete_file_id != ''
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python3 scripts/delete_from_drive.py "${{ inputs.delete_file_id }}"
+      - name: Clean workspace
+        if: always()
+        run: rm -rf /tmp/rf/projects/k06/renders /tmp/rf/projects/k06/build /tmp/rf/projects/_pilot_k06

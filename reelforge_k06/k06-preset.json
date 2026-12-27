@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "presetId": "k06-paper",
+  "colors": {
+    "background": "#F7F7F2",
+    "surface": "#EFEFE7",
+    "panel": "#FFFFFF",
+    "text": "#111111",
+    "mutedText": "#5B5850",
+    "accent": "#D7FF00",
+    "accentAlt": "#B7DC00",
+    "onAccent": "#111111",
+    "inkSubtle": "#6E6A60",
+    "inkTertiary": "#8A8578",
+    "surface2": "#E9E9DF",
+    "surface3": "#DEDED3",
+    "hairline": "#D8D8CC",
+    "hairlineStrong": "#B9B9AC",
+    "success": "#1C7C54",
+    "shadow": "#111111",
+    "primary": "#111111",
+    "onPrimary": "#F7F7F2"
+  },
+  "moods": {
+    "urgent": {
+      "accent": "#D7FF00",
+      "speed": "fast",
+      "glow": "none"
+    },
+    "informative": {
+      "accent": "#D7FF00",
+      "speed": "normal",
+      "glow": "none"
+    },
+    "contemplative": {
+      "accent": "#D7FF00",
+      "speed": "slow",
+      "glow": "none"
+    },
+    "somber": {
+      "accent": "#D7FF00",
+      "speed": "slow",
+      "glow": "none"
+    },
+    "triumphant": {
+      "accent": "#D7FF00",
+      "speed": "normal",
+      "glow": "none"
+    },
+    "dramatic": {
+      "accent": "#D7FF00",
+      "speed": "slow",
+      "glow": "none"
+    },
+    "suspense": {
+      "accent": "#D7FF00",
+      "speed": "slow",
+      "glow": "none"
+    }
+  },
+  "subtitle": {
+    "fontFamily": "Pretendard",
+    "fontSize": 46,
+    "fontWeight": 800,
+    "color": "#111111",
+    "strokeColor": "#F7F7F2",
+    "strokeWidth": 0,
+    "keywordColor": "#111111",
+    "keywordStrokeColor": "#F7F7F2",
+    "backgroundColor": "#D7FF00",
+    "borderRadius": 10,
+    "boxShadow": "none",
+    "bottomOffset": 96,
+    "maxWidth": 940,
+    "lineHeight": 1.3,
+    "maxCharsPerLine": 24,
+    "visible": true
+  },
+  "fonts": {
+    "body": {
+      "family": "Pretendard",
+      "files": [
+        {
+          "path": "poc/fixtures/p0c/fonts/PretendardVariable.woff2",
+          "weight": 400,
+          "style": "normal"
+        }
+      ]
+    },
+    "headline": {
+      "family": "Pretendard",
+      "files": [
+        {
+          "path": "poc/fixtures/p0c/fonts/PretendardVariable.woff2",
+          "weight": 800,
+          "style": "normal"
+        }
+      ]
+    },
+    "value": {
+      "family": "Pretendard",
+      "files": [
+        {
+          "path": "poc/fixtures/p0c/fonts/PretendardVariable.woff2",
+          "weight": 900,
+          "style": "normal"
+        }
+      ]
+    },
+    "subtitle": {
+      "family": "Pretendard",
+      "files": [
+        {
+          "path": "poc/fixtures/p0c/fonts/PretendardVariable.woff2",
+          "weight": 800,
+          "style": "normal"
+        }
+      ]
+    },
+    "mono": {
+      "family": "Pretendard",
+      "files": [
+        {
+          "path": "poc/fixtures/p0c/fonts/PretendardVariable.woff2",
+          "weight": 400,
+          "style": "normal"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "scenes": [
+    {
+      "sceneId": "s01",
+      "audioPath": "./assets/audio/s01.mp3",
+      "audioDurationSec": 2.616,
+      "words": [
+        {
+          "word": "Gaji",
+          "start": 0.0,
+          "end": 0.25
+        },
+        {
+          "word": "masuk,",
+          "start": 0.31,
+          "end": 0.638
+        },
+        {
+          "word": "tapi",
+          "start": 0.698,
+          "end": 0.888
+        },
+        {
+          "word": "kau",
+          "start": 0.948,
+          "end": 1.085
+        },
+        {
+          "word": "tak",
+          "start": 1.145,
+          "end": 1.281
+        },
+        {
+          "word": "tahu",
+          "start": 1.341,
+          "end": 1.531
+        },
+        {
+          "word": "duit",
+          "start": 1.591,
+          "end": 1.781
+        },
+        {
+          "word": "tu",
+          "start": 1.841,
+          "end": 1.925
+        },
+        {
+          "word": "pergi",
+          "start": 1.985,
+          "end": 2.228
+        },
+        {
+          "word": "mana.",
+          "start": 2.288,
+          "end": 2.596
+        }
+      ],
+      "sourceHash": "5db1e3c2c14959cdd82c12de4c9cce580cbe53e4aee6ac14c30206fa79364ab1",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s02",
+      "audioPath": "./assets/audio/s02.mp3",
+      "audioDurationSec": 3.888,
+      "words": [
+        {
+          "word": "Contoh,",
+          "start": 0.0,
+          "end": 0.437
+        },
+        {
+          "word": "tiga",
+          "start": 0.497,
+          "end": 0.684
+        },
+        {
+          "word": "ribu",
+          "start": 0.744,
+          "end": 0.931
+        },
+        {
+          "word": "ringgit",
+          "start": 0.991,
+          "end": 1.336
+        },
+        {
+          "word": "sebulan.",
+          "start": 1.396,
+          "end": 1.878
+        },
+        {
+          "word": "Jom",
+          "start": 1.938,
+          "end": 2.073
+        },
+        {
+          "word": "kita",
+          "start": 2.133,
+          "end": 2.32
+        },
+        {
+          "word": "tengok",
+          "start": 2.38,
+          "end": 2.673
+        },
+        {
+          "word": "ke",
+          "start": 2.733,
+          "end": 2.815
+        },
+        {
+          "word": "mana",
+          "start": 2.875,
+          "end": 3.062
+        },
+        {
+          "word": "duit",
+          "start": 3.122,
+          "end": 3.309
+        },
+        {
+          "word": "tu",
+          "start": 3.369,
+          "end": 3.451
+        },
+        {
+          "word": "pergi.",
+          "start": 3.511,
+          "end": 3.868
+        }
+      ],
+      "sourceHash": "5820f67dc981c9b7beb1163d0a344647ed559ed54fbffb096684cf56e4eb7686",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s03",
+      "audioPath": "./assets/audio/s03.mp3",
+      "audioDurationSec": 3.528,
+      "words": [
+        {
+          "word": "Pertama,",
+          "start": 0.0,
+          "end": 0.478
+        },
+        {
+          "word": "keperluan.",
+          "start": 0.538,
+          "end": 1.109
+        },
+        {
+          "word": "Empat",
+          "start": 1.169,
+          "end": 1.402
+        },
+        {
+          "word": "puluh",
+          "start": 1.462,
+          "end": 1.695
+        },
+        {
+          "word": "percent,",
+          "start": 1.755,
+          "end": 2.172
+        },
+        {
+          "word": "seribu",
+          "start": 2.232,
+          "end": 2.516
+        },
+        {
+          "word": "dua",
+          "start": 2.576,
+          "end": 2.706
+        },
+        {
+          "word": "ratus",
+          "start": 2.766,
+          "end": 2.999
+        },
+        {
+          "word": "ringgit.",
+          "start": 3.059,
+          "end": 3.508
+        }
+      ],
+      "sourceHash": "3918d3f02f113631281221de150c5b64730b00d09e0386232ea81cb3e48b3377",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s04",
+      "audioPath": "./assets/audio/s04.mp3",
+      "audioDurationSec": 2.784,
+      "words": [
+        {
+          "word": "Kedua,",
+          "start": 0.0,
+          "end": 0.37
+        },
+        {
+          "word": "makan.",
+          "start": 0.43,
+          "end": 0.79
+        },
+        {
+          "word": "Dua",
+          "start": 0.85,
+          "end": 0.977
+        },
+        {
+          "word": "puluh",
+          "start": 1.037,
+          "end": 1.265
+        },
+        {
+          "word": "percent,",
+          "start": 1.325,
+          "end": 1.736
+        },
+        {
+          "word": "enam",
+          "start": 1.796,
+          "end": 1.974
+        },
+        {
+          "word": "ratus",
+          "start": 2.034,
+          "end": 2.263
+        },
+        {
+          "word": "ringgit.",
+          "start": 2.323,
+          "end": 2.764
+        }
+      ],
+      "sourceHash": "27ea0ed06285495244832df582bfb22a51264b89abb76e1fb1c1d3e024cadd3e",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s05",
+      "audioPath": "./assets/audio/s05.mp3",
+      "audioDurationSec": 3.576,
+      "words": [
+        {
+          "word": "Ketiga,",
+          "start": 0.0,
+          "end": 0.428
+        },
+        {
+          "word": "hutang.",
+          "start": 0.488,
+          "end": 0.907
+        },
+        {
+          "word": "Lima",
+          "start": 0.967,
+          "end": 1.149
+        },
+        {
+          "word": "belas",
+          "start": 1.209,
+          "end": 1.443
+        },
+        {
+          "word": "percent,",
+          "start": 1.503,
+          "end": 1.922
+        },
+        {
+          "word": "empat",
+          "start": 1.982,
+          "end": 2.216
+        },
+        {
+          "word": "ratus",
+          "start": 2.276,
+          "end": 2.509
+        },
+        {
+          "word": "lima",
+          "start": 2.569,
+          "end": 2.752
+        },
+        {
+          "word": "puluh",
+          "start": 2.812,
+          "end": 3.045
+        },
+        {
+          "word": "ringgit.",
+          "start": 3.105,
+          "end": 3.556
+        }
+      ],
+      "sourceHash": "ec07af60cbe33806d3683e9399ba6826eb7ceabb46a36b64a0006ed08bda5bda",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s06",
+      "audioPath": "./assets/audio/s06.mp3",
+      "audioDurationSec": 3.0,
+      "words": [
+        {
+          "word": "Keempat,",
+          "start": 0.0,
+          "end": 0.47
+        },
+        {
+          "word": "transport.",
+          "start": 0.53,
+          "end": 1.093
+        },
+        {
+          "word": "Sepuluh",
+          "start": 1.153,
+          "end": 1.482
+        },
+        {
+          "word": "percent,",
+          "start": 1.542,
+          "end": 1.953
+        },
+        {
+          "word": "tiga",
+          "start": 2.013,
+          "end": 2.191
+        },
+        {
+          "word": "ratus",
+          "start": 2.251,
+          "end": 2.479
+        },
+        {
+          "word": "ringgit.",
+          "start": 2.539,
+          "end": 2.98
+        }
+      ],
+      "sourceHash": "d48ce181014b6fb7107047b854de448974c6b7c53703f4be714801d04ba56c19",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s07",
+      "audioPath": "./assets/audio/s07.mp3",
+      "audioDurationSec": 4.248,
+      "words": [
+        {
+          "word": "Kelima,",
+          "start": 0.0,
+          "end": 0.423
+        },
+        {
+          "word": "simpanan.",
+          "start": 0.483,
+          "end": 0.998
+        },
+        {
+          "word": "Sepuluh",
+          "start": 1.058,
+          "end": 1.391
+        },
+        {
+          "word": "percent,",
+          "start": 1.451,
+          "end": 1.864
+        },
+        {
+          "word": "tiga",
+          "start": 1.924,
+          "end": 2.104
+        },
+        {
+          "word": "ratus",
+          "start": 2.164,
+          "end": 2.394
+        },
+        {
+          "word": "ringgit.",
+          "start": 2.454,
+          "end": 2.919
+        },
+        {
+          "word": "Ni",
+          "start": 2.979,
+          "end": 3.059
+        },
+        {
+          "word": "yang",
+          "start": 3.119,
+          "end": 3.296
+        },
+        {
+          "word": "kena",
+          "start": 3.356,
+          "end": 3.535
+        },
+        {
+          "word": "pindah",
+          "start": 3.595,
+          "end": 3.876
+        },
+        {
+          "word": "dulu.",
+          "start": 3.936,
+          "end": 4.228
+        }
+      ],
+      "sourceHash": "0bbe16f6718b8f8a9df1291fe0ffd2bf61302436c023b8ea943048b44ad59bc5",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s08",
+      "audioPath": "./assets/audio/s08.mp3",
+      "audioDurationSec": 3.576,
+      "words": [
+        {
+          "word": "Keenam,",
+          "start": 0.0,
+          "end": 0.422
+        },
+        {
+          "word": "lain-lain.",
+          "start": 0.482,
+          "end": 0.997
+        },
+        {
+          "word": "Lima",
+          "start": 1.057,
+          "end": 1.236
+        },
+        {
+          "word": "percent,",
+          "start": 1.296,
+          "end": 1.709
+        },
+        {
+          "word": "seratus",
+          "start": 1.769,
+          "end": 2.101
+        },
+        {
+          "word": "lima",
+          "start": 2.161,
+          "end": 2.34
+        },
+        {
+          "word": "puluh",
+          "start": 2.4,
+          "end": 2.63
+        },
+        {
+          "word": "ringgit.",
+          "start": 2.69,
+          "end": 3.154
+        },
+        {
+          "word": "Habis.",
+          "start": 3.214,
+          "end": 3.556
+        }
+      ],
+      "sourceHash": "24c9bc0347970a7b3be42b7bcafdca0013a35f8c712c7cdd41fe5c9c7283d62b",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s09",
+      "audioPath": "./assets/audio/s09.mp3",
+      "audioDurationSec": 3.6,
+      "words": [
+        {
+          "word": "Settle",
+          "start": 0.0,
+          "end": 0.354
+        },
+        {
+          "word": "dah",
+          "start": 0.414,
+          "end": 0.549
+        },
+        {
+          "word": "expenses",
+          "start": 0.609,
+          "end": 1.008
+        },
+        {
+          "word": "kita",
+          "start": 1.068,
+          "end": 1.256
+        },
+        {
+          "word": "sebulan.",
+          "start": 1.316,
+          "end": 1.8
+        },
+        {
+          "word": "Sekarang",
+          "start": 1.86,
+          "end": 2.259
+        },
+        {
+          "word": "tiap",
+          "start": 2.319,
+          "end": 2.507
+        },
+        {
+          "word": "ringgit",
+          "start": 2.567,
+          "end": 2.914
+        },
+        {
+          "word": "ada",
+          "start": 2.974,
+          "end": 3.109
+        },
+        {
+          "word": "tempat.",
+          "start": 3.169,
+          "end": 3.58
+        }
+      ],
+      "sourceHash": "eeff88a5edc1e9a58ce27c3463c5152a5525644490755baddc8703ecdce9a4d1",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s10",
+      "audioPath": "./assets/audio/s10.mp3",
+      "audioDurationSec": 3.864,
+      "words": [
+        {
+          "word": "Belanja",
+          "start": 0.0,
+          "end": 0.395
+        },
+        {
+          "word": "dulu,",
+          "start": 0.455,
+          "end": 0.717
+        },
+        {
+          "word": "tunggu",
+          "start": 0.777,
+          "end": 1.061
+        },
+        {
+          "word": "baki",
+          "start": 1.121,
+          "end": 1.302
+        },
+        {
+          "word": "nak",
+          "start": 1.362,
+          "end": 1.491
+        },
+        {
+          "word": "simpan.",
+          "start": 1.551,
+          "end": 1.968
+        },
+        {
+          "word": "Nampak",
+          "start": 2.028,
+          "end": 2.311
+        },
+        {
+          "word": "betul,",
+          "start": 2.371,
+          "end": 2.685
+        },
+        {
+          "word": "kan?",
+          "start": 2.745,
+          "end": 3.008
+        },
+        {
+          "word": "Baki",
+          "start": 3.068,
+          "end": 3.249
+        },
+        {
+          "word": "tu",
+          "start": 3.309,
+          "end": 3.389
+        },
+        {
+          "word": "kosong.",
+          "start": 3.449,
+          "end": 3.844
+        }
+      ],
+      "sourceHash": "ab5096f2a872f0cd09022b5ab1dc989542416987c1cc61735be4937c3deddf24",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s11",
+      "audioPath": "./assets/audio/s11.mp3",
+      "audioDurationSec": 4.8,
+      "words": [
+        {
+          "word": "Jadi,",
+          "start": 0.0,
+          "end": 0.333
+        },
+        {
+          "word": "hari",
+          "start": 0.393,
+          "end": 0.581
+        },
+        {
+          "word": "gaji,",
+          "start": 0.641,
+          "end": 0.914
+        },
+        {
+          "word": "tiga",
+          "start": 0.974,
+          "end": 1.162
+        },
+        {
+          "word": "ratus",
+          "start": 1.222,
+          "end": 1.463
+        },
+        {
+          "word": "ringgit",
+          "start": 1.523,
+          "end": 1.869
+        },
+        {
+          "word": "auto",
+          "start": 1.929,
+          "end": 2.117
+        },
+        {
+          "word": "debit",
+          "start": 2.177,
+          "end": 2.418
+        },
+        {
+          "word": "dulu.",
+          "start": 2.478,
+          "end": 2.804
+        },
+        {
+          "word": "Tinggal",
+          "start": 2.864,
+          "end": 3.211
+        },
+        {
+          "word": "dua",
+          "start": 3.271,
+          "end": 3.406
+        },
+        {
+          "word": "ribu",
+          "start": 3.466,
+          "end": 3.654
+        },
+        {
+          "word": "tujuh",
+          "start": 3.714,
+          "end": 3.955
+        },
+        {
+          "word": "ratus",
+          "start": 4.015,
+          "end": 4.256
+        },
+        {
+          "word": "ringgit.",
+          "start": 4.316,
+          "end": 4.78
+        }
+      ],
+      "sourceHash": "d90517a9a6790f3bcccc5befc165f2accefa7aadd147209eadb1f0e50937ff88",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    },
+    {
+      "sceneId": "s12",
+      "audioPath": "./assets/audio/s12.mp3",
+      "audioDurationSec": 2.208,
+      "words": [
+        {
+          "word": "Jangan",
+          "start": 0.0,
+          "end": 0.339
+        },
+        {
+          "word": "lupa",
+          "start": 0.399,
+          "end": 0.576
+        },
+        {
+          "word": "like,",
+          "start": 0.636,
+          "end": 0.894
+        },
+        {
+          "word": "share",
+          "start": 0.954,
+          "end": 1.182
+        },
+        {
+          "word": "dan",
+          "start": 1.242,
+          "end": 1.369
+        },
+        {
+          "word": "follow!",
+          "start": 1.429,
+          "end": 1.839
+        },
+        {
+          "word": "Ciao!",
+          "start": 1.899,
+          "end": 2.188
+        }
+      ],
+      "sourceHash": "9ddfdeaca408094e1c3684fe815005505181667aaa8325397f933d908e73244b",
+      "provider": "voxcpm2",
+      "voice": "hakim-ref-clone"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms">
+  <body>
+    <template>
+      <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        main.free-s10 {
+          position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+          background: var(--rf-bg, #F7F7F2); color: var(--rf-text, #111111);
+          font-family: var(--rf-font-sans, "Pretendard", system-ui, sans-serif);
+        }
+        .free-s10 .ink { position: absolute; }
+        .free-s10 .hud {
+          position: absolute; top: 4.4vh; font-size: 2.0vw; font-weight: 700;
+          letter-spacing: 0.2em; color: var(--rf-muted-text, #5b5850); opacity: 0.85;
+        }
+        .free-s10 .hud-l { left: 8vw; }
+        .free-s10 .hud-r { right: 8vw; }
+        .free-s10 .rule { position: absolute; left: 8vw; right: 8vw; height: 1px;
+          background: var(--rf-hairline-strong, #111111); opacity: 0.18; }
+        .free-s10 .big { font-weight: 900; letter-spacing: -0.045em; line-height: 0.92; }
+        .free-s10 .lbl { font-size: 2.5vw; font-weight: 800; letter-spacing: 0.16em;
+          color: var(--rf-muted-text, #5b5850); }
+        .free-s10 .bar { position: absolute; left: 8vw; top: 46vh; width: 84vw; height: 8.4vh;
+          display: flex; transform-origin: left center; }
+        .free-s10 .seg { height: 100%; background: var(--rf-text, #111111); }
+        .free-s10 .seg.on { background: var(--rf-accent, #D7FF00); }
+        .free-s10 .num { position: absolute; left: 8vw; font-weight: 900;
+          letter-spacing: -0.05em; line-height: 0.9; }
+        .free-s10 .rm { font-size: 8vw; font-weight: 900; letter-spacing: -0.02em; }
+        @keyframes s10-breathe { from { opacity: 0.86; filter: brightness(0.96); }
+          to { opacity: 1; filter: brightness(1.05); } }
+        .free-s10 .live { animation: s10-breathe 2.2s ease-in-out infinite alternate;
+          animation-delay: calc(var(--rf-scene-start, 0s) + 1.0s); }
+
+        .free-s10 { background: var(--rf-text, #111111) !important; }
+        .free-s10 .hud { color: var(--rf-bg, #F7F7F2); opacity: 0.55; }
+
+      </style>
+      <main class="free-s10" data-composition-id="free-s10" data-rf-fragment-version="1.0">
+        <div class="hud hud-l">K06 · AGIHAN GAJI</div>
+        <div class="hud hud-r">GAJI RM3,000 / BULAN</div>
+        <div class="ink lbl" id="d10l" style="left:8vw;top:12vh;color:var(--rf-bg,#F7F7F2)">SIMPANAN TUNGGU BAKI</div>
+        <div class="num" style="left:8vw;top:16vh;color:var(--rf-bg,#F7F7F2)"><span class="rm">RM</span><span id="n10" class="big" style="font-size:24vw">300</span></div>
+        <div class="ink live" id="sl10" style="left:8vw;top:47vh;width:8.4vw;height:8.4vh;background:var(--rf-accent,#D7FF00);transform-origin:left center"></div>
+        <div class="ink big" id="kos" style="left:7vw;top:60vh;font-size:23vw;color:var(--rf-bg,#F7F7F2)">KOSONG.</div>
+      </main>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const p = { v: 300 };
+          const fmt = (v) => Math.round(v).toLocaleString("en-US");
+          const n = document.getElementById("n10");
+          tl.fromTo("#d10l", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.05);
+          tl.fromTo("#sl10", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.08);
+          tl.fromTo(p, { v: 300 }, { v: 0, duration: 0.9, ease: "power2.inOut", immediateRender: false,
+            onUpdate: () => { n.textContent = fmt(p.v); } }, 0.5);
+          tl.fromTo("#sl10", { scaleX: 1 }, { scaleX: 0, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 0.5);
+          tl.fromTo("#kos", { opacity: 0, scale: 1.25, clipPath: "inset(0% 0% 100% 0%)" },
+            { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "power4.out" }, 1.9);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["free-s10"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>
