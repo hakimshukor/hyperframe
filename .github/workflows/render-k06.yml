@@ -116,11 +116,13 @@ jobs:
         env:
           TEMPO: "1.12"
         run: python scripts/post_vo.py k06/assets
-      - name: Pace the voice (fast start, progressively slower finish)
+      - name: Pace the voice (one constant rate for every beat)
         env:
-          RATE_START: "22.0"
-          RATE_END: "15.0"
-          RATE_CLAMP: "0.30"
+          RATE_START: "19.0"
+          RATE_END: "19.0"
+          RATE_CLAMP: "0.40"
+          RATE_MIN: "0.70"
+          RATE_MAX: "1.35"
         run: python scripts/rate_vo.py k06/scenes.json k06/assets
       - name: Build composition from real VO durations
         run: python k06/build.py
