@@ -321,7 +321,7 @@
           { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.out" }, TS(2, 0.12));
         tl.fromTo("#labGaji", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.22 }, TS(2, 0.16));
         tl.fromTo(cG, { v: 0 }, { v: 3000, duration: 0.9, ease: "power3.out",
-          onUpdate: () => odoLead(colsG, q('#nGaji'), cG.v, 190), immediateRender: false }, TS(2, 0.2));
+          onUpdate: () => odoLead(colsG, q('#nGaji'), cG.v, 190), immediateRender: false }, WT(2, "tiga", 0.3) - 0.05);
 
         /* ================= BEATS 3-8 : six bowls ================= */
         const bowls = [

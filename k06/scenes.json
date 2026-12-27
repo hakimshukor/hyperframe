@@ -7,11 +7,11 @@
     "em": [4, 6]
   },
   {
-    "text": "CONTOH: RM3,000. SATU BAR, ENAM BAHAGIAN.",
-    "speak": "Contoh, tiga ribu ringgit sebulan. Satu bar, enam bahagian.",
-    "tail": 0.35,
+    "text": "CONTOH: RM3,000. JOM KITA TENGOK KE MANA DUIT TU PERGI.",
+    "speak": "Contoh, tiga ribu ringgit sebulan. Jom kita tengok ke mana duit tu pergi.",
+    "tail": 0.45,
     "ref": 3.19,
-    "em": [1, 4]
+    "em": [1, 9]
   },
   {
     "text": "PERTAMA: KEPERLUAN 40% = RM1,200",
