@@ -74,6 +74,37 @@ def main():
                 f'data-has-audio="true" data-track-index="1"></audio>'
             )
 
+    if not args.no_audio:
+        # music bed: pre-mixed to sit ~16 LU under the VO
+        audio_tags.append(
+            '      <audio id="music" class="clip" src="assets/music_bed.mp3" '
+            'data-start="0.00" data-duration="54.00" data-has-audio="true" '
+            'data-track-index="2"></audio>'
+        )
+        # SFX cues. Times are derived from the real beat starts.
+        def wav_dur(name):
+            with wave.open(os.path.join(args.audio_dir, name), "rb") as w:
+                return w.getnframes() / float(w.getframerate())
+
+        sfx = [
+            ("sfx_pop", "sfx_pop.wav", starts[0] + 0.35),
+            ("sfx_whoosh1", "sfx_whoosh.wav", starts[2]),
+            ("sfx_whoosh2", "sfx_whoosh.wav", starts[3] + 0.12),
+            ("sfx_pop2", "sfx_pop.wav", starts[5] + 0.10),
+            ("sfx_chime1", "sfx_chime.wav", starts[7] + 0.15),
+            ("sfx_whoosh3", "sfx_whoosh.wav", starts[9] + 0.08),
+            ("sfx_ticks", "sfx_ticks12.wav", starts[9] + 0.12),
+            ("sfx_thud", "sfx_thud.wav", starts[11]),
+            ("sfx_whoosh4", "sfx_whoosh.wav", starts[12] + 0.10),
+            ("sfx_chime2", "sfx_chime.wav", starts[13] + 0.12),
+        ]
+        for sid, fname, at in sfx:
+            audio_tags.append(
+                f'      <audio id="{sid}" class="clip" src="assets/{fname}" '
+                f'data-start="{at:.2f}" data-duration="{wav_dur(fname):.2f}" '
+                f'data-has-audio="true" data-track-index="3"></audio>'
+            )
+
     timing = json.dumps({"total": total, "beats": beats}, ensure_ascii=False, separators=(",", ":"))
     tpl = open(args.template, encoding="utf-8").read()
     doc = tpl.replace("/*__TIMING__*/null", timing)
