@@ -18,3 +18,10 @@ nanti/renders/
 nanti/.hyperframes/
 nanti/assets/vo*.wav
 nanti/__pycache__/
+resolusi/renders/
+resolusi/.hyperframes/
+resolusi/assets/vo*.wav
+resolusi/__pycache__/
+resolusi/shots/
+resolusi/shots_fix/
+resolusi/shots_s2/
