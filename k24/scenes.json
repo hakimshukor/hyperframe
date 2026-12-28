@@ -1,0 +1,67 @@
+[
+  {
+    "text": "BANYAK NOMBOR / TERUS TUTUP",
+    "speak": "Kau buka factsheet, nampak banyak nombor, terus kau tutup.",
+    "tail": 1.0
+  },
+  {
+    "text": "EMPAT NOMBOR JE",
+    "speak": "Padahal ada empat nombor je yang kau perlu faham.",
+    "tail": 1.0
+  },
+  {
+    "text": "1 · PULANGAN IKUT TEMPOH / JANGAN 1 TAHUN JE",
+    "speak": "Pertama, tengok pulangan ikut tempoh. Jangan tengok satu tahun je.",
+    "tail": 1.0
+  },
+  {
+    "text": "1 · 3 · 5 TAHUN + SEJAK MULA / TOTAL vs ANNUALISED",
+    "speak": "Tengok satu, tiga, lima tahun, dan sejak mula. Ada total return, ada annualised.",
+    "tail": 1.0
+  },
+  {
+    "text": "2 · FEES / SALES CHARGE · MANAGEMENT FEE · TRUSTEE FEE",
+    "speak": "Kedua, fee. Sales charge, management fee, trustee fee.",
+    "tail": 1.0
+  },
+  {
+    "text": "BACA NOTA KAKI / DAH DITOLAK vs BAYAR DEPAN",
+    "speak": "Baca nota kaki. Ada caj dah ditolak, ada kau bayar depan.",
+    "tail": 1.0
+  },
+  {
+    "text": "3 · BENCHMARK / TAK COMPARE, TAK BERMAKNA",
+    "speak": "Ketiga, benchmark. Pulangan tu tak bermakna kalau kau tak compare.",
+    "tail": 1.0
+  },
+  {
+    "text": "TEMPOH SAMA · PASARAN SAMA",
+    "speak": "Pastikan tempoh sama dan pasaran sama. Baru compare tu adil.",
+    "tail": 1.0
+  },
+  {
+    "text": "4 · PEGANGAN TERATAS / + RATING VOLATILITI",
+    "speak": "Keempat, pegangan teratas dan rating volatiliti. Dua ni ramai skip.",
+    "tail": 1.0
+  },
+  {
+    "text": "DUIT FUND DUDUK MANA / AYUNAN 3 TAHUN",
+    "speak": "Pegangan teratas tunjuk mana duit fund duduk. Volatiliti tunjuk besar ayunan tiga tahun.",
+    "tail": 1.0
+  },
+  {
+    "text": "SEMUA ANGKA ADA TARIKH / LEPAS TU BOLEH BERUBAH",
+    "speak": "Semua angka ada tarikh. Lepas tarikh tu, fund boleh berubah.",
+    "tail": 1.0
+  },
+  {
+    "text": "GAMBAR SATU MASA / BUKAN JANJI",
+    "speak": "Factsheet ni gambar satu masa je, bukan janji. Faham empat nombor ni, baru nilai betul.",
+    "tail": 1.4
+  },
+  {
+    "text": "LIKE · COMMENT · SHARE · FOLLOW",
+    "speak": "Jangan lupa like, comment, share dan follow. Fahamkan risiko dulu.",
+    "tail": 5.6
+  }
+]

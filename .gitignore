@@ -18,3 +18,9 @@ nanti/renders/
 nanti/.hyperframes/
 nanti/assets/vo*.wav
 nanti/__pycache__/
+k24/renders/
+k24/.hyperframes/
+k24/assets/vo*.wav
+k24/__pycache__/
+k24/shots/
+k24/shots_fix/
