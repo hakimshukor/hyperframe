@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build k07/index.html from template.tpl + scenes.json + per-beat VO wavs.
 
-Total is normalised to exactly 118.00s by distributing the remaining time
+Total is normalised to exactly 98.00s by distributing the remaining time
 across beats using each scene's `tail` weight (end card gets the biggest hold).
 """
 import argparse
@@ -10,8 +10,8 @@ import os
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TARGET = 118.0
-MAX_TOTAL = 120.0
+TARGET = 98.0
+MAX_TOTAL = 100.0
 
 
 def audio_durations(audio_dir, n):
