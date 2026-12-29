@@ -161,13 +161,13 @@
         <div class="roller" id="rollB">
           <div class="rInner">
             <div class="rl" style="color:#F7F7F2">RM100</div>
-            <div class="rl" style="color:#D7FF00">±RM55</div>
+            <div class="rl" style="color:#D7FF00">±RM55.40</div>
           </div>
         </div>
         <div id="barBox">
           <div id="barTrack"><div id="barFill"></div></div>
           <div id="pct100">100%</div>
-          <div id="pct55">55%</div>
+          <div id="pct55">55.40%</div>
           <div id="sb2026">2026</div>
           <div id="sb2046">2046</div>
           <div id="barLabel">KUASA BELI</div>
@@ -185,7 +185,7 @@
         <div id="bar2046"></div>
         <div id="v2026">RM4,000</div>
         <div id="v2046">±RM7,224</div>
-        <div id="y2026">2026</div>
+        <div id="y2026">HARI NI</div>
         <div id="y2046">2046</div>
         <div id="multBracket">×1.81</div>
       </div>
@@ -322,7 +322,7 @@
         tl.fromTo("#barFill", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, S(2) + 0.2);
         const tRoll = S(2) + L(2) * 0.55;
         tl.to("#rollB .rInner", { y: -230, duration: 0.8, ease: "power2.inOut" }, tRoll);
-        tl.to("#barFill", { scaleX: 0.55, duration: 0.9, ease: "power2.inOut" }, tRoll + 0.05);
+        tl.to("#barFill", { scaleX: 0.554, duration: 0.9, ease: "power2.inOut" }, tRoll + 0.05);
         tl.set("#pct100", { opacity: 0 }, tRoll + 0.05);
         tl.set("#pct55", { opacity: 1 }, tRoll + 0.05);
         tl.to("#screenB", { opacity: 0, duration: 0.18 }, S(3) - 0.16);

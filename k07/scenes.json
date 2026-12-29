@@ -10,12 +10,12 @@
     "tail": 1.0
   },
   {
-    "text": "RM100 hari ni, bersamaan dengan nilai RM55.",
-    "speak": "Seratus ringgit hari ni, bersamaan dengan nilai lima puluh lima ringgit.",
+    "text": "RM100 hari ni, bersamaan dengan nilai RM55.40.",
+    "speak": "Seratus ringgit hari ni, bersamaan dengan nilai lima puluh lima ringgit empat puluh sen.",
     "tail": 1.0
   },
   {
-    "text": "So amaun RM1 juta ni, nanti 20 tahun akan datang, nilai dia sama dengan RM554 ribu.",
+    "text": "So amaun RM1 juta ni, nanti 20 tahun akan datang, nilai dia sama dengan RM554,000.",
     "speak": "So amaun satu juta ringgit ni, nanti dua puluh tahun akan datang, nilai dia sama dengan lima ratus lima puluh empat ribu.",
     "tail": 1.0
   },
