@@ -111,7 +111,7 @@
       .cur { position: absolute; right: 44px; top: 48px; width: 22px; height: 72px; background: #D7FF00; }
 
       /* captions */
-      .cap { position: absolute; left: 72px; top: 1388px; width: 936px; opacity: 0; font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; z-index: 12; }
+      .cap { position: absolute; left: 72px; top: 1388px; width: 936px; opacity: 0; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; z-index: 12; }
       .cap .sm { font-size: 44px; letter-spacing: 0.02em; color: rgba(247,247,242,0.72); }
       .cap .hl { color: #D7FF00; }
 
@@ -120,9 +120,10 @@
       #endKick { position: absolute; left: 72px; top: 178px; font-size: 26px; font-weight: 800; letter-spacing: 0.24em; color: rgba(247,247,242,0.5); }
       #endHead { position: absolute; left: 72px; top: 280px; width: 936px; font-size: 112px; font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; }
       #endHead .hl { color: #D7FF00; }
-      #endCta { position: absolute; left: 72px; top: 760px; font-size: 42px; font-weight: 900; letter-spacing: 0.02em; background: #D7FF00; color: #111111; border-radius: 10px; padding: 16px 22px 18px; }
-      #endRule { position: absolute; left: 72px; top: 922px; width: 936px; height: 4px; background: #D7FF00; transform-origin: left center; }
-      #endDis { position: absolute; left: 72px; top: 978px; width: 936px; font-size: 27px; font-weight: 500; line-height: 1.38; color: rgba(247,247,242,0.72); }
+      #endCta { position: absolute; left: 72px; top: 748px; font-size: 42px; font-weight: 900; letter-spacing: 0.02em; background: #D7FF00; color: #111111; border-radius: 10px; padding: 16px 22px 18px; }
+      #endSub { position: absolute; left: 72px; top: 852px; width: 936px; font-size: 27px; font-weight: 600; line-height: 1.3; color: rgba(247,247,242,0.88); }
+      #endRule { position: absolute; left: 72px; top: 968px; width: 936px; height: 4px; background: #D7FF00; transform-origin: left center; }
+      #endDis { position: absolute; left: 72px; top: 1020px; width: 936px; font-size: 27px; font-weight: 500; line-height: 1.38; color: rgba(247,247,242,0.72); }
       #endNote { position: absolute; left: 72px; bottom: 120px; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; color: rgba(247,247,242,0.42); }
     </style>
   </head>
@@ -229,22 +230,23 @@
         <div class="fld" style="top:748px"><div class="flabel">BERAPA LAMA?</div><div class="cur"></div></div>
       </div>
 
-      <div class="cap" id="c1" style="font-size:116px">CUKUP KE<br><span class="hl">RM1 JUTA?</span></div>
-      <div class="cap" id="c2" style="font-size:84px">CONTOH / ANDAIAN<br><span class="sm">3% SETAHUN · 20 TAHUN</span></div>
-      <div class="cap" id="c3" style="font-size:104px">RM100 → <span class="hl">±RM55</span></div>
-      <div class="cap" id="c4" style="font-size:88px">RM1 JUTA →<br><span class="hl">±RM554 RIBU</span></div>
-      <div class="cap" id="c5" style="font-size:88px">BUKAN ANGKA BESAR.<br><span class="hl">BELANJA SEBULAN.</span></div>
-      <div class="cap" id="c6" style="font-size:80px">RM4,000 → <span class="hl">±RM7,224</span><br><span class="sm">RINGGIT 2046 / SEBULAN</span></div>
-      <div class="cap" id="c7" style="font-size:78px">RM1 JUTA × 4% ÷ 12<br><span class="hl">= ±RM3,333</span></div>
-      <div class="cap" id="c8" style="font-size:70px">PERLU <span class="hl">±RM1.2 JUTA</span><br>JADI ±RM2.17 JUTA (2046)</div>
-      <div class="cap" id="c9" style="font-size:108px"><span class="hl">SEMUA NI</span><br>ANDAIAN</div>
-      <div class="cap" id="c10" style="font-size:90px">BUKAN:<br><span class="hl">CUKUP KE TAK?</span></div>
-      <div class="cap" id="c11" style="font-size:74px">GAYA HIDUP APA · BILA ·<br><span class="hl">BERAPA LAMA?</span></div>
+      <div class="cap" id="c1" style="font-size:66px">Sejuta cukup ke bersara?<br>Ni dah kira <span class="hl">inflasi</span> belum?</div>
+      <div class="cap" id="c2" style="font-size:54px">Macam ni, contoh, inflasi naik<br><span class="hl">tiga peratus setahun</span>,<br>untuk dua puluh tahun.</div>
+      <div class="cap" id="c3" style="font-size:54px">Seratus ringgit hari ni,<br>bersamaan dengan nilai<br><span class="hl">lima puluh lima ringgit</span>.</div>
+      <div class="cap" id="c4" style="font-size:46px">So amaun satu juta ringgit ni,<br>nanti dua puluh tahun akan datang,<br>nilai dia sama dengan<br><span class="hl">lima ratus lima puluh empat ribu</span>.</div>
+      <div class="cap" id="c5" style="font-size:50px">Tapi jap, ni angka yang besar.<br>Kalau belanja bulanan pulak macamana?<br><span class="hl">Ini lagi penting.</span></div>
+      <div class="cap" id="c6" style="font-size:35px">Kalau hari ni kau belanja empat ribu sebulan,<br>dua puluh tahun lagi kau nak belanja yang sama,<br>kau kena ada <span class="hl">tujuh ribu dua ratus dua puluh</span><br><span class="hl">empat sebulan</span>. Dan tu dalam ringgit dua ribu<br>empat puluh enam tau, bukan duit hari ni.</div>
+      <div class="cap" id="c7" style="font-size:35px">Pastu kau tengok pulak, kalau kau keluarkan<br>empat peratus setahun dari sejuta tu, kau dapat<br>lebih kurang <span class="hl">tiga ribu tiga ratus tiga puluh tiga</span><br>sebulan. Dan tu dalam nilai duit hari ni tau,<br>bukan ringgit dua ribu empat puluh enam.</div>
+      <div class="cap" id="c8" style="font-size:35px">So kalau kau nak kekalkan belanja empat ribu<br>sebulan dalam nilai duit hari ni, kau kena ada<br>lebih kurang <span class="hl">satu point dua juta</span> dalam duit<br>hari ni jugak. Pastu kalau tukar kepada ringgit<br>dua ribu empat puluh enam, angkanya jadi lebih<br>kurang <span class="hl">dua point satu tujuh juta</span>.</div>
+      <div class="cap" id="c9" style="font-size:37px">Tapi sebelum kau pegang angka tu bulat-bulat,<br>ingat semua ni kiraan andaian je tau. Inflasi<br>boleh lain, pulangan boleh lain, umur bersara<br>pun boleh lain, so angka akhir dia boleh<br>berubah jugak.</div>
+      <div class="cap" id="c10" style="font-size:44px">So sekarang soalan dia bukan lagi<br>cukup ke tak satu juta ringgit ni<br>untuk kau bersara, kan?</div>
+      <div class="cap" id="c11" style="font-size:35px">Soalan sebenar dia bukan kat angka sejuta tu je.<br>Sejuta ni cukup ke untuk kau teruskan gaya<br>hidup yang kau nak lepas bersara, umur berapa<br>kau nak bersara nanti, dan berapa lama duit tu<br>boleh bertahan untuk tampung belanja kau?</div>
 
       <div id="end">
         <div id="endKick">K07 · BERSARA</div>
         <div id="endHead">KIRA ANGKA<br>KAU <span class="hl">SENDIRI</span><br>DULU</div>
         <div id="endCta">LIKE · COMMENT · SHARE · FOLLOW</div>
+        <div id="endSub">So kau kira angka kau sendiri dulu ikut gaya hidup kau,<br>umur bersara kau, dan berapa lama kau nak duit tu bertahan.<br>Pastu jangan lupa like, comment, share dan follow tau.</div>
         <div id="endRule"></div>
         <div id="endDis">Angka ialah contoh andaian (inflasi 3% setahun, keluaran 4% setahun, 20 tahun), bukan ramalan atau janji pulangan. Educational purpose only, bukan nasihat pelaburan peribadi. Harga unit dan distribution boleh naik atau turun. Caj dan kos boleh affect return. Baca prospectus/PHS dan faham risiko.</div>
         <div id="endNote">EDUKASI KEWANGAN · BUKAN NASIHAT PERIBADI</div>
