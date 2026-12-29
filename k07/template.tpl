@@ -26,7 +26,7 @@
 
       .grp { opacity: 0; }
       .roller { position: absolute; left: 72px; width: 936px; height: 230px; overflow: hidden; }
-      .rInner .rl { height: 230px; display: flex; align-items: center; font-size: 144px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+      .rInner .rl { height: 230px; display: flex; align-items: center; font-size: 118px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
 
       /* 1-2 / 4 */
       #screenA { position: absolute; inset: 0; z-index: 4; }
