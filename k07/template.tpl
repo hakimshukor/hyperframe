@@ -113,7 +113,7 @@
       /* word-synced captions */
       #caps .cue { position: absolute; left: 72px; top: 1372px; width: 936px; opacity: 0; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; z-index: 12; }
       #caps .w { display: inline-block; padding: 2px 8px 4px; margin: 0 4px 6px 0; border-radius: 8px; line-height: 1.04; opacity: 0; }
-      #caps .w.num { color: #D7FF00; }
+      #caps .w.num { color: inherit; }
 
       /* end card */
       #end { position: absolute; inset: 0; z-index: 15; opacity: 0; background: #111111; }
@@ -293,7 +293,7 @@
               const t0 = cs + w.ws;
               tl.fromTo(id, { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, t0);
               tl.set(id, { backgroundColor: "#D7FF00", color: "#111111" }, t0);
-              tl.set(id, { backgroundColor: "rgba(0,0,0,0)", color: w.num ? "#D7FF00" : "#F7F7F2" }, t0 + w.wd);
+              tl.set(id, { backgroundColor: "rgba(0,0,0,0)", color: "#F7F7F2" }, t0 + w.wd);
             });
             const hideAt = ci < b.cues.length - 1 ? S(bi) + b.cues[ci + 1].start : E(bi) - 0.16;
             tl.set(div, { opacity: 0 }, hideAt);
