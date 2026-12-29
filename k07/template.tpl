@@ -110,10 +110,10 @@
       .flabel { position: absolute; left: 40px; top: 44px; font-size: 76px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
       .cur { position: absolute; right: 44px; top: 48px; width: 22px; height: 72px; background: #D7FF00; }
 
-      /* captions */
-      .cap { position: absolute; left: 72px; top: 1388px; width: 936px; opacity: 0; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; z-index: 12; }
-      .cap .sm { font-size: 44px; letter-spacing: 0.02em; color: rgba(247,247,242,0.72); }
-      .cap .hl { color: #D7FF00; }
+      /* word-synced captions */
+      #caps .cue { position: absolute; left: 72px; top: 1372px; width: 936px; opacity: 0; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; z-index: 12; }
+      #caps .w { display: inline-block; padding: 2px 8px 4px; margin: 0 4px 6px 0; border-radius: 8px; line-height: 1.04; opacity: 0; }
+      #caps .w.num { color: #D7FF00; }
 
       /* end card */
       #end { position: absolute; inset: 0; z-index: 15; opacity: 0; background: #111111; }
@@ -230,17 +230,7 @@
         <div class="fld" style="top:748px"><div class="flabel">BERAPA LAMA?</div><div class="cur"></div></div>
       </div>
 
-      <div class="cap" id="c1" style="font-size:66px">Sejuta cukup ke bersara?<br>Ni dah kira <span class="hl">inflasi</span> belum?</div>
-      <div class="cap" id="c2" style="font-size:54px">Macam ni, contoh, inflasi naik<br><span class="hl">tiga peratus setahun</span>,<br>untuk dua puluh tahun.</div>
-      <div class="cap" id="c3" style="font-size:54px">Seratus ringgit hari ni,<br>bersamaan dengan nilai<br><span class="hl">lima puluh lima ringgit</span>.</div>
-      <div class="cap" id="c4" style="font-size:46px">So amaun satu juta ringgit ni,<br>nanti dua puluh tahun akan datang,<br>nilai dia sama dengan<br><span class="hl">lima ratus lima puluh empat ribu</span>.</div>
-      <div class="cap" id="c5" style="font-size:50px">Tapi jap, ni angka yang besar.<br>Kalau belanja bulanan pulak macamana?<br><span class="hl">Ini lagi penting.</span></div>
-      <div class="cap" id="c6" style="font-size:35px">Kalau hari ni kau belanja empat ribu sebulan,<br>dua puluh tahun lagi kau nak belanja yang sama,<br>kau kena ada <span class="hl">tujuh ribu dua ratus dua puluh</span><br><span class="hl">empat sebulan</span>. Dan tu dalam ringgit dua ribu<br>empat puluh enam tau, bukan duit hari ni.</div>
-      <div class="cap" id="c7" style="font-size:35px">Pastu kau tengok pulak, kalau kau keluarkan<br>empat peratus setahun dari sejuta tu, kau dapat<br>lebih kurang <span class="hl">tiga ribu tiga ratus tiga puluh tiga</span><br>sebulan. Dan tu dalam nilai duit hari ni tau,<br>bukan ringgit dua ribu empat puluh enam.</div>
-      <div class="cap" id="c8" style="font-size:35px">So kalau kau nak kekalkan belanja empat ribu<br>sebulan dalam nilai duit hari ni, kau kena ada<br>lebih kurang <span class="hl">satu point dua juta</span> dalam duit<br>hari ni jugak. Pastu kalau tukar kepada ringgit<br>dua ribu empat puluh enam, angkanya jadi lebih<br>kurang <span class="hl">dua point satu tujuh juta</span>.</div>
-      <div class="cap" id="c9" style="font-size:37px">Tapi sebelum kau pegang angka tu bulat-bulat,<br>ingat semua ni kiraan andaian je tau. Inflasi<br>boleh lain, pulangan boleh lain, umur bersara<br>pun boleh lain, so angka akhir dia boleh<br>berubah jugak.</div>
-      <div class="cap" id="c10" style="font-size:44px">So sekarang soalan dia bukan lagi<br>cukup ke tak satu juta ringgit ni<br>untuk kau bersara, kan?</div>
-      <div class="cap" id="c11" style="font-size:35px">Soalan sebenar dia bukan kat angka sejuta tu je.<br>Sejuta ni cukup ke untuk kau teruskan gaya<br>hidup yang kau nak lepas bersara, umur berapa<br>kau nak bersara nanti, dan berapa lama duit tu<br>boleh bertahan untuk tampung belanja kau?</div>
+      <div id="caps"></div>
 
       <div id="end">
         <div id="endKick">K07 · BERSARA</div>
@@ -280,12 +270,35 @@
         // --- progress --------------------------------------------------------
         tl.fromTo("#progressFill", { scaleX: 0 }, { scaleX: 1, duration: TIMING.total, ease: "none" }, 0);
 
-        // --- captions 1-11 ---------------------------------------------------
-        for (let i = 0; i < 11; i++) {
-          const c = q("#c" + (i + 1));
-          tl.fromTo(c, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, S(i) + 0.02);
-          tl.set(c, { opacity: 0 }, E(i) - 0.12);
-        }
+        // --- word-synced captions (verbatim VO, numeral tokens) -------------
+        const capsRoot = q("#caps");
+        B.forEach((b, bi) => {
+          if (!b.cues) return;
+          b.cues.forEach((cue, ci) => {
+            const div = document.createElement("div");
+            div.className = "cue";
+            div.style.fontSize = cue.size + "px";
+            cue.words.forEach((w, j) => {
+              const sp = document.createElement("span");
+              sp.className = "w" + (w.num ? " num" : "");
+              sp.id = "cw" + bi + "_" + ci + "_" + j;
+              sp.textContent = w.w;
+              div.appendChild(sp);
+            });
+            capsRoot.appendChild(div);
+            const cs = S(bi) + cue.start;
+            tl.set(div, { opacity: 1 }, cs);
+            cue.words.forEach((w, j) => {
+              const id = "#cw" + bi + "_" + ci + "_" + j;
+              const t0 = cs + w.ws;
+              tl.fromTo(id, { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, t0);
+              tl.set(id, { backgroundColor: "#D7FF00", color: "#111111" }, t0);
+              tl.set(id, { backgroundColor: "rgba(0,0,0,0)", color: w.num ? "#D7FF00" : "#F7F7F2" }, t0 + w.wd);
+            });
+            const hideAt = ci < b.cues.length - 1 ? S(bi) + b.cues[ci + 1].start : E(bi) - 0.16;
+            tl.set(div, { opacity: 0 }, hideAt);
+          });
+        });
 
         // --- 1 hook ----------------------------------------------------------
         tl.set("#screenA", { opacity: 1 }, S(0));

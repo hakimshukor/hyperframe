@@ -3,15 +3,126 @@
 
 Total is normalised to exactly 98.00s by distributing the remaining time
 across beats using each scene's `tail` weight (end card gets the biggest hold).
+Word-level caption cues are generated per sentence from `text` (display, with
+numerals) and timed against the spoken `speak` sentence lengths.
 """
 import argparse
 import json
 import os
+import re
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TARGET = 98.0
 MAX_TOTAL = 100.0
+
+UNITS = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "lapan", "sembilan"]
+
+
+def _below100(n):
+    if n < 10:
+        return UNITS[n]
+    if n == 10:
+        return "sepuluh"
+    if n == 11:
+        return "sebelas"
+    if n < 20:
+        return UNITS[n - 10] + " belas"
+    t, r = divmod(n, 10)
+    return UNITS[t] + " puluh" + ((" " + UNITS[r]) if r else "")
+
+
+def _below1000(n):
+    if n < 100:
+        return _below100(n)
+    h, r = divmod(n, 100)
+    hs = "seratus" if h == 1 else UNITS[h] + " ratus"
+    return hs + ((" " + _below100(r)) if r else "")
+
+
+def malay_int(n):
+    if n == 0:
+        return "sifar"
+    parts = []
+    jt, r = divmod(n, 1000000)
+    if jt:
+        parts.append("sejuta" if jt == 1 else (_below1000(jt) + " juta"))
+    rb, r = divmod(r, 1000)
+    if rb:
+        parts.append("seribu" if rb == 1 else (_below1000(rb) + " ribu"))
+    if r:
+        parts.append(_below1000(r))
+    return " ".join(parts) if parts else "sifar"
+
+
+NUM_RE = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def spoken_form(tok):
+    def repl(m):
+        raw = m.group(0)
+        if "." in raw:
+            a, b = raw.split(".", 1)
+            return malay_int(int(a)) + " point " + " ".join(UNITS[int(c)] for c in b if c.isdigit())
+        return malay_int(int(raw.replace(",", "")))
+    return NUM_RE.sub(repl, tok)
+
+
+def token_weight(tok):
+    spoken = spoken_form(tok)
+    clean = re.sub(r"[^\w]", "", spoken)
+    w = max(len(clean), 1) + 0.6
+    if tok.endswith(","):
+        w += 0.9
+    if tok.endswith("?") or tok.endswith("."):
+        w += 0.5
+    return w
+
+
+def split_sentences(t):
+    return [x.strip() for x in re.split(r"(?<=[.?!])\s+", t.strip()) if x.strip()]
+
+
+def cue_size(text):
+    n = len(text)
+    if n <= 50:
+        return 64
+    if n <= 72:
+        return 56
+    if n <= 96:
+        return 50
+    if n <= 126:
+        return 44
+    if n <= 166:
+        return 38
+    return 34
+
+
+def build_cues(disp, speak, dur):
+    ds = split_sentences(disp)
+    ss = split_sentences(speak)
+    if len(ds) != len(ss):
+        ds, ss = [disp.strip()], [speak.strip()]
+    lens = [max(len(s), 1) for s in ss]
+    tot = float(sum(lens))
+    cues, off = [], 0.0
+    for d, ln in zip(ds, lens):
+        cd = dur * ln / tot
+        toks = d.split()
+        wts = [token_weight(t) for t in toks]
+        wsum = sum(wts)
+        words, acc = [], 0.0
+        for t, wt in zip(toks, wts):
+            words.append({
+                "w": t,
+                "ws": round(cd * acc / wsum, 3),
+                "wd": round(cd * wt / wsum, 3),
+                "num": bool(re.search(r"\d", t)),
+            })
+            acc += wt
+        cues.append({"start": round(off, 3), "dur": round(cd, 3), "size": cue_size(d), "words": words})
+        off += cd
+    return cues
 
 
 def audio_durations(audio_dir, n):
@@ -62,13 +173,16 @@ def main():
     beats = []
     audio_tags = []
     for i, sc in enumerate(scenes):
-        beats.append({
+        beat = {
             "s": starts[i],
             "L": round(durs[i] + tails[i], 3),
             "dur": round(durs[i], 3),
             "tail": round(tails[i], 3),
             "w": weights[i],
-        })
+        }
+        if i < n - 1:
+            beat["cues"] = build_cues(sc["text"], sc.get("speak", sc["text"]), durs[i])
+        beats.append(beat)
         if not args.no_audio:
             audio_tags.append(
                 f'      <audio id="vo{i+1}" class="clip" src="assets/vo{i+1}.wav" '
