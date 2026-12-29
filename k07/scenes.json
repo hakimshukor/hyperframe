@@ -1,0 +1,62 @@
+[
+  {
+    "text": "CUKUP KE RM1 JUTA?",
+    "speak": "Sejuta cukup ke bersara? Ni dah kira inflasi belum?",
+    "tail": 1.0
+  },
+  {
+    "text": "CONTOH / ANDAIAN — 3% · 20 TAHUN",
+    "speak": "Macam ni, contoh, inflasi naik tiga peratus setahun, untuk dua puluh tahun.",
+    "tail": 1.0
+  },
+  {
+    "text": "RM100 → ±RM55",
+    "speak": "Seratus ringgit hari ni, bersamaan dengan nilai lima puluh lima ringgit.",
+    "tail": 1.0
+  },
+  {
+    "text": "RM1 JUTA → ±RM554 RIBU",
+    "speak": "So amaun satu juta ringgit ni, nanti dua puluh tahun akan datang, nilai dia sama dengan lima ratus lima puluh empat ribu.",
+    "tail": 1.0
+  },
+  {
+    "text": "BUKAN ANGKA BESAR. BELANJA SEBULAN.",
+    "speak": "Tapi jap, ni angka yang besar. Kalau belanja bulanan pulak macamana? Ini lagi penting.",
+    "tail": 1.0
+  },
+  {
+    "text": "RM4,000 → ±RM7,224 / 2046",
+    "speak": "Kalau hari ni kau belanja empat ribu sebulan, dua puluh tahun lagi kau nak belanja yang sama, kau kena ada tujuh ribu dua ratus dua puluh empat sebulan. Dan tu dalam ringgit dua ribu empat puluh enam tau, bukan duit hari ni.",
+    "tail": 1.0
+  },
+  {
+    "text": "RM1 JUTA × 4% ÷ 12 = ±RM3,333",
+    "speak": "Pastu kau tengok pulak, kalau kau keluarkan empat peratus setahun dari sejuta tu, kau dapat lebih kurang tiga ribu tiga ratus tiga puluh tiga sebulan. Dan tu dalam nilai duit hari ni tau, bukan ringgit dua ribu empat puluh enam.",
+    "tail": 1.0
+  },
+  {
+    "text": "PERLU ±RM1.2 JUTA / ±RM2.17 JUTA (2046)",
+    "speak": "So kalau kau nak kekalkan belanja empat ribu sebulan dalam nilai duit hari ni, kau kena ada lebih kurang satu point dua juta dalam duit hari ni jugak. Pastu kalau tukar kepada ringgit dua ribu empat puluh enam, angkanya jadi lebih kurang dua point satu tujuh juta.",
+    "tail": 1.0
+  },
+  {
+    "text": "SEMUA NI ANDAIAN",
+    "speak": "Tapi sebelum kau pegang angka tu bulat-bulat, ingat semua ni kiraan andaian je tau. Inflasi boleh lain, pulangan boleh lain, umur bersara pun boleh lain, so angka akhir dia boleh berubah jugak.",
+    "tail": 1.0
+  },
+  {
+    "text": "BUKAN: CUKUP KE TAK?",
+    "speak": "So sekarang soalan dia bukan lagi cukup ke tak satu juta ringgit ni untuk kau bersara, kan?",
+    "tail": 1.0
+  },
+  {
+    "text": "GAYA HIDUP APA · BILA · BERAPA LAMA",
+    "speak": "Soalan sebenar dia bukan kat angka sejuta tu je. Sejuta ni cukup ke untuk kau teruskan gaya hidup yang kau nak lepas bersara, umur berapa kau nak bersara nanti, dan berapa lama duit tu boleh bertahan untuk tampung belanja kau?",
+    "tail": 1.3
+  },
+  {
+    "text": "LIKE · COMMENT · SHARE · FOLLOW",
+    "speak": "So kau kira angka kau sendiri dulu ikut gaya hidup kau, umur bersara kau, dan berapa lama kau nak duit tu bertahan. Pastu jangan lupa like, comment, share dan follow tau.",
+    "tail": 3.0
+  }
+]
