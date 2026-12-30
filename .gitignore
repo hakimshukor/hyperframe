@@ -18,3 +18,7 @@ nanti/renders/
 nanti/.hyperframes/
 nanti/assets/vo*.wav
 nanti/__pycache__/
+
+txt20/.hyperframes/
+txt20/renders/
+txt20/__pycache__/
