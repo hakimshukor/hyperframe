@@ -320,17 +320,23 @@
             tl.to(cs, { y: "-=20", duration: 0.24, yoyo: true, repeat: 4, ease: "sine.inOut", stagger: 0.06 }, t + 0.12);
             tl.to(cs, { rotate: (i2) => (i2 % 2 ? 5 : -5), duration: 0.24, yoyo: true, repeat: 4, ease: "sine.inOut", stagger: 0.06 }, t + 0.12);
           }
-          // 12 Split Reveal
+          // 12 Split Reveal — A splits horizontally to reveal DIFFERENT word B
           else if (f.label === "Split Reveal") {
-            const holder = el("div"); holder.style.position = "relative"; box.appendChild(holder);
-            const full = el("div", "big caps"); full.style.cssText = "color:#F7F7F2;"; full.textContent = f.word; holder.appendChild(full);
-            const top = el("div", "big caps"); top.style.cssText = "position:absolute;left:0;top:0;clip-path:inset(0 0 50% 0);color:#F7F7F2;"; top.textContent = f.word; holder.appendChild(top);
-            const bot = el("div", "big caps"); bot.style.cssText = "position:absolute;left:0;top:0;clip-path:inset(50% 0 0 0);color:#F7F7F2;"; bot.textContent = f.word; holder.appendChild(bot);
-            tl.set(full, { opacity: 0 }, t);
-            tl.set([top, bot], { opacity: 1 }, t + 0.05);
-            tl.to(top, { x: -120, opacity: 0, duration: 0.42, ease: "power2.in" }, t + 0.32);
-            tl.to(bot, { x: 120, opacity: 0, duration: 0.42, ease: "power2.in" }, t + 0.32);
-            tl.set(full, { opacity: 1 }, t + 0.72);
+            const BWORD = "REVEAL";
+            const holder = el("div"); holder.style.cssText = "position:relative;width:100%;height:170px;"; box.appendChild(holder);
+            const layer = (txt, extra) => {
+              const d = el("div", "big caps", txt);
+              d.style.cssText = "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;" + (extra || "");
+              holder.appendChild(d); return d;
+            };
+            const under = layer(BWORD, "color:#D7FF00;");
+            const top = layer(f.word, "clip-path:inset(0 0 50% 0);color:#F7F7F2;");
+            const bot = layer(f.word, "clip-path:inset(50% 0 0 0);color:#F7F7F2;");
+            tl.set(under, { opacity: 0 }, t);
+            tl.set([top, bot], { opacity: 1 }, t + 0.04);
+            tl.fromTo(under, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, t + 0.34);
+            tl.to(top, { y: -50, duration: 0.42, ease: "power3.out" }, t + 0.3);
+            tl.to(bot, { y: 50, duration: 0.42, ease: "power3.out" }, t + 0.3);
           }
           // 13 3D Extrude
           else if (f.label === "3D Extrude") {
