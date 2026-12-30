@@ -24,3 +24,9 @@ k24/assets/vo*.wav
 k24/__pycache__/
 k24/shots/
 k24/shots_fix/
+
+prsvox/.hyperframes/
+prsvox/renders/
+prsvox/shots/
+prsvox/__pycache__/
+prsvox/assets/vo*.wav

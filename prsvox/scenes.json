@@ -1,0 +1,67 @@
+[
+  {
+    "text": "MASUK RM3,000, JIMAT RM3,000?",
+    "speak": "Masuk tiga ribu dalam PRS, jimat tiga ribu cukai? Padahal tak — dia kurangkan pendapatan bercukai kau, bukan masuk poket kau.",
+    "tail": 0.8
+  },
+  {
+    "text": "CONTOH ANDAIAN · BUJANG · EPF + RELIEF DIRI RM9,000 · CAP RM4,000",
+    "speak": "Contoh andaian saja, bukan nasihat. Bujang, bermastautin, hanya EPF dan relief diri sembilan ribu, tiada relief lain. EPF sebelas peratus, cap empat ribu: tiga ribu gaji penuh sebelas peratus, tiga ribu lima ratus ke atas kena cap.",
+    "tail": 1.0
+  },
+  {
+    "text": "GAJI RM2,000 & RM2,500 → JIMAT RM30",
+    "speak": "Dua ribu ringgit: dua puluh empat ribu setahun, EPF dua ribu enam ratus empat puluh, tolak sembilan ribu, bercukai dua belas ribu tiga ratus enam puluh. Dua ribu lima ratus: bercukai tujuh belas ribu tujuh ratus. Kadar satu peratus, jimat tiga puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM3,000 → JIMAT RM90",
+    "speak": "Tiga ribu ringgit: tiga puluh enam ribu setahun, EPF sebelas peratus penuh tiga ribu sembilan ratus enam puluh, tolak sembilan ribu, bercukai dua puluh tiga ribu empat puluh. Kadar tiga peratus, jimat sembilan puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM3,500 & RM4,000 → JIMAT RM90",
+    "speak": "Tiga ribu lima ratus: empat puluh dua ribu setahun, EPF empat ribu — cap bermula di sini — bercukai dua puluh sembilan ribu. Empat ribu: empat puluh lapan ribu, bercukai tiga puluh lima ribu. Kadar tiga peratus, jimat sembilan puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM4,500 & RM5,000 → JIMAT RM180",
+    "speak": "Empat ribu lima ratus: lima puluh empat ribu setahun, EPF empat ribu cap, bercukai empat puluh satu ribu. Lima ribu: enam puluh ribu, bercukai empat puluh tujuh ribu. Kadar enam peratus, jimat seratus lapan puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM5,500 & RM6,000 → JIMAT RM330",
+    "speak": "Lima ribu lima ratus: enam puluh enam ribu setahun, EPF empat ribu cap, bercukai lima puluh tiga ribu. Enam ribu: tujuh puluh dua ribu, bercukai lima puluh sembilan ribu. Kadar sebelas peratus, jimat tiga ratus tiga puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM7,000 → JIMAT RM410, BUKAN RM570",
+    "speak": "Tujuh ribu ringgit: lapan puluh empat ribu setahun, EPF empat ribu cap, bercukai tujuh puluh satu ribu. Tolak tiga ribu, enam puluh lapan ribu. Cukai atas tujuh puluh satu ribu: tiga ribu tujuh ratus tambah seratus sembilan puluh, tiga ribu lapan ratus sembilan puluh. Cukai atas enam puluh lapan ribu: seribu lima ratus tambah seribu sembilan ratus lapan puluh, tiga ribu empat ratus lapan puluh. Beza dia empat ratus sepuluh ringgit — bukan lima ratus tujuh puluh.",
+    "tail": 0.9
+  },
+  {
+    "text": "GAJI RM8,000 & RM9,000 → JIMAT RM570",
+    "speak": "Lapan ribu: sembilan puluh enam ribu setahun, EPF empat ribu cap, bercukai lapan puluh tiga ribu. Sembilan ribu: seratus lapan ribu, bercukai sembilan puluh lima ribu. Kadar sembilan belas peratus, jimat lima ratus tujuh puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM10,000 & RM30,000 → JIMAT RM750",
+    "speak": "Sepuluh ribu: seratus dua puluh ribu setahun, EPF empat ribu cap, bercukai seratus tujuh ribu. Tiga puluh ribu: tiga ratus enam puluh ribu, bercukai tiga ratus empat puluh tujuh ribu. Kadar dua puluh lima peratus, jimat tujuh ratus lima puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM40,000 → JIMAT RM780",
+    "speak": "Empat puluh ribu ringgit: empat ratus lapan puluh ribu setahun, EPF empat ribu cap, bercukai empat ratus enam puluh tujuh ribu. Kadar dua puluh enam peratus, jimat tujuh ratus lapan puluh ringgit.",
+    "tail": 0.9
+  },
+  {
+    "text": "TARIKH AKHIR 31 DIS 2026 · 70% TERKUNCI SAMPAI UMUR 55",
+    "speak": "Ingat — tujuh puluh peratus PRS kau terkunci sampai umur lima puluh lima. Untuk relief tahun ni, caruman mesti masuk paling lewat tiga puluh satu Disember dua ribu dua puluh enam.",
+    "tail": 1.2
+  },
+  {
+    "text": "Jangan lupa like, comment, share dan follow.",
+    "speak": "Jangan lupa like, comment, share dan follow. Jumpa lagi.",
+    "tail": 8.5
+  }
+]
