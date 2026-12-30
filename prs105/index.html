@@ -19,45 +19,51 @@
         background-image: linear-gradient(#111111 2px, transparent 2px), linear-gradient(90deg, #111111 2px, transparent 2px);
         background-size: 135px 135px; }
 
-      #hdrL, #hdrR { position: absolute; top: 58px; font-size: 21px; font-weight: 900; letter-spacing: 0.2em; z-index: 22; }
+      #hdrL, #hdrR { position: absolute; top: 54px; font-size: 21px; font-weight: 900; letter-spacing: 0.2em; z-index: 22; }
       #hdrL { left: 72px; }
       #hdrR { right: 72px; }
 
-      /* staircase */
-      #ladder { position: absolute; left: 72px; top: 170px; width: 936px; height: 612px; z-index: 6; opacity: 0; transform-origin: center bottom; }
-      .rung { position: absolute; left: 0; height: 62px; background: rgba(17,17,17,0.13); border-left: 7px solid #111111; }
-      #block { position: absolute; left: 0; top: 0; width: 54px; height: 54px; background: #111111; z-index: 8; opacity: 0; border: 5px solid #D7FF00; }
+      /* staircase — one continuous motif */
+      #ladder { position: absolute; left: 72px; top: 140px; width: 936px; height: 410px; z-index: 6; opacity: 0; transform-origin: center bottom; }
+      .rung { position: absolute; left: 0; height: 46px; background: rgba(17,17,17,0.13); border-left: 7px solid #111111; }
+      #block { position: absolute; left: 0; top: 140px; width: 46px; height: 46px; background: #111111; z-index: 8; opacity: 0; border: 5px solid #D7FF00; }
 
       /* rung cards */
-      #card { position: absolute; left: 72px; top: 820px; width: 936px; height: 880px; z-index: 12; }
+      #card { position: absolute; left: 72px; top: 610px; width: 936px; height: 640px; z-index: 12; }
       .rc { position: absolute; left: 0; top: 0; width: 936px; opacity: 0; }
-      .gaji { font-size: 66px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.0; }
-      .rate { display: inline-block; margin-top: 16px; font-size: 26px; font-weight: 900; letter-spacing: 0.09em; border: 4px solid #111111; padding: 7px 15px 8px; }
-      .lines { margin-top: 20px; }
-      .line { font-size: 31px; font-weight: 700; line-height: 1.32; letter-spacing: -0.01em; }
-      .line.small { font-size: 29px; font-weight: 600; }
-      .jimatRow { margin-top: 22px; display: flex; align-items: baseline; gap: 26px; }
-      .jimat { display: inline-block; background: #D7FF00; font-size: 156px; font-weight: 900; line-height: 0.94; padding: 6px 26px 18px; letter-spacing: -0.04em; }
-      .old { font-size: 46px; font-weight: 900; color: rgba(17,17,17,0.42); text-decoration: line-through; text-decoration-thickness: 6px; }
-      .oldNote { font-size: 26px; font-weight: 900; letter-spacing: 0.08em; color: #111111; }
+      .gaji { font-size: 56px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.0; opacity: 0; }
+      .rate { display: inline-block; margin-top: 12px; font-size: 23px; font-weight: 900; letter-spacing: 0.08em; border: 4px solid #111111; padding: 6px 13px 7px; opacity: 0; }
+      .lines { margin-top: 14px; }
+      .line { font-size: 25px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; opacity: 0; }
+      .line.small { font-size: 23px; font-weight: 600; }
+      .jimatRow { margin-top: 14px; display: flex; align-items: baseline; gap: 24px; }
+      .jimat { display: inline-block; background: #D7FF00; font-size: 140px; font-weight: 900; line-height: 0.94; padding: 6px 24px 16px; letter-spacing: -0.04em; opacity: 0; }
+      .old { font-size: 44px; font-weight: 900; color: rgba(17,17,17,0.42); text-decoration: line-through; text-decoration-thickness: 6px; opacity: 0; }
+
+      /* verbatim karaoke captions — word-by-word, lime highlight on the active word */
+      #caption { position: absolute; left: 72px; top: 1300px; width: 936px; z-index: 42;
+        font-size: 40px; font-weight: 800; line-height: 1.18; letter-spacing: -0.012em; color: #111111; text-wrap: balance; }
+      #caption .cap { position: absolute; left: 0; top: 0; width: 936px; opacity: 0; }
+      #caption .w { display: inline-block; padding: 2px 7px; margin: 3px 3px 3px 0; border-radius: 8px; color: inherit; opacity: 0; }
+      #caption .w.em { font-size: 1.18em; padding: 0 10px; }
 
       /* assumption bar */
-      #assump { position: absolute; left: 0; bottom: 108px; width: 1080px; text-align: center; font-size: 23px; font-weight: 900; letter-spacing: 0.07em; z-index: 20; opacity: 0; }
-      #assumpHead { position: absolute; left: 72px; top: 860px; width: 936px; z-index: 21; opacity: 0; }
-      #assumpHead .ah1 { font-size: 92px; font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; }
-      #assumpHead .ah2 { display: inline-block; margin-top: 22px; background: #D7FF00; font-size: 34px; font-weight: 900; letter-spacing: 0.1em; padding: 10px 18px 12px; }
+      #assump { position: absolute; left: 0; bottom: 92px; width: 1080px; text-align: center; font-size: 21px; font-weight: 900; letter-spacing: 0.06em; z-index: 20; opacity: 0; }
+      #assumpHead { position: absolute; left: 72px; top: 610px; width: 936px; z-index: 21; opacity: 0; }
+      #assumpHead .ah1 { font-size: 88px; font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; }
+      #assumpHead .ah2 { display: inline-block; margin-top: 22px; background: #D7FF00; font-size: 32px; font-weight: 900; letter-spacing: 0.1em; padding: 10px 18px 12px; }
 
       /* title card */
       #title { position: absolute; inset: 0; background: #D7FF00; z-index: 30; opacity: 0; padding: 0 74px; display: flex; flex-direction: column; justify-content: center; }
-      #titleKick { font-size: 25px; font-weight: 900; letter-spacing: 0.18em; margin-bottom: 34px; }
-      .t1 { font-size: 132px; font-weight: 900; letter-spacing: -0.035em; line-height: 0.95; }
-      #titleNote { margin-top: 46px; font-size: 40px; font-weight: 800; letter-spacing: -0.01em; }
+      #titleKick { font-size: 25px; font-weight: 900; letter-spacing: 0.18em; margin-bottom: 30px; }
+      .t1 { font-size: 116px; font-weight: 900; letter-spacing: -0.035em; line-height: 0.98; }
+      #titleNote { margin-top: 34px; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; }
 
       /* close */
-      #close { position: absolute; inset: 0; background: #F7F7F2; z-index: 26; opacity: 0; padding: 340px 72px 0; }
-      #closeKick { font-size: 30px; font-weight: 900; letter-spacing: 0.1em; }
-      #closeBig { font-size: 182px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.94; margin-top: 18px; }
-      #closeChip { display: inline-block; margin-top: 56px; background: #111111; color: #D7FF00; font-size: 31px; font-weight: 900; letter-spacing: 0.04em; padding: 20px 28px 22px; }
+      #close { position: absolute; inset: 0; background: #F7F7F2; z-index: 26; opacity: 0; padding: 300px 72px 0; }
+      #closeKick { font-size: 30px; font-weight: 900; letter-spacing: 0.1em; opacity: 0; }
+      #closeBig { font-size: 182px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.94; margin-top: 18px; opacity: 0; }
+      #closeChip { display: inline-block; margin-top: 48px; background: #111111; color: #D7FF00; font-size: 31px; font-weight: 900; letter-spacing: 0.04em; padding: 20px 28px 22px; opacity: 0; }
 
       /* end card */
       #end { position: absolute; inset: 0; background: #111111; color: #FFFFFF; z-index: 28; opacity: 0; padding: 190px 72px 0; }
@@ -67,15 +73,15 @@
       #endDis { margin-top: 32px; font-size: 27px; font-weight: 600; line-height: 1.4; color: rgba(255,255,255,0.88); }
       #endSrc { margin-top: 28px; font-size: 22px; font-weight: 600; line-height: 1.4; color: rgba(255,255,255,0.55); }
 
-      #grain { position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: 0.05; mix-blend-mode: multiply;
+      #grain { position: absolute; inset: 0; z-index: 46; pointer-events: none; opacity: 0.05; mix-blend-mode: multiply;
         background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
         background-size: 240px 240px; }
-      #progress { position: absolute; left: 72px; bottom: 68px; width: 936px; height: 4px; background: rgba(17,17,17,0.14); z-index: 50; }
+      #progress { position: absolute; left: 72px; bottom: 56px; width: 936px; height: 4px; background: rgba(17,17,17,0.14); z-index: 50; }
       #progressFill { position: absolute; inset: 0; background: #111111; transform-origin: left center; }
     </style>
   </head>
   <body>
-    <div data-composition-id="main" data-start="0" data-duration="94.00" data-width="1080" data-height="1920" id="root">
+    <div data-composition-id="main" data-start="0" data-duration="88.35" data-width="1080" data-height="1920" id="root">
       <div id="gridBg"></div>
       <div id="hdrL">PRS · RELIEF RM3,000</div>
       <div id="hdrR">TAHUN TAKSIRAN 2026</div>
@@ -83,6 +89,7 @@
       <div id="ladder"></div>
       <div id="block"></div>
       <div id="card"></div>
+      <div id="caption"></div>
 
       <div id="assump">CONTOH / ANDAAN, BUKAN NASIHAT · BUJANG · KWSP 11% CAP RM4,000 · RELIEF DIRI RM9,000</div>
       <div id="assumpHead">
@@ -117,7 +124,7 @@
     </div>
     <script>
       (function () {
-        const TIMING = {"total":94.0,"beats":[{"s":0.0,"L":10.8,"dur":10.0,"tail":0.8},{"s":10.8,"L":8.8,"dur":8.0,"tail":0.8},{"s":19.6,"L":8.7,"dur":8.0,"tail":0.7},{"s":28.3,"L":8.7,"dur":8.0,"tail":0.7},{"s":37.0,"L":14.9,"dur":14.0,"tail":0.9},{"s":51.9,"L":8.7,"dur":8.0,"tail":0.7},{"s":60.6,"L":8.7,"dur":8.0,"tail":0.7},{"s":69.3,"L":13.2,"dur":12.0,"tail":1.2},{"s":82.5,"L":11.5,"dur":3.0,"tail":8.5}]};
+        const TIMING = {"total":88.35,"beats":[{"s":0.0,"L":8.15,"dur":7.35,"tail":0.8,"words":[{"w":"Kau","ws":0.0,"wd":0.145,"em":false},{"w":"pernah","ws":0.145,"wd":0.263,"em":false},{"w":"tak","ws":0.409,"wd":0.145,"em":false},{"w":"terfikir,","ws":0.554,"wd":0.405,"em":false},{"w":"kenapa","ws":0.959,"wd":0.263,"em":false},{"w":"orang","ws":1.222,"wd":0.224,"em":false},{"w":"masuk","ws":1.446,"wd":0.224,"em":true},{"w":"RM3,000","ws":1.67,"wd":0.656,"em":false},{"w":"dalam","ws":2.327,"wd":0.224,"em":false},{"w":"PRS","ws":2.551,"wd":0.145,"em":false},{"w":"boleh","ws":2.696,"wd":0.224,"em":false},{"w":"jimat","ws":2.92,"wd":0.224,"em":true},{"w":"cukai","ws":3.144,"wd":0.224,"em":false},{"w":"tak","ws":3.368,"wd":0.145,"em":false},{"w":"sama?","ws":3.514,"wd":0.287,"em":true},{"w":"Ramai","ws":3.801,"wd":0.224,"em":false},{"w":"ingat","ws":4.025,"wd":0.224,"em":false},{"w":"RM3,000","ws":4.249,"wd":0.656,"em":false},{"w":"tu","ws":4.905,"wd":0.106,"em":false},{"w":"tolak","ws":5.011,"wd":0.224,"em":false},{"w":"cukai","ws":5.235,"wd":0.224,"em":false},{"w":"kau,","ws":5.459,"wd":0.208,"em":false},{"w":"padahal","ws":5.668,"wd":0.303,"em":false},{"w":"dia","ws":5.97,"wd":0.145,"em":false},{"w":"tolak","ws":6.116,"wd":0.224,"em":false},{"w":"pendapatan","ws":6.34,"wd":0.421,"em":true},{"w":"bercukai","ws":6.76,"wd":0.342,"em":false},{"w":"kau.","ws":7.102,"wd":0.248,"em":false}],"swords":[{"w":"Kau","ws":0.0,"wd":0.156,"em":false},{"w":"pernah","ws":0.156,"wd":0.283,"em":false},{"w":"tak","ws":0.44,"wd":0.156,"em":false},{"w":"terfikir,","ws":0.596,"wd":0.436,"em":false},{"w":"kenapa","ws":1.032,"wd":0.283,"em":false},{"w":"orang","ws":1.315,"wd":0.241,"em":false},{"w":"masuk","ws":1.556,"wd":0.241,"em":false},{"w":"tiga","ws":1.797,"wd":0.199,"em":false},{"w":"ribu","ws":1.996,"wd":0.199,"em":false},{"w":"dalam","ws":2.195,"wd":0.241,"em":false},{"w":"P","ws":2.436,"wd":0.072,"em":false},{"w":"R","ws":2.508,"wd":0.072,"em":false},{"w":"S","ws":2.58,"wd":0.072,"em":false},{"w":"boleh","ws":2.652,"wd":0.241,"em":false},{"w":"jimat","ws":2.893,"wd":0.241,"em":false},{"w":"cukai","ws":3.134,"wd":0.241,"em":false},{"w":"tak","ws":3.375,"wd":0.156,"em":false},{"w":"sama?","ws":3.531,"wd":0.309,"em":false},{"w":"Ramai","ws":3.84,"wd":0.241,"em":false},{"w":"ingat","ws":4.081,"wd":0.241,"em":false},{"w":"tiga","ws":4.322,"wd":0.199,"em":false},{"w":"ribu","ws":4.521,"wd":0.199,"em":false},{"w":"tu","ws":4.72,"wd":0.114,"em":false},{"w":"tolak","ws":4.834,"wd":0.241,"em":false},{"w":"cukai","ws":5.075,"wd":0.241,"em":false},{"w":"kau,","ws":5.316,"wd":0.224,"em":false},{"w":"padahal","ws":5.54,"wd":0.326,"em":false},{"w":"dia","ws":5.866,"wd":0.156,"em":false},{"w":"tolak","ws":6.022,"wd":0.241,"em":false},{"w":"pendapatan","ws":6.263,"wd":0.453,"em":false},{"w":"bercukai","ws":6.716,"wd":0.368,"em":false},{"w":"kau.","ws":7.084,"wd":0.266,"em":false}]},{"s":8.15,"L":11.06,"dur":10.26,"tail":0.8,"words":[{"w":"Okay","ws":0.0,"wd":0.282,"em":false},{"w":"ni","ws":0.282,"wd":0.162,"em":false},{"w":"contoh","ws":0.445,"wd":0.403,"em":false},{"w":"dan","ws":0.847,"wd":0.222,"em":false},{"w":"andaian","ws":1.07,"wd":0.463,"em":true},{"w":"je,","ws":1.533,"wd":0.258,"em":false},{"w":"bukan","ws":1.791,"wd":0.343,"em":false},{"w":"nasihat.","ws":2.134,"wd":0.619,"em":true},{"w":"Aku","ws":2.753,"wd":0.222,"em":false},{"w":"ambik","ws":2.975,"wd":0.343,"em":false},{"w":"bujang","ws":3.318,"wd":0.403,"em":false},{"w":"bermastautin,","ws":3.721,"wd":0.86,"em":false},{"w":"KWSP","ws":4.58,"wd":0.282,"em":false},{"w":"11%","ws":4.863,"wd":0.643,"em":false},{"w":"cap","ws":5.506,"wd":0.222,"em":false},{"w":"RM4,000","ws":5.728,"wd":1.004,"em":true},{"w":"ringgit,","ws":6.732,"wd":0.559,"em":false},{"w":"relief","ws":7.291,"wd":0.403,"em":false},{"w":"diri","ws":7.693,"wd":0.282,"em":false},{"w":"RM9,000,","ws":7.976,"wd":1.1,"em":true},{"w":"takde","ws":9.076,"wd":0.343,"em":false},{"w":"relief","ws":9.419,"wd":0.403,"em":false},{"w":"lain.","ws":9.821,"wd":0.439,"em":false}],"swords":[{"w":"Okay","ws":0.0,"wd":0.287,"em":false},{"w":"ni","ws":0.287,"wd":0.165,"em":false},{"w":"contoh","ws":0.452,"wd":0.409,"em":false},{"w":"dan","ws":0.862,"wd":0.226,"em":false},{"w":"andaian","ws":1.088,"wd":0.471,"em":false},{"w":"je,","ws":1.558,"wd":0.263,"em":false},{"w":"bukan","ws":1.821,"wd":0.348,"em":false},{"w":"nasihat.","ws":2.169,"wd":0.629,"em":false},{"w":"Aku","ws":2.799,"wd":0.226,"em":false},{"w":"ambik","ws":3.025,"wd":0.348,"em":false},{"w":"bujang","ws":3.373,"wd":0.409,"em":false},{"w":"bermastautin,","ws":3.783,"wd":0.874,"em":false},{"w":"K","ws":4.656,"wd":0.104,"em":false},{"w":"W","ws":4.76,"wd":0.104,"em":false},{"w":"S","ws":4.864,"wd":0.104,"em":false},{"w":"P","ws":4.968,"wd":0.104,"em":false},{"w":"sebelas","ws":5.072,"wd":0.471,"em":false},{"w":"percent","ws":5.542,"wd":0.471,"em":false},{"w":"cap","ws":6.013,"wd":0.226,"em":false},{"w":"empat","ws":6.239,"wd":0.348,"em":false},{"w":"ribu","ws":6.587,"wd":0.287,"em":false},{"w":"ringgit,","ws":6.875,"wd":0.568,"em":false},{"w":"relief","ws":7.443,"wd":0.409,"em":false},{"w":"diri","ws":7.852,"wd":0.287,"em":false},{"w":"sembilan","ws":8.14,"wd":0.532,"em":false},{"w":"ribu,","ws":8.671,"wd":0.385,"em":false},{"w":"takde","ws":9.056,"wd":0.348,"em":false},{"w":"relief","ws":9.404,"wd":0.409,"em":false},{"w":"lain.","ws":9.814,"wd":0.446,"em":false}]},{"s":19.21,"L":7.05,"dur":6.35,"tail":0.7,"words":[{"w":"Kalau","ws":0.0,"wd":0.274,"em":false},{"w":"gaji","ws":0.274,"wd":0.226,"em":false},{"w":"kau","ws":0.499,"wd":0.178,"em":false},{"w":"RM3,000","ws":0.677,"wd":0.802,"em":true},{"w":"sebulan,","ws":1.478,"wd":0.446,"em":false},{"w":"pendapatan","ws":1.925,"wd":0.514,"em":false},{"w":"bercukai","ws":2.438,"wd":0.418,"em":false},{"w":"kau","ws":2.856,"wd":0.178,"em":false},{"w":"RM23,040,","ws":3.033,"wd":1.022,"em":true},{"w":"kadar","ws":4.056,"wd":0.274,"em":false},{"w":"dia","ws":4.329,"wd":0.178,"em":false},{"w":"3%,","ws":4.507,"wd":0.446,"em":true},{"w":"so","ws":4.953,"wd":0.13,"em":false},{"w":"jimat","ws":5.083,"wd":0.274,"em":false},{"w":"cuma","ws":5.356,"wd":0.226,"em":false},{"w":"RM90","ws":5.582,"wd":0.514,"em":true},{"w":"je.","ws":6.096,"wd":0.254,"em":false}],"swords":[{"w":"Kalau","ws":0.0,"wd":0.239,"em":false},{"w":"gaji","ws":0.239,"wd":0.197,"em":false},{"w":"kau","ws":0.436,"wd":0.155,"em":false},{"w":"tiga","ws":0.591,"wd":0.197,"em":false},{"w":"ribu","ws":0.787,"wd":0.197,"em":false},{"w":"sebulan,","ws":0.984,"wd":0.39,"em":false},{"w":"pendapatan","ws":1.374,"wd":0.448,"em":false},{"w":"bercukai","ws":1.822,"wd":0.364,"em":false},{"w":"kau","ws":2.186,"wd":0.155,"em":false},{"w":"dua","ws":2.341,"wd":0.155,"em":false},{"w":"puluh","ws":2.496,"wd":0.239,"em":false},{"w":"tiga","ws":2.735,"wd":0.197,"em":false},{"w":"ribu","ws":2.932,"wd":0.197,"em":false},{"w":"empat","ws":3.129,"wd":0.239,"em":false},{"w":"puluh,","ws":3.368,"wd":0.306,"em":false},{"w":"kadar","ws":3.673,"wd":0.239,"em":false},{"w":"dia","ws":3.912,"wd":0.155,"em":false},{"w":"tiga","ws":4.067,"wd":0.197,"em":false},{"w":"percent,","ws":4.264,"wd":0.39,"em":false},{"w":"so","ws":4.654,"wd":0.113,"em":false},{"w":"jimat","ws":4.767,"wd":0.239,"em":false},{"w":"cuma","ws":5.005,"wd":0.197,"em":false},{"w":"sembilan","ws":5.202,"wd":0.364,"em":false},{"w":"puluh","ws":5.567,"wd":0.239,"em":false},{"w":"ringgit","ws":5.805,"wd":0.323,"em":false},{"w":"je.","ws":6.128,"wd":0.222,"em":false}]},{"s":26.26,"L":8.4,"dur":7.7,"tail":0.7,"words":[{"w":"Kalau","ws":0.0,"wd":0.305,"em":false},{"w":"gaji","ws":0.305,"wd":0.252,"em":false},{"w":"kau","ws":0.557,"wd":0.198,"em":false},{"w":"RM5,000","ws":0.756,"wd":0.895,"em":true},{"w":"sebulan,","ws":1.65,"wd":0.498,"em":false},{"w":"pendapatan","ws":2.149,"wd":0.573,"em":false},{"w":"bercukai","ws":2.722,"wd":0.466,"em":false},{"w":"kau","ws":3.188,"wd":0.198,"em":false},{"w":"RM47,000,","ws":3.386,"wd":1.141,"em":true},{"w":"kadar","ws":4.528,"wd":0.305,"em":false},{"w":"dia","ws":4.833,"wd":0.198,"em":false},{"w":"6%,","ws":5.032,"wd":0.498,"em":true},{"w":"so","ws":5.53,"wd":0.145,"em":false},{"w":"jimat","ws":5.675,"wd":0.305,"em":false},{"w":"seratus","ws":5.98,"wd":0.413,"em":false},{"w":"lapan","ws":6.393,"wd":0.305,"em":false},{"w":"puluh","ws":6.698,"wd":0.305,"em":false},{"w":"ringgit","ws":7.003,"wd":0.413,"em":false},{"w":"je.","ws":7.416,"wd":0.284,"em":false}],"swords":[{"w":"Kalau","ws":0.0,"wd":0.306,"em":false},{"w":"gaji","ws":0.306,"wd":0.253,"em":false},{"w":"kau","ws":0.559,"wd":0.199,"em":false},{"w":"lima","ws":0.758,"wd":0.253,"em":false},{"w":"ribu","ws":1.011,"wd":0.253,"em":false},{"w":"sebulan,","ws":1.264,"wd":0.5,"em":false},{"w":"pendapatan","ws":1.764,"wd":0.575,"em":false},{"w":"bercukai","ws":2.339,"wd":0.468,"em":false},{"w":"kau","ws":2.807,"wd":0.199,"em":false},{"w":"empat","ws":3.006,"wd":0.306,"em":false},{"w":"puluh","ws":3.312,"wd":0.306,"em":false},{"w":"tujuh","ws":3.619,"wd":0.306,"em":false},{"w":"ribu,","ws":3.925,"wd":0.339,"em":false},{"w":"kadar","ws":4.264,"wd":0.306,"em":false},{"w":"dia","ws":4.571,"wd":0.199,"em":false},{"w":"enam","ws":4.769,"wd":0.253,"em":false},{"w":"percent,","ws":5.022,"wd":0.5,"em":false},{"w":"so","ws":5.522,"wd":0.145,"em":false},{"w":"jimat","ws":5.667,"wd":0.306,"em":false},{"w":"seratus","ws":5.974,"wd":0.414,"em":false},{"w":"lapan","ws":6.388,"wd":0.306,"em":false},{"w":"puluh","ws":6.694,"wd":0.306,"em":false},{"w":"ringgit","ws":7.001,"wd":0.414,"em":false},{"w":"je.","ws":7.415,"wd":0.285,"em":false}]},{"s":34.66,"L":13.85,"dur":12.95,"tail":0.9,"words":[{"w":"Okay","ws":0.0,"wd":0.223,"em":false},{"w":"dengar","ws":0.223,"wd":0.318,"em":false},{"w":"yang","ws":0.541,"wd":0.223,"em":false},{"w":"RM7,000","ws":0.764,"wd":0.792,"em":true},{"w":"sebulan","ws":1.556,"wd":0.365,"em":false},{"w":"ni","ws":1.922,"wd":0.128,"em":false},{"w":"betul-betul.","ws":2.05,"wd":0.631,"em":false},{"w":"Pendapatan","ws":2.681,"wd":0.508,"em":false},{"w":"bercukai","ws":3.189,"wd":0.413,"em":false},{"w":"kau","ws":3.602,"wd":0.176,"em":false},{"w":"RM71,000,","ws":3.777,"wd":1.011,"em":true},{"w":"lepas","ws":4.788,"wd":0.27,"em":false},{"w":"tolak","ws":5.059,"wd":0.27,"em":false},{"w":"relief","ws":5.329,"wd":0.318,"em":false},{"w":"RM3,000","ws":5.647,"wd":0.792,"em":false},{"w":"tinggal","ws":6.439,"wd":0.365,"em":false},{"w":"RM68,000.","ws":6.805,"wd":1.058,"em":true},{"w":"Cukai","ws":7.863,"wd":0.27,"em":false},{"w":"kau","ws":8.133,"wd":0.176,"em":false},{"w":"turun","ws":8.309,"wd":0.27,"em":false},{"w":"dari","ws":8.58,"wd":0.223,"em":false},{"w":"RM3,890","ws":8.803,"wd":0.792,"em":false},{"w":"kepada","ws":9.595,"wd":0.318,"em":false},{"w":"RM3,480,","ws":9.913,"wd":0.868,"em":false},{"w":"beza","ws":10.781,"wd":0.223,"em":false},{"w":"dia","ws":11.004,"wd":0.176,"em":false},{"w":"RM410,","ws":11.18,"wd":0.726,"em":true},{"w":"bukan","ws":11.906,"wd":0.27,"em":true},{"w":"RM570.","ws":12.177,"wd":0.773,"em":true}],"swords":[{"w":"Okay","ws":0.0,"wd":0.188,"em":false},{"w":"dengar","ws":0.188,"wd":0.267,"em":false},{"w":"yang","ws":0.455,"wd":0.188,"em":false},{"w":"tujuh","ws":0.643,"wd":0.228,"em":false},{"w":"ribu","ws":0.87,"wd":0.188,"em":false},{"w":"sebulan","ws":1.058,"wd":0.307,"em":false},{"w":"ni","ws":1.365,"wd":0.108,"em":false},{"w":"betul-betul.","ws":1.473,"wd":0.531,"em":false},{"w":"Pendapatan","ws":2.004,"wd":0.427,"em":false},{"w":"bercukai","ws":2.431,"wd":0.347,"em":false},{"w":"kau","ws":2.778,"wd":0.148,"em":false},{"w":"tujuh","ws":2.926,"wd":0.228,"em":false},{"w":"puluh","ws":3.154,"wd":0.228,"em":false},{"w":"satu","ws":3.381,"wd":0.188,"em":false},{"w":"ribu,","ws":3.569,"wd":0.251,"em":false},{"w":"lepas","ws":3.82,"wd":0.228,"em":false},{"w":"tolak","ws":4.048,"wd":0.228,"em":false},{"w":"relief","ws":4.275,"wd":0.267,"em":false},{"w":"tiga","ws":4.543,"wd":0.188,"em":false},{"w":"ribu","ws":4.731,"wd":0.188,"em":false},{"w":"tinggal","ws":4.918,"wd":0.307,"em":false},{"w":"enam","ws":5.226,"wd":0.188,"em":false},{"w":"puluh","ws":5.413,"wd":0.228,"em":false},{"w":"lapan","ws":5.641,"wd":0.228,"em":false},{"w":"ribu.","ws":5.868,"wd":0.291,"em":false},{"w":"Cukai","ws":6.16,"wd":0.228,"em":false},{"w":"kau","ws":6.387,"wd":0.148,"em":false},{"w":"turun","ws":6.535,"wd":0.228,"em":false},{"w":"dari","ws":6.762,"wd":0.188,"em":false},{"w":"tiga","ws":6.95,"wd":0.188,"em":false},{"w":"ribu","ws":7.138,"wd":0.188,"em":false},{"w":"lapan","ws":7.325,"wd":0.228,"em":false},{"w":"ratus","ws":7.553,"wd":0.228,"em":false},{"w":"sembilan","ws":7.78,"wd":0.347,"em":false},{"w":"puluh","ws":8.128,"wd":0.228,"em":false},{"w":"kepada","ws":8.355,"wd":0.267,"em":false},{"w":"tiga","ws":8.623,"wd":0.188,"em":false},{"w":"ribu","ws":8.81,"wd":0.188,"em":false},{"w":"empat","ws":8.998,"wd":0.228,"em":false},{"w":"ratus","ws":9.225,"wd":0.228,"em":false},{"w":"lapan","ws":9.453,"wd":0.228,"em":false},{"w":"puluh","ws":9.681,"wd":0.228,"em":false},{"w":"ringgit,","ws":9.908,"wd":0.371,"em":false},{"w":"beza","ws":10.279,"wd":0.188,"em":false},{"w":"dia","ws":10.467,"wd":0.148,"em":false},{"w":"empat","ws":10.615,"wd":0.228,"em":false},{"w":"ratus","ws":10.842,"wd":0.228,"em":false},{"w":"sepuluh","ws":11.07,"wd":0.307,"em":false},{"w":"ringgit,","ws":11.377,"wd":0.371,"em":false},{"w":"bukan","ws":11.748,"wd":0.228,"em":false},{"w":"lima","ws":11.976,"wd":0.188,"em":false},{"w":"ratus","ws":12.164,"wd":0.228,"em":false},{"w":"tujuh","ws":12.391,"wd":0.228,"em":false},{"w":"puluh.","ws":12.619,"wd":0.331,"em":false}]},{"s":48.51,"L":8.89,"dur":8.19,"tail":0.7,"words":[{"w":"Kalau","ws":0.0,"wd":0.334,"em":false},{"w":"gaji","ws":0.334,"wd":0.276,"em":false},{"w":"kau","ws":0.61,"wd":0.217,"em":false},{"w":"RM8,000","ws":0.827,"wd":0.98,"em":true},{"w":"sebulan,","ws":1.807,"wd":0.546,"em":false},{"w":"pendapatan","ws":2.353,"wd":0.628,"em":false},{"w":"bercukai","ws":2.98,"wd":0.51,"em":false},{"w":"kau","ws":3.491,"wd":0.217,"em":false},{"w":"RM83,000,","ws":3.708,"wd":1.25,"em":true},{"w":"kadar","ws":4.957,"wd":0.334,"em":false},{"w":"dia","ws":5.292,"wd":0.217,"em":false},{"w":"19%,","ws":5.509,"wd":0.722,"em":true},{"w":"barulah","ws":6.231,"wd":0.452,"em":false},{"w":"jimat","ws":6.682,"wd":0.334,"em":false},{"w":"kau","ws":7.017,"wd":0.217,"em":false},{"w":"RM570.","ws":7.234,"wd":0.956,"em":true}],"swords":[{"w":"Kalau","ws":0.0,"wd":0.289,"em":false},{"w":"gaji","ws":0.289,"wd":0.238,"em":false},{"w":"kau","ws":0.527,"wd":0.188,"em":false},{"w":"lapan","ws":0.715,"wd":0.289,"em":false},{"w":"ribu","ws":1.003,"wd":0.238,"em":false},{"w":"sebulan,","ws":1.242,"wd":0.471,"em":false},{"w":"pendapatan","ws":1.713,"wd":0.542,"em":false},{"w":"bercukai","ws":2.255,"wd":0.441,"em":false},{"w":"kau","ws":2.696,"wd":0.188,"em":false},{"w":"lapan","ws":2.884,"wd":0.289,"em":false},{"w":"puluh","ws":3.173,"wd":0.289,"em":false},{"w":"tiga","ws":3.461,"wd":0.238,"em":false},{"w":"ribu,","ws":3.7,"wd":0.319,"em":false},{"w":"kadar","ws":4.019,"wd":0.289,"em":false},{"w":"dia","ws":4.308,"wd":0.188,"em":false},{"w":"sembilan","ws":4.495,"wd":0.441,"em":false},{"w":"belas","ws":4.936,"wd":0.289,"em":false},{"w":"percent,","ws":5.225,"wd":0.471,"em":false},{"w":"barulah","ws":5.697,"wd":0.39,"em":false},{"w":"jimat","ws":6.087,"wd":0.289,"em":false},{"w":"kau","ws":6.376,"wd":0.188,"em":false},{"w":"lima","ws":6.563,"wd":0.238,"em":false},{"w":"ratus","ws":6.801,"wd":0.289,"em":false},{"w":"tujuh","ws":7.09,"wd":0.289,"em":false},{"w":"puluh","ws":7.379,"wd":0.289,"em":false},{"w":"ringgit.","ws":7.668,"wd":0.522,"em":false}]},{"s":57.4,"L":6.95,"dur":6.25,"tail":0.7,"words":[{"w":"Kalau","ws":0.0,"wd":0.265,"em":false},{"w":"gaji","ws":0.265,"wd":0.219,"em":false},{"w":"kau","ws":0.484,"wd":0.172,"em":false},{"w":"RM10,000","ws":0.657,"wd":0.917,"em":true},{"w":"sebulan,","ws":1.574,"wd":0.433,"em":false},{"w":"pendapatan","ws":2.007,"wd":0.498,"em":false},{"w":"bercukai","ws":2.506,"wd":0.405,"em":false},{"w":"kau","ws":2.911,"wd":0.172,"em":false},{"w":"RM107,000,","ws":3.083,"wd":1.132,"em":true},{"w":"kadar","ws":4.215,"wd":0.265,"em":false},{"w":"dia","ws":4.48,"wd":0.172,"em":false},{"w":"25%,","ws":4.653,"wd":0.573,"em":true},{"w":"jimat","ws":5.225,"wd":0.265,"em":false},{"w":"RM750.","ws":5.491,"wd":0.759,"em":true}],"swords":[{"w":"Kalau","ws":0.0,"wd":0.239,"em":false},{"w":"gaji","ws":0.239,"wd":0.197,"em":false},{"w":"kau","ws":0.436,"wd":0.155,"em":false},{"w":"sepuluh","ws":0.591,"wd":0.323,"em":false},{"w":"ribu","ws":0.913,"wd":0.197,"em":false},{"w":"sebulan,","ws":1.11,"wd":0.39,"em":false},{"w":"pendapatan","ws":1.5,"wd":0.448,"em":false},{"w":"bercukai","ws":1.948,"wd":0.364,"em":false},{"w":"kau","ws":2.312,"wd":0.155,"em":false},{"w":"seratus","ws":2.467,"wd":0.323,"em":false},{"w":"tujuh","ws":2.79,"wd":0.239,"em":false},{"w":"ribu,","ws":3.029,"wd":0.264,"em":false},{"w":"kadar","ws":3.293,"wd":0.239,"em":false},{"w":"dia","ws":3.531,"wd":0.155,"em":false},{"w":"dua","ws":3.686,"wd":0.155,"em":false},{"w":"puluh","ws":3.841,"wd":0.239,"em":false},{"w":"lima","ws":4.08,"wd":0.197,"em":false},{"w":"percent,","ws":4.277,"wd":0.39,"em":false},{"w":"jimat","ws":4.667,"wd":0.239,"em":false},{"w":"tujuh","ws":4.905,"wd":0.239,"em":false},{"w":"ratus","ws":5.144,"wd":0.239,"em":false},{"w":"lima","ws":5.383,"wd":0.197,"em":false},{"w":"puluh","ws":5.58,"wd":0.239,"em":false},{"w":"ringgit.","ws":5.819,"wd":0.431,"em":false}]},{"s":64.35,"L":13.48,"dur":12.28,"tail":1.2,"words":[{"w":"So","ws":0.0,"wd":0.13,"em":false},{"w":"RM3,000","ws":0.13,"wd":0.801,"em":true},{"w":"yang","ws":0.931,"wd":0.225,"em":false},{"w":"sama","ws":1.156,"wd":0.225,"em":false},{"w":"boleh","ws":1.381,"wd":0.273,"em":false},{"w":"jimat","ws":1.655,"wd":0.273,"em":false},{"w":"RM90","ws":1.928,"wd":0.513,"em":true},{"w":"sampai","ws":2.442,"wd":0.321,"em":false},{"w":"RM750","ws":2.763,"wd":0.657,"em":true},{"w":"ikut","ws":3.42,"wd":0.225,"em":false},{"w":"kadar","ws":3.646,"wd":0.273,"em":false},{"w":"kau,","ws":3.919,"wd":0.254,"em":false},{"w":"dan","ws":4.173,"wd":0.177,"em":false},{"w":"untuk","ws":4.351,"wd":0.273,"em":false},{"w":"relief","ws":4.624,"wd":0.321,"em":false},{"w":"tahun","ws":4.946,"wd":0.273,"em":false},{"w":"ni","ws":5.219,"wd":0.13,"em":false},{"w":"caruman","ws":5.349,"wd":0.369,"em":false},{"w":"kena","ws":5.718,"wd":0.225,"em":false},{"w":"masuk","ws":5.943,"wd":0.273,"em":false},{"w":"paling","ws":6.217,"wd":0.321,"em":false},{"w":"lewat","ws":6.538,"wd":0.273,"em":false},{"w":"31","ws":6.812,"wd":0.513,"em":true},{"w":"Disember","ws":7.325,"wd":0.417,"em":false},{"w":"2026.","ws":7.742,"wd":0.926,"em":false},{"w":"Dan","ws":8.668,"wd":0.177,"em":false},{"w":"70%","ws":8.845,"wd":0.513,"em":false},{"w":"caruman","ws":9.359,"wd":0.369,"em":false},{"w":"masuk","ws":9.728,"wd":0.273,"em":false},{"w":"Sub-Akaun","ws":10.001,"wd":0.417,"em":false},{"w":"A","ws":10.419,"wd":0.082,"em":false},{"w":"dan","ws":10.5,"wd":0.177,"em":false},{"w":"terkunci","ws":10.678,"wd":0.417,"em":false},{"w":"sampai","ws":11.095,"wd":0.321,"em":false},{"w":"umur","ws":11.417,"wd":0.225,"em":false},{"w":"55.","ws":11.642,"wd":0.638,"em":true}],"swords":[{"w":"So","ws":0.0,"wd":0.114,"em":false},{"w":"tiga","ws":0.114,"wd":0.198,"em":false},{"w":"ribu","ws":0.312,"wd":0.198,"em":false},{"w":"yang","ws":0.51,"wd":0.198,"em":false},{"w":"sama","ws":0.708,"wd":0.198,"em":false},{"w":"boleh","ws":0.907,"wd":0.24,"em":false},{"w":"jimat","ws":1.147,"wd":0.24,"em":false},{"w":"sembilan","ws":1.387,"wd":0.367,"em":false},{"w":"puluh","ws":1.754,"wd":0.24,"em":false},{"w":"sampai","ws":1.995,"wd":0.283,"em":false},{"w":"tujuh","ws":2.277,"wd":0.24,"em":false},{"w":"ratus","ws":2.518,"wd":0.24,"em":false},{"w":"lima","ws":2.758,"wd":0.198,"em":false},{"w":"puluh","ws":2.956,"wd":0.24,"em":false},{"w":"ringgit","ws":3.197,"wd":0.325,"em":false},{"w":"ikut","ws":3.521,"wd":0.198,"em":false},{"w":"kadar","ws":3.719,"wd":0.24,"em":false},{"w":"kau,","ws":3.96,"wd":0.224,"em":false},{"w":"dan","ws":4.183,"wd":0.156,"em":false},{"w":"untuk","ws":4.339,"wd":0.24,"em":false},{"w":"relief","ws":4.58,"wd":0.283,"em":false},{"w":"tahun","ws":4.862,"wd":0.24,"em":false},{"w":"ni","ws":5.103,"wd":0.114,"em":false},{"w":"caruman","ws":5.216,"wd":0.325,"em":false},{"w":"kena","ws":5.541,"wd":0.198,"em":false},{"w":"masuk","ws":5.739,"wd":0.24,"em":false},{"w":"paling","ws":5.98,"wd":0.283,"em":false},{"w":"lewat","ws":6.262,"wd":0.24,"em":false},{"w":"tiga","ws":6.503,"wd":0.198,"em":false},{"w":"puluh","ws":6.701,"wd":0.24,"em":false},{"w":"satu","ws":6.941,"wd":0.198,"em":false},{"w":"Disember","ws":7.139,"wd":0.367,"em":false},{"w":"dua","ws":7.506,"wd":0.156,"em":false},{"w":"ribu","ws":7.662,"wd":0.198,"em":false},{"w":"dua","ws":7.861,"wd":0.156,"em":false},{"w":"puluh","ws":8.017,"wd":0.24,"em":false},{"w":"enam.","ws":8.257,"wd":0.308,"em":false},{"w":"Dan","ws":8.565,"wd":0.156,"em":false},{"w":"tujuh","ws":8.721,"wd":0.24,"em":false},{"w":"puluh","ws":8.961,"wd":0.24,"em":false},{"w":"percent","ws":9.202,"wd":0.325,"em":false},{"w":"caruman","ws":9.526,"wd":0.325,"em":false},{"w":"masuk","ws":9.851,"wd":0.24,"em":false},{"w":"Sub-Akaun","ws":10.091,"wd":0.367,"em":false},{"w":"A","ws":10.458,"wd":0.072,"em":false},{"w":"dan","ws":10.53,"wd":0.156,"em":false},{"w":"terkunci","ws":10.686,"wd":0.367,"em":false},{"w":"sampai","ws":11.053,"wd":0.283,"em":false},{"w":"umur","ws":11.335,"wd":0.198,"em":false},{"w":"lima","ws":11.534,"wd":0.198,"em":false},{"w":"puluh","ws":11.732,"wd":0.24,"em":false},{"w":"lima.","ws":11.972,"wd":0.308,"em":false}]},{"s":77.83,"L":10.52,"dur":2.02,"tail":8.5,"words":[],"swords":[{"w":"Jangan","ws":0.0,"wd":0.296,"em":false},{"w":"lupa","ws":0.296,"wd":0.208,"em":false},{"w":"like,","ws":0.504,"wd":0.278,"em":false},{"w":"comment,","ws":0.782,"wd":0.411,"em":false},{"w":"share","ws":1.193,"wd":0.252,"em":false},{"w":"dan","ws":1.445,"wd":0.164,"em":false},{"w":"follow.","ws":1.609,"wd":0.411,"em":false}]}]};
         const B = TIMING.beats;
         const S = i => B[i].s;
         const L = i => B[i].L;
@@ -129,19 +136,44 @@
           if (html !== undefined) n.innerHTML = html;
           return n;
         };
+        const LIME = "#D7FF00", INK = "#111111";
+
+        // Word-anchored cue helper: returns absolute film time when the i-th
+        // (0-based) beat SPOKE `target`, optionally the occ-th occurrence.
+        const norm = s => String(s).toLowerCase().replace(/[^\w%-]/g, "");
+        const WT = (i, target, fallback, occ) => {
+          const ws = (B[i] && B[i].swords) || [];
+          const t = norm(target), want = occ || 0;
+          let hits = 0;
+          for (let j = 0; j < ws.length; j++) {
+            if (norm(ws[j].w) === t || norm(ws[j].w).indexOf(t) === 0) {
+              if (hits === want) return S(i) + ws[j].ws;
+              hits++;
+            }
+          }
+          return S(i) + (fallback === undefined ? 0.4 : fallback);
+        };
+        const clampBeat = (t, i, tailPad) => Math.min(t, E(i) - (tailPad || 0.35));
 
         const RUNG = [
           { gaji: "GAJI RM3,000 / BULAN", rate: "KADAR 3% · KWSP 11% PENUH",
-            lines: ["RM36,000 − KWSP RM3,960 (11% PENUH) − diri RM9,000 = RM23,040"], jimat: "RM90" },
+            lines: ["RM36,000 − KWSP RM3,960 (11% PENUH) − diri RM9,000 = RM23,040"], jimat: "RM90",
+            sal: "tiga", rateAt: "kadar", lineAt: "bercukai", jimatAt: "jimat" },
           { gaji: "GAJI RM5,000 / BULAN", rate: "KADAR 6% · KWSP CAP RM4,000",
-            lines: ["RM60,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM47,000"], jimat: "RM180" },
+            lines: ["RM60,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM47,000"], jimat: "RM180",
+            sal: "lima", rateAt: "kadar", lineAt: "bercukai", jimatAt: "jimat" },
           { gaji: "GAJI RM7,000 / BULAN", rate: "KADAR 19% · LINTAS TEPI RM70,001",
-            lines: ["RM84,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM71,000", "Cukai RM71,000: 3,700 + 190 = 3,890", "Cukai RM68,000 (lepas relief): 1,500 + 1,980 = 3,480"],
-            jimat: "RM410", old: "RM570" },
+            lines: ["RM84,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM71,000",
+                    "Cukai RM71,000: 3,700 + 190 = 3,890",
+                    "Cukai RM68,000 (lepas relief): 1,500 + 1,980 = 3,480"],
+            jimat: "RM410", old: "RM570",
+            sal: "tujuh", rateAt: "bercukai", lineAt: "bercukai", jimatAt: "beza" },
           { gaji: "GAJI RM8,000 / BULAN", rate: "KADAR 19%",
-            lines: ["RM96,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM83,000"], jimat: "RM570" },
+            lines: ["RM96,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM83,000"], jimat: "RM570",
+            sal: "lapan", rateAt: "kadar", lineAt: "bercukai", jimatAt: "jimat" },
           { gaji: "GAJI RM10,000 / BULAN", rate: "KADAR 25%",
-            lines: ["RM120,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM107,000"], jimat: "RM750" }
+            lines: ["RM120,000 − KWSP RM4,000 (CAP) − diri RM9,000 = RM107,000"], jimat: "RM750",
+            sal: "sepuluh", rateAt: "kadar", lineAt: "bercukai", jimatAt: "jimat" }
         ];
 
         // build staircase rungs
@@ -150,8 +182,8 @@
         RUNG.forEach((r, i) => {
           const n = el("div", "rung");
           n.id = "rung" + i;
-          n.style.top = (4 - i) * 118 + "px";
-          rungWidths.push(250 + i * 170);
+          n.style.top = (4 - i) * 82 + "px";
+          rungWidths.push(220 + i * 178);
           n.style.width = rungWidths[i] + "px";
           ladder.appendChild(n);
           rungEls.push(n);
@@ -166,13 +198,11 @@
           wrap.appendChild(el("div", "gaji", r.gaji));
           wrap.appendChild(el("div", "rate", r.rate));
           const lines = el("div", "lines");
-          r.lines.forEach((ln, j) => lines.appendChild(el("div", "line" + (i === 2 ? " small" : ""), ln)));
+          r.lines.forEach((ln) => lines.appendChild(el("div", "line" + (i === 2 ? " small" : ""), ln)));
           wrap.appendChild(lines);
           const row = el("div", "jimatRow");
           row.appendChild(el("div", "jimat", r.jimat));
-          if (r.old) {
-            row.appendChild(el("div", "old", r.old));
-          }
+          if (r.old) row.appendChild(el("div", "old", r.old));
           wrap.appendChild(row);
           card.appendChild(wrap);
           cardEls.push(wrap);
@@ -181,37 +211,78 @@
         const tl = gsap.timeline({ paused: true });
         tl.fromTo("#progressFill", { scaleX: 0 }, { scaleX: 1, duration: TIMING.total, ease: "none" }, 0);
 
+        // ---- verbatim kinetic captions (word-by-word, lime while spoken) ----
+        const capRoot = q("#caption");
+        B.forEach((b, i) => {
+          if (!b.words || !b.words.length) return;
+          const no = i + 1;
+          const div = el("div", "cap", "");
+          div.id = "cap" + no;
+          b.words.forEach((w, j) => {
+            const sp = el("span", "w" + (w.em ? " em" : ""), w.w);
+            sp.id = "w" + no + "_" + j;
+            div.appendChild(sp);
+          });
+          capRoot.appendChild(div);
+          tl.set(div, { opacity: 1 }, S(i));
+          b.words.forEach((w, j) => {
+            const id = "#w" + no + "_" + j;
+            const t0 = S(i) + w.ws, t1 = t0 + w.wd;
+            if (w.em) {
+              tl.fromTo(id, { opacity: 0, y: 22, scale: 1.28, rotation: -3 },
+                { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.22, ease: "back.out(2)", immediateRender: false }, t0);
+            } else {
+              tl.fromTo(id, { opacity: 0, y: 18, scale: 0.92 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, t0);
+            }
+            tl.set(id, { backgroundColor: LIME, color: INK }, t0);
+            tl.set(id, { backgroundColor: "rgba(0,0,0,0)", color: INK }, t1);
+          });
+          tl.to(div, { opacity: 0, duration: 0.16, ease: "power1.in" }, E(i) - 0.16);
+        });
+
         // ---- beat 0: title card -------------------------------------------
         tl.set("#title", { opacity: 1 }, S(0));
-        tl.fromTo("#t1", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, S(0) + 0.05);
-        tl.fromTo("#t2", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, S(0) + 0.42);
-        tl.fromTo("#titleNote", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, S(0) + 1.1);
+        tl.fromTo("#t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, S(0) + 0.05);
+        tl.fromTo("#t2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, WT(0, "jimat", 0.8));
+        tl.fromTo("#titleNote", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WT(0, "pendapatan", 2.4));
         tl.set("#title", { opacity: 0 }, E(0) - 0.14);
 
         // ---- beat 1: assumption + ladder rises ----------------------------
         tl.set("#ladder", { opacity: 1, scaleY: 0.1 }, S(1));
         tl.to("#ladder", { scaleY: 1, duration: 0.55, ease: "power3.out" }, S(1) + 0.02);
-        tl.fromTo("#assump", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, S(1) + 0.08);
-        tl.fromTo("#assumpHead", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, S(1) + 0.35);
+        tl.fromTo("#assumpHead", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, WT(1, "andaian", 0.4));
         tl.set("#assumpHead", { opacity: 0 }, E(1) - 0.16);
-        tl.set("#block", { opacity: 1, x: 0, y: 4 * 118 - 40 }, S(1) + 0.4);
+        tl.fromTo("#assump", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, WT(1, "nasihat", 0.3));
+        tl.set("#block", { opacity: 1, x: 72, y: 4 * 82 }, S(1) + 0.4);
 
-        // ---- beats 2..6: ladder rungs ------------------------------------
+        // ---- beats 2..6: ladder rungs, each keyword lands AFTER it is spoken
         for (let i = 0; i < RUNG.length; i++) {
-          const b = 2 + i;
-          tl.to(rungEls[i], { backgroundColor: "#D7FF00", duration: 0.22, ease: "power1.out" }, S(b) + 0.02);
-          tl.to("#block", { x: rungWidths[i] - 54, y: (4 - i) * 118 - 44, duration: 0.38, ease: "power2.out" }, S(b) + 0.02);
-          tl.set(cardEls[i], { opacity: 1 }, S(b));
-          tl.fromTo(cardEls[i].querySelector(".gaji"), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power2.out", immediateRender: false }, S(b) + 0.04);
-          tl.fromTo(cardEls[i].querySelector(".rate"), { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.8)", immediateRender: false }, S(b) + 0.16);
+          const r = RUNG[i], b = 2 + i;
+          const salT = clampBeat(WT(b, r.sal, 0.3) + 0.08, b);
+          const rateT = clampBeat(WT(b, r.rateAt, 1.0) + 0.06, b);
+          const lineT = clampBeat(WT(b, r.lineAt, 1.2) + 0.25, b);
+          const jimatT = clampBeat(WT(b, r.jimatAt, L(b) * 0.62) + 0.06, b, 0.6);
+
+          tl.to(rungEls[i], { backgroundColor: LIME, duration: 0.22, ease: "power1.out" }, salT);
+          tl.to("#block", { x: 72 + rungWidths[i] - 46, y: (4 - i) * 82, duration: 0.38, ease: "power2.out" }, salT);
+          tl.set(cardEls[i], { opacity: 1 }, salT);
+          tl.fromTo(cardEls[i].querySelector(".gaji"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power2.out", immediateRender: false }, salT);
+          tl.fromTo(cardEls[i].querySelector(".rate"), { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.8)", immediateRender: false }, rateT);
+
           const lnEls = cardEls[i].querySelectorAll(".line");
-          lnEls.forEach((ln, j) => {
-            tl.fromTo(ln, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: "power1.out", immediateRender: false }, S(b) + 0.28 + j * (L(b) * 0.16));
-          });
-          tl.fromTo(cardEls[i].querySelector(".jimat"), { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, S(b) + L(b) * 0.62);
           if (i === 2) {
-            tl.fromTo(cardEls[i].querySelector(".old"), { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, S(b) + L(b) * 0.74);
+            const turnAnchors = [lineT, clampBeat(WT(b, "dari", 4.0), b), clampBeat(WT(b, "kepada", 6.0), b)];
+            lnEls.forEach((ln, j) => {
+              tl.fromTo(ln, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: "power1.out", immediateRender: false }, turnAnchors[j]);
+            });
+            tl.fromTo(cardEls[i].querySelector(".old"), { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, clampBeat(WT(b, "bukan", 9.0), b, 0.4));
+          } else {
+            lnEls.forEach((ln) => {
+              tl.fromTo(ln, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: "power1.out", immediateRender: false }, lineT);
+            });
           }
+          tl.fromTo(cardEls[i].querySelector(".jimat"), { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, jimatT);
           tl.set(cardEls[i], { opacity: 0 }, E(b) - 0.1);
         }
         tl.set("#ladder", { opacity: 0 }, S(7) - 0.05);
@@ -220,9 +291,9 @@
 
         // ---- beat 7: close ----------------------------------------------
         tl.set("#close", { opacity: 1 }, S(7));
-        tl.fromTo("#closeKick", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, S(7) + 0.04);
-        tl.fromTo("#closeBig", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.7)", immediateRender: false }, S(7) + 0.16);
-        tl.fromTo("#closeChip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, S(7) + 0.5);
+        tl.fromTo("#closeKick", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, clampBeat(WT(7, "lima", 2.2), 7));
+        tl.fromTo("#closeBig", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.7)", immediateRender: false }, clampBeat(WT(7, "Disember", 4.0) + 0.4, 7));
+        tl.fromTo("#closeChip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, clampBeat(WT(7, "Sub-Akaun", 7.0), 7, 0.5));
 
         // ---- beat 8: end card -------------------------------------------
         tl.set("#end", { opacity: 1 }, S(8));

@@ -7,10 +7,38 @@ seconds here). MAX_TOTAL enforces Hakim's under-105-second ceiling.
 import argparse
 import json
 import os
+import re
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_TOTAL = 105.0
+PAUSE_END = {",": 1.6, ".": 2.6, "?": 2.6, "!": 2.6, ":": 1.2, ";": 1.6}
+
+
+def spoken_len(tok):
+    """Approximate spoken length of a display token (digits spelled in Malay)."""
+    clean = re.sub(r"[^\w%]", "", tok)
+    if re.search(r"\d", tok):
+        digits = re.sub(r"[^\d.]", "", tok)
+        return max(len(clean), len(digits.replace(".", "")) * 3 + 4)
+    return len(clean)
+
+
+def word_timings(text, dur, em_words=()):
+    words = text.split()
+    if not words or dur <= 0:
+        return []
+    weights = [max(spoken_len(w), 1) + 0.7 + PAUSE_END.get(w[-1] if w else "", 0.0)
+               for w in words]
+    total = sum(weights)
+    em_norm = {re.sub(r"[^\w%]", "", e).lower() for e in em_words}
+    out, acc = [], 0.0
+    for w, wt in zip(words, weights):
+        out.append({"w": w, "ws": round(dur * acc / total, 3),
+                    "wd": round(dur * wt / total, 3),
+                    "em": re.sub(r"[^\w%]", "", w).lower() in em_norm})
+        acc += wt
+    return out
 
 
 def audio_durations(audio_dir, n):
@@ -59,6 +87,8 @@ def main():
             "L": round(durs[i] + tails[i], 3),
             "dur": round(durs[i], 3),
             "tail": round(tails[i], 3),
+            "words": word_timings(sc.get("text", "").strip(), durs[i], sc.get("em_words", [])),
+            "swords": word_timings(sc.get("speak", "").strip(), durs[i]),
         })
         if not args.no_audio:
             audio_tags.append(
