@@ -53,11 +53,12 @@
       #assumpHead .ah1 { font-size: 88px; font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; }
       #assumpHead .ah2 { display: inline-block; margin-top: 22px; background: #D7FF00; font-size: 32px; font-weight: 900; letter-spacing: 0.1em; padding: 10px 18px 12px; }
 
-      /* title card */
+      /* title card — variable word-by-word kinetic typography */
       #title { position: absolute; inset: 0; background: #D7FF00; z-index: 30; opacity: 0; padding: 0 74px; display: flex; flex-direction: column; justify-content: center; }
-      #titleKick { font-size: 25px; font-weight: 900; letter-spacing: 0.18em; margin-bottom: 30px; }
-      .t1 { font-size: 116px; font-weight: 900; letter-spacing: -0.035em; line-height: 0.98; }
-      #titleNote { margin-top: 34px; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; }
+      #introKick { font-size: 24px; font-weight: 900; letter-spacing: 0.16em; margin-bottom: 46px; }
+      #introA { font-size: 72px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.06; text-wrap: balance; }
+      #introB { margin-top: 44px; font-size: 44px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.18; text-wrap: balance; color: rgba(17,17,17,0.82); }
+      .introW { display: inline-block; padding: 2px 8px; margin: 2px 3px; border-radius: 10px; opacity: 0; }
 
       /* close */
       #close { position: absolute; inset: 0; background: #F7F7F2; z-index: 26; opacity: 0; padding: 300px 72px 0; }
@@ -98,10 +99,9 @@
       </div>
 
       <div id="title">
-        <div id="titleKick">PRS · RELIEF RM3,000 · TAHUN TAKSIRAN 2026</div>
-        <div class="t1" id="t1">MASUK RM3,000,</div>
-        <div class="t1" id="t2">KENAPA JIMAT TAK SAMA?</div>
-        <div id="titleNote">Dia tolak pendapatan bercukai, bukan cukai kau.</div>
+        <div id="introKick">PRS · RELIEF RM3,000 · TAHUN TAKSIRAN 2026</div>
+        <div id="introA"></div>
+        <div id="introB"></div>
       </div>
 
       <div id="close">
@@ -212,9 +212,10 @@
         tl.fromTo("#progressFill", { scaleX: 0 }, { scaleX: 1, duration: TIMING.total, ease: "none" }, 0);
 
         // ---- verbatim kinetic captions (word-by-word, lime while spoken) ----
+        // Beat 0 has its own large variable-text kinetic intro, so skip the band there.
         const capRoot = q("#caption");
         B.forEach((b, i) => {
-          if (!b.words || !b.words.length) return;
+          if (i === 0 || !b.words || !b.words.length) return;
           const no = i + 1;
           const div = el("div", "cap", "");
           div.id = "cap" + no;
@@ -241,11 +242,24 @@
           tl.to(div, { opacity: 0, duration: 0.16, ease: "power1.in" }, E(i) - 0.16);
         });
 
-        // ---- beat 0: title card -------------------------------------------
+        // ---- beat 0: variable word-by-word kinetic intro ------------------
         tl.set("#title", { opacity: 1 }, S(0));
-        tl.fromTo("#t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, S(0) + 0.05);
-        tl.fromTo("#t2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, WT(0, "jimat", 0.8));
-        tl.fromTo("#titleNote", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, WT(0, "pendapatan", 2.4));
+        (function buildIntro() {
+          const words = (B[0] && B[0].words) || [];
+          const split = words.findIndex(w => /^ramai/i.test(w.w));
+          const cut = split < 0 ? words.length : split;
+          const hostA = q("#introA"), hostB = q("#introB");
+          words.forEach((w, j) => {
+            const sp = el("span", "introW", w.w);
+            sp.id = "iw" + j;
+            (j < cut ? hostA : hostB).appendChild(sp);
+            const t0 = S(0) + w.ws, t1 = t0 + w.wd;
+            tl.fromTo("#iw" + j, { opacity: 0, y: 26, scale: 0.9 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "power2.out", immediateRender: false }, t0);
+            tl.set("#iw" + j, { backgroundColor: INK, color: LIME }, t0);
+            tl.set("#iw" + j, { backgroundColor: "rgba(0,0,0,0)", color: INK }, t1);
+          });
+        })();
         tl.set("#title", { opacity: 0 }, E(0) - 0.14);
 
         // ---- beat 1: assumption + ladder rises ----------------------------
