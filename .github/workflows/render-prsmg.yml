@@ -8,6 +8,11 @@ on:
         type: choice
         options: [preview720p30, final1080p60]
         default: preview720p30
+      vo_run_id:
+        description: "Reuse wav artifacts from an earlier run id (skips the VoxCPM2 voice jobs)"
+        type: string
+        required: false
+        default: ""
       delete_file_id:
         description: "Optional Drive file id to delete after a successful upload"
         type: string
@@ -23,7 +28,69 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  vo:
+    if: inputs.vo_run_id == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        beats: ["1 2 3 4", "5 6 7 8", "9 10 11 12", "13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-voxcpm2-${{ runner.os }}-v1
+
+      - name: Decrypt reference voice clip
+        env:
+          VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref-clean.flac.enc -out /tmp/ref.flac -pass env:VOICE_REF_KEY
+          ls -l /tmp/ref.flac
+
+      - name: Cache HF weights (VoxCPM2)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-voxcpm2-v1
+
+      - name: Install VoxCPM2 (CPU torch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-deps "voxcpm==2.0.3"
+          pip install "transformers>=4.36.2" einops pydantic librosa soundfile safetensors huggingface_hub tqdm numpy regex inflect addict simplejson sortedcontainers
+
+      - name: Ensure ffmpeg (pydub needs ffprobe)
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Generate cloned voice beats (VoxCPM2 ref)
+        env:
+          VO_SCENES: prsmg/scenes.json
+          VO_DIR: prsmg/assets
+          REF_AUDIO: /tmp/ref.flac
+          REF_TEXT: "ini suara aku tak tahulah clear ke tak so make sure kau kena take note apa suara aku ni macam mana tune"
+          BEATS: ${{ matrix.beats }}
+        run: python scripts/make_vo_voxcpm2.py
+
+      - name: Upload wav chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: vo-${{ strategy.job-index }}
+          path: prsmg/assets/vo*.wav
+          if-no-files-found: error
+
   render:
+    needs: vo
+    if: always() && (needs.vo.result == 'success' || inputs.vo_run_id != '')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -43,8 +110,22 @@ jobs:
       - name: Ensure ffmpeg
         run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
-      - name: Build composition
-        run: python3 prsmg/build.py
+      - name: Download wav chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: vo-*
+          path: prsmg/assets
+          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.vo_run_id || github.run_id }}
+
+      - name: Post voiceover (trim, silence, tempo, EQ)
+        env:
+          TEMPO: "1.2"
+        run: python scripts/post_vo.py prsmg/assets
+
+      - name: Build composition (real VO durations)
+        run: python prsmg/build.py
 
       - name: Lint composition
         continue-on-error: true
@@ -103,4 +184,4 @@ jobs:
 
       - name: Clean workspace
         if: always()
-        run: rm -rf prsmg/renders prsmg/.debug
+        run: rm -rf prsmg/renders prsmg/.debug prsmg/assets/vo*.wav
