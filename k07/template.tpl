@@ -125,6 +125,21 @@
       #endRule { position: absolute; left: 72px; top: 968px; width: 936px; height: 4px; background: #D7FF00; transform-origin: left center; }
       #endDis { position: absolute; left: 72px; top: 1020px; width: 936px; font-size: 27px; font-weight: 500; line-height: 1.38; color: rgba(247,247,242,0.72); }
       #endNote { position: absolute; left: 72px; bottom: 120px; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; color: rgba(247,247,242,0.42); }
+
+      #gridCount, #v2026, #v2046, #y2026, #y2046, #multBracket,
+      #L1, #L2, #chip7, #cbALab, #cbBLab, #cbNote,
+      #q1, #q1b, #q2, #q3, #q4, #ghostOld,
+      #qKick, #qBig1, #qBig2, #strikeOld,
+      #kicker, #rollA, #rollB { opacity: 0; }
+      .gtile { opacity: 0; }
+      .dial { opacity: 0; }
+      #bar2026, #bar2046 { transform: scaleY(0); transform-origin: center bottom; }
+      #barFill, #cbA, #cbB, #ghostStrike, #ulA { transform: scaleX(0); transform-origin: left center; }
+      #strikeOld { transform: scaleX(0); transform-origin: left center; }
+      #endKick, #endHead, #endCta, #endDis, #endNote { opacity: 0; }
+      #endRule { opacity: 0; transform: scaleX(0); transform-origin: left center; }
+      #qFields .fld { opacity: 0; }
+      #qFields .cur { opacity: 1; }
     </style>
   </head>
   <body>
@@ -300,6 +315,27 @@
           });
         });
 
+        // --- word-time lookup: when a displayed token is spoken -------------
+        function wt(bi, word, mode) {
+          const b = B[bi];
+          if (b && b.cues) {
+            const target = word.replace(/[.,?!]/g, "").toLowerCase();
+            for (const cue of b.cues) {
+              for (const w of cue.words) {
+                if (w.w.replace(/[.,?!]/g, "").toLowerCase() === target) {
+                  const t0 = S(bi) + cue.start + w.ws;
+                  return mode === "end" ? t0 + w.wd : t0;
+                }
+              }
+            }
+          }
+          return null;
+        }
+        function wtOr(bi, word, mode, fallback) {
+          const t = wt(bi, word, mode);
+          return t === null ? fallback : t;
+        }
+
         // --- 1 hook ----------------------------------------------------------
         tl.set("#screenA", { opacity: 1 }, S(0));
         tl.fromTo("#kicker", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, S(0) + 0.05);
@@ -308,9 +344,13 @@
 
         // --- 2 assumptions ---------------------------------------------------
         tl.set("#hdrR", { opacity: 1 }, S(1));
-        tl.fromTo("#stampPow", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, S(1) + 0.1);
+        const tInfl = Math.min(wtOr(1, "inflasi", "end", S(1) + 0.3), E(1) - 0.55);
+        const t3 = Math.min(wtOr(1, "3%", "end", tInfl + 0.25), E(1) - 0.45);
+        const t20 = Math.min(wtOr(1, "20", "end", t3 + 0.25), E(1) - 0.3);
+        tl.fromTo("#stampPow", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, tInfl);
+        const chipTimes = [t3, t20];
         qa("#chips23 .chip").forEach((c, i) => {
-          tl.fromTo(c, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, S(1) + 0.45 + i * 0.12);
+          tl.fromTo(c, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, chipTimes[i]);
         });
         tl.set("#stampPow", { opacity: 0 }, E(1) - 0.14);
         tl.set("#chips23", { opacity: 0 }, E(1) - 0.14);
@@ -320,91 +360,114 @@
         tl.set("#screenB", { opacity: 1 }, S(2));
         tl.fromTo("#rollB", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, S(2) + 0.02);
         tl.fromTo("#barFill", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, S(2) + 0.2);
-        const tRoll = S(2) + L(2) * 0.55;
-        tl.to("#rollB .rInner", { y: -230, duration: 0.8, ease: "power2.inOut" }, tRoll);
-        tl.to("#barFill", { scaleX: 0.554, duration: 0.9, ease: "power2.inOut" }, tRoll + 0.05);
+        const tRoll = Math.min(wtOr(2, "RM55.40", "end", S(2) + L(2) * 0.55), E(2) - 0.75);
+        tl.to("#rollB .rInner", { y: -230, duration: 0.6, ease: "power2.inOut" }, tRoll);
+        tl.to("#barFill", { scaleX: 0.554, duration: 0.65, ease: "power2.inOut" }, tRoll + 0.02);
         tl.set("#pct100", { opacity: 0 }, tRoll + 0.05);
         tl.set("#pct55", { opacity: 1 }, tRoll + 0.05);
         tl.to("#screenB", { opacity: 0, duration: 0.18 }, S(3) - 0.16);
 
         // --- 4 RM1m purchasing power ----------------------------------------
+        const t4 = Math.min(wtOr(3, "RM554,000", "end", S(3) + 1.0), E(3) - 0.8);
         tl.set("#screenA", { opacity: 1 }, S(3));
-        tl.to("#rollA .rInner", { y: -230, duration: 0.9, ease: "power2.inOut" }, S(3) + 0.2);
-        tl.fromTo("#lab554", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, S(3) + 1.05);
+        tl.to("#rollA .rInner", { y: -230, duration: 0.6, ease: "power2.inOut" }, t4);
+        tl.fromTo("#lab554", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, t4 + 0.55);
         tl.to("#screenA", { opacity: 0, duration: 0.18 }, S(4) - 0.16);
 
         // --- 5 100 -> 55 tiles ----------------------------------------------
         tl.set("#gridWrap", { opacity: 1 }, S(4));
+        const tDim = Math.min(wtOr(4, "besar", "end", S(4) + 0.9), E(4) - 1.9);
         qa("#gridBox .gtile").forEach((t, i) => {
           tl.fromTo(t, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)", immediateRender: false }, S(4) + 0.05 + i * 0.012);
         });
-        const gstep = Math.max(0.025, Math.min(0.07, (L(4) * 0.42) / 45));
+        const gstep = Math.max(0.018, Math.min(0.06, (E(4) - 0.35 - tDim) / 45));
         qa("#gridBox .gtile").slice(0, 45).forEach((t, k) => {
-          tl.to(t, { backgroundColor: "#161616", borderColor: "rgba(247,247,242,0.10)", duration: 0.2 }, S(4) + 0.42 + k * gstep);
+          tl.to(t, { backgroundColor: "#161616", borderColor: "rgba(247,247,242,0.10)", duration: 0.2 }, tDim + k * gstep);
         });
-        tl.fromTo("#gridCount", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, S(4) + 0.3);
+        tl.fromTo("#gridCount", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, tDim);
         tl.to("#gridWrap", { opacity: 0, duration: 0.18 }, S(5) - 0.16);
 
         // --- 6 bars 4k -> 7.2k ----------------------------------------------
+        const t4000 = Math.min(wtOr(5, "RM4,000", "end", S(5) + 0.8), E(5) - 4.0);
+        const t7224 = Math.min(wtOr(5, "RM7,224", "end", S(5) + 4.5), E(5) - 1.7);
+        const t2046 = Math.min(wtOr(5, "2046", "end", t7224 + 0.5), E(5) - 0.5);
         tl.set("#barsWrap", { opacity: 1 }, S(5));
-        tl.fromTo("#bar2026", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power2.out", immediateRender: false }, S(5) + 0.12);
-        tl.fromTo("#bar2046", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.out", immediateRender: false }, S(5) + 0.3);
-        tl.fromTo("#v2026", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S(5) + 0.65);
-        tl.fromTo("#v2046", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S(5) + 0.85);
-        tl.fromTo("#y2026, #y2046", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.08, immediateRender: false }, S(5) + 0.95);
-        tl.fromTo("#multBracket", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, S(5) + 1.15);
+        tl.fromTo("#bar2026", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: "power2.out", immediateRender: false }, t4000);
+        tl.fromTo("#bar2046", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, t7224);
+        tl.fromTo("#v2026", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, t4000 + 0.25);
+        tl.fromTo("#v2046", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, t7224 + 0.3);
+        tl.fromTo("#y2026", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, t4000 + 0.3);
+        tl.fromTo("#y2046", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, t2046);
+        tl.fromTo("#multBracket", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, t7224 + 0.45);
         tl.to("#barsWrap", { opacity: 0, duration: 0.18 }, S(6) - 0.16);
 
         // --- 7 4% calc -------------------------------------------------------
+        const tL1 = Math.min(wtOr(6, "RM1", "end", S(6) + 1.5), E(6) - 2.6);
+        const tL2 = Math.min(wtOr(6, "RM3,333", "end", S(6) + 3.5), E(6) - 1.4);
         tl.set("#calcWrap", { opacity: 1 }, S(6));
         tl.fromTo("#calcWrap", { y: 30 }, { y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, S(6) + 0.02);
-        tl.fromTo("#L1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, immediateRender: false }, S(6) + 0.18);
-        tl.fromTo("#L2", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, S(6) + 0.65);
-        tl.fromTo("#chip7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, S(6) + 1.15);
-        tl.fromTo("#cbALab, #cbBLab", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.12, immediateRender: false }, S(6) + 1.4);
-        tl.fromTo("#cbA", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, S(6) + 1.5);
-        tl.fromTo("#cbB", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, S(6) + 1.65);
-        tl.fromTo("#cbNote", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, S(6) + 1.85);
+        tl.fromTo("#L1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, immediateRender: false }, tL1);
+        tl.fromTo("#L2", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, tL2);
+        tl.fromTo("#chip7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, tL2 + 0.45);
+        tl.fromTo("#cbALab, #cbBLab", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.12, immediateRender: false }, tL2 + 0.6);
+        tl.fromTo("#cbA", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, tL2 + 0.7);
+        tl.fromTo("#cbB", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, tL2 + 0.82);
+        tl.fromTo("#cbNote", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, tL2 + 0.95);
         tl.to("#calcWrap", { opacity: 0, duration: 0.18 }, S(7) - 0.16);
 
         // --- 8 corpus calc ---------------------------------------------------
+        const t8q1 = Math.min(wtOr(7, "RM4,000", "end", S(7) + 1.0), E(7) - 3.6);
+        const t8q1b = Math.min(wtOr(7, "RM1.2", "end", S(7) + 3.5), E(7) - 2.6);
+        const t8q2 = Math.min(wtOr(7, "2046", "start", S(7) + 6.0), E(7) - 2.2);
+        const t8q3 = Math.min(wtOr(7, "RM2.17", "end", S(7) + 8.0), E(7) - 1.2);
         tl.set("#calc2Wrap", { opacity: 1 }, S(7));
         tl.fromTo("#calc2Wrap", { y: 30 }, { y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, S(7) + 0.02);
-        tl.fromTo("#q1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, immediateRender: false }, S(7) + 0.18);
-        tl.fromTo("#q1b", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S(7) + 0.42);
-        tl.fromTo("#q2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, S(7) + 0.78);
-        tl.fromTo("#q3", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, S(7) + 1.08);
-        tl.fromTo("#q4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, S(7) + 1.45);
-        tl.fromTo("#ghostOld", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, S(7) + 1.65);
-        tl.fromTo("#ghostStrike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, immediateRender: false }, S(7) + 1.8);
-        tl.to("#calc2Wrap", { opacity: 0.22, duration: 0.3 }, S(8));
+        tl.fromTo("#q1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, immediateRender: false }, t8q1);
+        tl.fromTo("#q1b", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, t8q1b);
+        tl.fromTo("#q2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, t8q2);
+        tl.fromTo("#q3", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, t8q3);
+        tl.fromTo("#q4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, t8q3 + 0.35);
+        tl.fromTo("#ghostOld", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, t8q3 + 0.5);
+        tl.fromTo("#ghostStrike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, immediateRender: false }, t8q3 + 0.65);
+        const tDim8 = Math.min(wtOr(8, "andaian", "start", S(8) + 1.0), E(8) - 3.1);
+        tl.to("#calc2Wrap", { opacity: 0.22, duration: 0.3 }, tDim8);
         tl.to("#calc2Wrap", { opacity: 0, duration: 0.18 }, S(9) - 0.16);
 
         // --- 9 dials ---------------------------------------------------------
-        tl.set("#dialsWrap", { opacity: 1 }, S(8) + 0.08);
+        const tDial1 = Math.min(wtOr(8, "Inflasi", "end", S(8) + 2.0), E(8) - 2.0);
+        const tDial2 = Math.min(wtOr(8, "pulangan", "end", tDial1 + 0.6), E(8) - 1.4);
+        const tDial3 = Math.min(wtOr(8, "umur", "end", tDial2 + 0.6), E(8) - 0.8);
+        const dialTimes = [tDial1, tDial2, tDial3];
+        tl.set("#dialsWrap", { opacity: 1 }, tDial1 - 0.15);
         qa("#dialsWrap .dial").forEach((d, i) => {
-          tl.fromTo(d, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, S(8) + 0.2 + i * 0.14);
+          tl.fromTo(d, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, dialTimes[i]);
         });
         qa("#dialsWrap .dknob").forEach((k, i) => {
-          tl.fromTo(k, { x: -30 }, { x: 30, duration: 0.55, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, S(8) + 0.5 + i * 0.15);
+          tl.fromTo(k, { x: -30 }, { x: 30, duration: 0.55, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, dialTimes[i] + 0.3);
         });
         tl.to("#dialsWrap", { opacity: 0, duration: 0.18 }, S(9) - 0.16);
 
         // --- 10 question strike ---------------------------------------------
+        const t10big = Math.min(wtOr(9, "cukup", "start", S(9) + 0.5), E(9) - 1.4);
+        const t10strike = Math.min(wtOr(9, "tak", "end", t10big + 1.0), E(9) - 0.6);
         tl.set("#qOld", { opacity: 1 }, S(9));
         tl.fromTo("#qKick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S(9) + 0.1);
         tl.fromTo("#qBig1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, S(9) + 0.3);
-        tl.fromTo("#qBig2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, S(9) + 0.5);
-        tl.to("#qBig2", { opacity: 0.4, duration: 0.35 }, S(9) + L(9) * 0.58);
-        tl.fromTo("#strikeOld", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, S(9) + L(9) * 0.58 + 0.05);
+        tl.fromTo("#qBig2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t10big);
+        tl.to("#qBig2", { opacity: 0.4, duration: 0.35 }, t10strike);
+        tl.fromTo("#strikeOld", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, t10strike + 0.05);
         tl.to("#qOld", { opacity: 0, duration: 0.18 }, S(10) - 0.16);
 
         // --- 11 question fields ----------------------------------------------
-        tl.set("#qFields", { opacity: 1 }, S(10));
+        const tF1 = Math.min(wtOr(10, "gaya", "start", S(10) + 1.0), E(10) - 3.0);
+        const tF2 = Math.min(wtOr(10, "umur", "start", S(10) + 4.0), E(10) - 2.0);
+        const tF3 = Math.min(wtOr(10, "lama", "start", S(10) + 7.0), E(10) - 1.0);
+        const fTimes = [tF1, tF2, tF3];
+        tl.set("#qFields", { opacity: 1 }, tF1 - 0.1);
         qa("#qFields .fld").forEach((f, i) => {
-          tl.fromTo(f, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, S(10) + 0.12 + i * 0.13);
+          tl.fromTo(f, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, fTimes[i]);
         });
-        tl.to("#qFields .cur", { opacity: 0.15, duration: 0.35, repeat: 5, yoyo: true, ease: "steps(1)" }, S(10) + 0.5);
+        tl.to("#qFields .cur", { opacity: 0.15, duration: 0.35, repeat: 5, yoyo: true, ease: "steps(1)" }, tF1 + 0.3);
         tl.to("#qFields", { opacity: 0, duration: 0.18 }, S(11) - 0.16);
 
         // --- 12 end card -----------------------------------------------------
@@ -412,7 +475,7 @@
         tl.fromTo("#endKick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, S(11) + 0.1);
         tl.fromTo("#endHead", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, S(11) + 0.08);
         tl.fromTo("#endCta", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, S(11) + 0.6);
-        tl.fromTo("#endRule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, S(11) + 0.75);
+        tl.fromTo("#endRule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, S(11) + 0.75);
         tl.fromTo("#endDis, #endNote", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.1, immediateRender: false }, S(11) + 0.95);
 
         window.__timelines = window.__timelines || {};
