@@ -357,18 +357,16 @@
             tl.set(clip, { clipPath: "inset(100% 0 0 0)" }, t);
             tl.to(clip, { clipPath: "inset(0% 0 0 0)", duration: 0.9, ease: "power1.inOut" }, t + 0.2);
           }
-          // 15 Decode Marker
+          // 15 Decode Marker — opaque marker block covers the word, shrinks rightwards to decode
           else if (f.label === "Decode Marker") {
-            const holder = el("div"); holder.style.position = "relative"; box.appendChild(holder);
-            const wrap = el("div", "big caps"); wrap.style.display = "flex"; holder.appendChild(wrap);
-            const cs = chars(f.word, wrap);
-            cs.forEach((c) => gsap.set(c, { opacity: 0 }));
-            const marker = el("div"); marker.style.cssText = "position:absolute;top:-8px;width:44px;height:136px;background:#D7FF00;opacity:0.92;";
+            const holder = el("div"); holder.style.cssText = "position:relative;display:inline-block;"; box.appendChild(holder);
+            const wrap = el("div", "big caps", f.word); wrap.style.cssText = "color:#F7F7F2;white-space:nowrap;"; holder.appendChild(wrap);
+            const marker = el("div");
+            marker.style.cssText = "position:absolute;left:0;top:-12px;bottom:-12px;width:100%;background:#D7FF00;transform-origin:right center;";
             holder.appendChild(marker);
-            tl.set(marker, { x: -50, opacity: 1 }, t + 0.05);
-            tl.to(marker, { x: 420, duration: 0.95, ease: "none" }, t + 0.08);
-            tl.to(cs, { opacity: 1, duration: 0.01, stagger: 0.095 }, t + 0.12);
-            tl.to(marker, { opacity: 0, duration: 0.1 }, t + 1.06);
+            tl.set(marker, { scaleX: 1, opacity: 1 }, t + 0.04);
+            tl.to(marker, { scaleX: 0, duration: 0.86, ease: "power1.inOut" }, t + 0.12);
+            tl.set(marker, { opacity: 0 }, t + 1.0);
           }
           // 16 Blur Bounce
           else if (f.label === "Blur Bounce") {
