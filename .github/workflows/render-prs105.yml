@@ -53,7 +53,7 @@ jobs:
         env:
           VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
         run: |
-          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref-clean.flac.enc -out /tmp/ref.flac -pass «redacted-secret»
+          openssl enc -d -aes-256-cbc -pbkdf2 -in voice/hakim-ref-clean.flac.enc -out /tmp/ref.flac -pass env:VOICE_REF_KEY
           ls -l /tmp/ref.flac
 
       - name: Cache HF weights (VoxCPM2)
