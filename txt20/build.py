@@ -27,7 +27,7 @@ def main():
     doc = tpl.replace("/*__TIMING__*/null", timing)
     doc = doc.replace('data-duration="0.00"', f'data-duration="{total:.2f}"', 1)
     audio = "" if args.no_audio else (
-        f'      <audio id="music" class="clip" src="assets/music_bed.mp3" '
+        f'      <audio id="music" class="clip" src="assets/music_bed_txt.mp3" '
         f'data-start="0.00" data-duration="{total:.2f}" data-has-audio="true" '
         f'data-track-index="1"></audio>'
     )
