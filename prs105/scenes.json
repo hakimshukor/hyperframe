@@ -1,0 +1,47 @@
+[
+  {
+    "text": "MASUK RM3,000 DALAM PRS,\nKENAPA JIMAT TAK SAMA?",
+    "speak": "Kau pernah tak terfikir, kenapa orang masuk tiga ribu dalam P R S boleh jimat cukai tak sama? Ramai ingat tiga ribu tu tolak cukai kau, padahal dia tolak pendapatan bercukai kau.",
+    "tail": 0.8
+  },
+  {
+    "text": "CONTOH / ANDAAN, BUKAN NASIHAT\nBUJANG · KWSP CAP RM4,000 · RELIEF DIRI RM9,000",
+    "speak": "Okay ni contoh dan andaian je, bukan nasihat. Aku ambik bujang bermastautin, K W S P sebelas percent cap empat ribu ringgit, relief diri sembilan ribu, takde relief lain.",
+    "tail": 0.8
+  },
+  {
+    "text": "GAJI RM3,000 / SEBULAN\nPENDAPATAN BERCUKAI RM23,040 · KADAR 3%\nJIMAT RM90",
+    "speak": "Kalau gaji kau tiga ribu sebulan, pendapatan bercukai kau dua puluh tiga ribu empat puluh, kadar dia tiga percent, so jimat cuma sembilan puluh ringgit je.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM5,000 / SEBULAN\nPENDAPATAN BERCUKAI RM47,000 · KADAR 6%\nJIMAT RM180",
+    "speak": "Kalau gaji kau lima ribu sebulan, pendapatan bercukai kau empat puluh tujuh ribu, kadar dia enam percent, so jimat seratus lapan puluh ringgit je.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM7,000 / SEBULAN\nRM71,000 → RM68,000 SELEPAS RELIEF\nCUKAI RM3,890 → RM3,480\nJIMAT RM410, BUKAN RM570",
+    "speak": "Okay dengar yang tujuh ribu sebulan ni betul-betul. Pendapatan bercukai kau tujuh puluh satu ribu, lepas tolak relief tiga ribu tinggal enam puluh lapan ribu. Cukai kau turun dari tiga ribu lapan ratus sembilan puluh kepada tiga ribu empat ratus lapan puluh ringgit, beza dia empat ratus sepuluh ringgit, bukan lima ratus tujuh puluh.",
+    "tail": 0.9
+  },
+  {
+    "text": "GAJI RM8,000 / SEBULAN\nPENDAPATAN BERCUKAI RM83,000 · KADAR 19%\nJIMAT RM570",
+    "speak": "Kalau gaji kau lapan ribu sebulan, pendapatan bercukai kau lapan puluh tiga ribu, kadar dia sembilan belas percent, barulah jimat kau lima ratus tujuh puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "GAJI RM10,000 / SEBULAN\nPENDAPATAN BERCUKAI RM107,000 · KADAR 25%\nJIMAT RM750",
+    "speak": "Kalau gaji kau sepuluh ribu sebulan, pendapatan bercukai kau seratus tujuh ribu, kadar dia dua puluh lima percent, jimat tujuh ratus lima puluh ringgit.",
+    "tail": 0.7
+  },
+  {
+    "text": "RM3,000 YANG SAMA → JIMAT RM90 SAMPAI RM750\nTARIKH AKHIR 31 DIS 2026\n70% SUB-AKAUN A · TERKUNCI SAMPAI UMUR 55",
+    "speak": "So tiga ribu yang sama boleh jimat sembilan puluh sampai tujuh ratus lima puluh ringgit ikut kadar kau, dan untuk relief tahun ni caruman kena masuk sebelum tiga puluh satu Disember dua ribu dua puluh enam. Dan tujuh puluh percent caruman masuk Sub-Akaun A dan terkunci sampai umur lima puluh lima.",
+    "tail": 1.2
+  },
+  {
+    "text": "Jangan lupa like, comment, share dan follow.",
+    "speak": "Jangan lupa like, comment, share dan follow.",
+    "tail": 8.5
+  }
+]

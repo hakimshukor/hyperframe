@@ -30,3 +30,9 @@ prsvox/renders/
 prsvox/shots/
 prsvox/__pycache__/
 prsvox/assets/vo*.wav
+
+prs105/.hyperframes/
+prs105/renders/
+prs105/shots/
+prs105/__pycache__/
+prs105/assets/vo*.wav
