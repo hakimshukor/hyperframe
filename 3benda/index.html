@@ -50,7 +50,7 @@
       /* beat 2/3 — target */
       #tgtSvg { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
       #tgtSvg circle { opacity: 0; }
-      .tag { position: absolute; left: 580px; background: #FFFFFF; border: 4px solid #111111; padding: 14px 26px 16px;
+      .tag { position: absolute; left: 110px; background: #FFFFFF; border: 4px solid #111111; padding: 14px 26px 16px;
         font-size: 44px; font-weight: 900; letter-spacing: -0.01em; z-index: 20; opacity: 0; }
       #tg1 { top: 430px; } #tg2 { top: 552px; } #tg3 { top: 674px; }
 
@@ -130,8 +130,8 @@
       <div class="lab" id="lab3">03 · TEMPOH MASA</div>
 
       <svg id="tgtSvg" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <circle id="ring1" cx="540" cy="630" r="212" fill="none" stroke="#111111" stroke-width="10" />
-        <circle id="ring2" cx="540" cy="630" r="146" fill="none" stroke="#111111" stroke-width="10" />
+        <circle id="ring1" cx="760" cy="630" r="212" fill="none" stroke="#111111" stroke-width="10" />
+        <circle id="ring2" cx="760" cy="630" r="146" fill="none" stroke="#111111" stroke-width="10" />
       </svg>
 
       <div class="tag" id="tg1">RUMAH</div>
@@ -299,7 +299,7 @@
         tl.set("#hl1", { opacity: 0 }, S(2) + 0.05);
         tl.to("#hero", { opacity: 1, duration: 0.25 }, S(2) + 0.3);
         tl.fromTo("#heroTab", { opacity: 0 }, { opacity: 1, duration: 0.2 }, S(2) + 0.28);
-        tl.to("#heroTab", { x: -402, y: 314, scale: 0.5, duration: 0.5, ease: "power3.inOut" }, S(2) + 0.35);
+        tl.to("#heroTab", { x: -182, y: 314, scale: 0.5, duration: 0.5, ease: "power3.inOut" }, S(2) + 0.35);
 
         ["#ring1", "#ring2"].forEach((id, k) => {
           const p = q(id);
@@ -317,10 +317,10 @@
         // ---- beat 3: example tags pop out of the target centre ----
         [["#tg1", "rumah"], ["#tg2", "pendidikan"], ["#tg3", "hari"]].forEach((pair, k) => {
           const t = clampBeat(WT(3, pair[1], 0.6 + 0.5 * k), 3, 0.5);
-          tl.fromTo(pair[0], { opacity: 0, x: -180, scale: 0.7 },
+          tl.fromTo(pair[0], { opacity: 0, x: 150, scale: 0.85 },
             { opacity: 1, x: 0, scale: 1, duration: 0.26, ease: "back.out(2.2)", immediateRender: false }, t);
         });
-        tl.to("#tg1, #tg2, #tg3", { opacity: 0, x: -140, scale: 0.7, duration: 0.24, ease: "power2.in", stagger: 0.05 }, E(3) - 0.46);
+        tl.to("#tg1, #tg2, #tg3", { opacity: 0, x: 120, scale: 0.8, duration: 0.24, ease: "power2.in", stagger: 0.05 }, E(3) - 0.46);
 
         // ---- beat 4: target flattens into the timeline ruler ----
         tl.to("#hero", { opacity: 0, duration: 0.25 }, S(4) + 0.02);
