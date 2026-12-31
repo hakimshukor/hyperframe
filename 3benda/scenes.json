@@ -1,0 +1,43 @@
+[
+  {
+    "text": "Tiga benda korang kena buat sebelum invest masa 2027 ni.",
+    "speak": "Tiga benda korang kena buat sebelum invest masa dua ribu dua puluh tujuh ni.",
+    "em_words": ["tiga", "benda", "2027"],
+    "tail": 0.45
+  },
+  {
+    "text": "Yang pertama, jangan guna duit kecemasan kau untuk melabur. Duit kecemasan tu kena ada dulu, asingkan dan jangan sentuh untuk invest.",
+    "em_words": ["kecemasan", "dulu", "sentuh"],
+    "tail": 1.5
+  },
+  {
+    "text": "Yang kedua, kau kena ada target yang jelas dulu sebelum kau mula invest.",
+    "em_words": ["target", "jelas"],
+    "tail": 0.7
+  },
+  {
+    "text": "Contohnya kau invest ni untuk beli rumah, untuk pendidikan anak, atau untuk hari tua kau nanti.",
+    "em_words": ["rumah", "pendidikan", "tua"],
+    "tail": 0.9
+  },
+  {
+    "text": "Yang ketiga, kau kena set tempoh masa kau dari awal. Berapa lama kau nak bagi masa untuk pelaburan ni berjalan?",
+    "em_words": ["tempoh", "berapa"],
+    "tail": 0.8
+  },
+  {
+    "text": "Sebab tu kalau kau nak invest, kau kena main long term, ukur masa kau dalam tahun, dan bagi unit trust ni masa untuk take effect.",
+    "em_words": ["long", "tahun", "take"],
+    "tail": 1.5
+  },
+  {
+    "text": "Tiga benda ni semua kau yang decide dulu sebelum kau start.",
+    "em_words": ["decide", "start"],
+    "tail": 0.9
+  },
+  {
+    "text": "Jangan lupa like, comment, share dan follow.",
+    "em_words": ["like", "follow"],
+    "tail": 2.8
+  }
+]

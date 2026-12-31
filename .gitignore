@@ -36,3 +36,9 @@ prs105/renders/
 prs105/shots/
 prs105/__pycache__/
 prs105/assets/vo*.wav
+
+3benda/.hyperframes/
+3benda/renders/
+3benda/shots/
+3benda/__pycache__/
+3benda/assets/vo*.wav
