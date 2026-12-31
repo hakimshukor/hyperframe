@@ -26,8 +26,8 @@
       /* hero card — one continuous object */
       #hero { position: absolute; left: 72px; top: 250px; width: 936px; height: 760px; background: #FFFFFF; border: 3px solid #111111; z-index: 6; opacity: 0; }
       #heroTab { position: absolute; left: 876px; top: 250px; width: 132px; height: 132px; background: #D7FF00; z-index: 9; opacity: 0; }
-      #titleArea { position: absolute; left: 44px; top: 56px; width: 848px; z-index: 10; }
-      .tA { font-size: 146px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.96; text-transform: uppercase; }
+      #titleArea { position: absolute; left: 44px; top: 152px; width: 848px; z-index: 10; }
+      .tA { font-size: 126px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.96; text-transform: uppercase; }
       .tB { font-size: 62px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.06; text-transform: uppercase; margin-top: 24px; }
       .tw { display: inline-block; padding: 2px 8px; margin: 2px 2px; border-radius: 10px; opacity: 0; }
 
@@ -68,6 +68,7 @@
       #hdrBar { position: absolute; left: 72px; top: 250px; width: 936px; height: 130px; background: #D7FF00; transform-origin: left center; z-index: 7; opacity: 0; }
       #decide { position: absolute; left: 110px; top: 470px; font-size: 112px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; z-index: 10; opacity: 0; }
       #anchorBlock { position: absolute; left: 110px; top: 838px; width: 320px; height: 96px; background: #111111; z-index: 10; opacity: 0; }
+      #anchorBar { position: absolute; left: 46px; top: 42px; width: 228px; height: 12px; background: #D7FF00; }
 
       /* verbatim karaoke captions — word-by-word, lime highlight on the active word */
       #caption { position: absolute; left: 72px; top: 1310px; width: 936px; z-index: 44;
@@ -115,8 +116,12 @@
 
       <div id="block"></div>
       <svg id="lockSvg" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <path id="lockPath" d="M 310 800 C 500 440, 760 700, 920 470" fill="none" stroke="#D7FF00" stroke-width="12" stroke-linecap="round" />
-        <circle id="lockDot" cx="920" cy="470" r="26" fill="#D7FF00" />
+        <g fill="none" stroke="#D7FF00" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+          <path id="lkShackle" d="M 555 600 L 555 556 A 60 60 0 0 1 675 556 L 675 600" />
+          <rect id="lkBody" x="505" y="600" width="220" height="176" rx="24" />
+        </g>
+        <circle id="lkKey" cx="615" cy="672" r="20" fill="#D7FF00" />
+        <rect id="lkStem" x="607" y="678" width="16" height="44" rx="8" fill="#D7FF00" />
       </svg>
       <div id="invCard"><div id="invTab"></div><div id="invTxt">INVEST</div></div>
 
@@ -142,7 +147,7 @@
 
       <div id="hdrBar"></div>
       <div id="decide">KAU&nbsp;YANG<br>DECIDE&nbsp;DULU</div>
-      <div id="anchorBlock"></div>
+      <div id="anchorBlock"><div id="anchorBar"></div></div>
 
       <div class="hl" id="hl1">KENA ADA DULU · JANGAN SENTUH</div>
       <div class="hl" id="hl2">KENA ADA TARGET</div>
@@ -263,14 +268,21 @@
         tl.to("#heroTab", { opacity: 0, duration: 0.2 }, S(1) + 0.04);
         tl.set("#lab1", { opacity: 1 }, S(1) + 0.2);
 
-        const lockPath = q("#lockPath");
-        const LOCK_LEN = lockPath.getTotalLength();
-        lockPath.style.strokeDasharray = LOCK_LEN;
-        lockPath.style.strokeDashoffset = LOCK_LEN;
-        tl.set("#lockSvg", { opacity: 1 }, S(1) + 0.35);
-        tl.to(lockPath, { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, S(1) + 0.35);
-        tl.fromTo("#lockDot", { opacity: 0, scale: 0.2, svgOrigin: "920 470" },
-          { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2.6)", immediateRender: false }, WT(1, "dulu", 3.2) + 0.1);
+        const dash = (id) => {
+          const e = q(id);
+          const len = e.getTotalLength();
+          e.style.strokeDasharray = len;
+          e.style.strokeDashoffset = len;
+          return e;
+        };
+        const lkS = dash("#lkShackle"), lkB = dash("#lkBody");
+        tl.set("#lockSvg", { opacity: 1 }, S(1) + 0.4);
+        tl.to(lkS, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, S(1) + 0.4);
+        tl.to(lkB, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, S(1) + 0.72);
+        tl.fromTo("#lkKey", { opacity: 0, scale: 0.2, svgOrigin: "615 672" },
+          { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2.6)", immediateRender: false }, WT(1, "dulu", 3.2) + 0.05);
+        tl.fromTo("#lkStem", { opacity: 0, scale: 0.2, svgOrigin: "615 700" },
+          { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2.6)", immediateRender: false }, WT(1, "dulu", 3.2) + 0.11);
 
         tl.set("#invCard", { opacity: 1, x: -320 }, S(1) + 0.85);
         tl.to("#invCard", { x: 0, duration: 0.95, ease: "power4.out" }, S(1) + 0.9);
@@ -285,8 +297,8 @@
         tl.set("#invCard", { opacity: 0 }, S(2) + 0.48);
         tl.set("#lab1", { opacity: 0 }, S(2) + 0.05);
         tl.set("#hl1", { opacity: 0 }, S(2) + 0.05);
-        tl.to("#hero", { opacity: 1, duration: 0.25 }, S(2) + 0.15);
-        tl.fromTo("#heroTab", { opacity: 0 }, { opacity: 1, duration: 0.2 }, S(2) + 0.15);
+        tl.to("#hero", { opacity: 1, duration: 0.25 }, S(2) + 0.3);
+        tl.fromTo("#heroTab", { opacity: 0 }, { opacity: 1, duration: 0.2 }, S(2) + 0.28);
         tl.to("#heroTab", { x: -402, y: 314, scale: 0.5, duration: 0.5, ease: "power3.inOut" }, S(2) + 0.35);
 
         ["#ring1", "#ring2"].forEach((id, k) => {
@@ -342,8 +354,6 @@
         // ---- beat 6: ruler compresses back into the checklist card ----
         tl.to("#ruler, #ticks, #trail, #marker, #word5, #sub5, #lab3, #hl3, #c3", { opacity: 0, duration: 0.2 }, S(6) + 0.02);
         tl.to("#hero", { opacity: 1, duration: 0.25 }, S(6) + 0.1);
-        tl.fromTo("#heroTab", { opacity: 0, x: -402, y: 314, scale: 0.5 },
-          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, S(6) + 0.1);
         tl.set("#hdrBar", { opacity: 1, scaleX: 0 }, S(6) + 0.08);
         tl.to("#hdrBar", { scaleX: 1, duration: 0.4, ease: "power3.out" }, S(6) + 0.08);
         ["#c1", "#c2", "#c3"].forEach((id) => {
@@ -362,8 +372,8 @@
           clampBeat(WT(6, "dulu", L(6) * 0.6), 6));
 
         // ---- beat 7: end card ----
-        tl.to("#hero, #heroTab, #hdrBar, #decide, #anchorBlock, #hdrL, #hdrR", { opacity: 0, duration: 0.12 }, S(7));
-        tl.set("#c1, #c2, #c3", { opacity: 0 }, S(7));
+        tl.to("#hero, #heroTab, #hdrBar, #decide, #anchorBlock, #hdrL, #hdrR", { opacity: 0, duration: 0.12 }, S(7) - 0.14);
+        tl.set("#c1, #c2, #c3", { opacity: 0 }, S(7) - 0.12);
         tl.set("#end", { opacity: 1 }, S(7) + 0.02);
         tl.fromTo("#endBar", { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, S(7) + 0.05);
         const ctaHost = q("#endCta");
