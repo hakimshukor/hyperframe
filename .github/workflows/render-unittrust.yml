@@ -81,7 +81,7 @@ jobs:
           merge-multiple: true
       - name: Post-process VO
         env:
-          TEMPO: "1.12"
+          TEMPO: "1.0"
         run: python scripts/post_vo.py unittrust/assets
       - name: Build composition from real VO durations
         run: python unittrust/build.py
