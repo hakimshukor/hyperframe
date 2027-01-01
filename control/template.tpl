@@ -40,25 +40,40 @@
       .cf { position: absolute; width: 30px; height: 56px; background: #D7FF00; z-index: 11; opacity: 0; }
 
       /* viewer motif */
-      #motif { position: absolute; left: 465px; top: 545px; width: 150px; height: 150px; background: #111111; z-index: 12; opacity: 0; }
+      #motif { position: absolute; left: 465px; top: 555px; width: 150px; height: 150px; background: #111111; z-index: 12; opacity: 0; }
       #motifDot { position: absolute; left: 57px; top: 57px; width: 36px; height: 36px; border-radius: 50%; background: #D7FF00; }
-      #pulse { position: absolute; left: 405px; top: 485px; width: 270px; height: 270px; border: 12px solid #D7FF00;
+      #pulse { position: absolute; left: 405px; top: 495px; width: 270px; height: 270px; border: 12px solid #D7FF00;
         z-index: 11; opacity: 0; }
       #motif2 { position: absolute; left: 440px; top: 1000px; width: 200px; height: 200px; background: #111111; z-index: 12; opacity: 0; }
       #motif2Dot { position: absolute; left: 78px; top: 78px; width: 44px; height: 44px; border-radius: 50%; background: #D7FF00; }
 
-      /* beat 1 — outer drifting shapes */
-      .osz { position: absolute; background: #111111; z-index: 9; opacity: 0; }
-      #o1 { left: 268px; top: 452px; width: 58px; height: 58px; border-radius: 50%; }
-      #o2 { left: 742px; top: 404px; width: 60px; height: 60px; }
-      #o3 { left: 764px; top: 848px; width: 62px; height: 62px; transform: rotate(45deg); }
-      #o4 { left: 300px; top: 882px; width: 96px; height: 22px; }
+      /* beat 1 — what is inside the focus box vs outside */
+      #fbox { position: absolute; left: 240px; top: 340px; width: 600px; height: 600px; border: 12px solid #D7FF00;
+        z-index: 9; opacity: 0; }
+      #flab { position: absolute; left: 276px; top: 316px; background: #D7FF00; padding: 8px 20px 12px;
+        font-size: 32px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; z-index: 16; opacity: 0; }
+      .mini { position: absolute; z-index: 8; opacity: 0; }
+      .mini svg { display: block; }
+      #fa1 { left: 96px; top: 380px; }
+      #fa2 { left: 890px; top: 372px; width: 88px; height: 88px; background: #FFFFFF; border: 5px solid #111111; }
+      #fa2 i { position: absolute; left: 14px; top: 18px; width: 52px; height: 10px; background: #111111; }
+      #fa2 b { position: absolute; left: 14px; top: 40px; width: 40px; height: 10px; background: #111111; }
+      #fa2 u { position: absolute; left: 14px; top: 60px; width: 48px; height: 10px; background: #111111; }
+      #fa3 { left: 96px; top: 838px; font-size: 104px; font-weight: 900; line-height: 1; }
+      #fa4 { left: 884px; top: 830px; }
 
-      /* beat 2 — zigzag arrow + coin + X badge */
-      #arrSvg { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
-      #arrSvg path { fill: none; stroke: #111111; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-      #coin { position: absolute; left: 486px; top: 1014px; width: 108px; height: 108px; border-radius: 50%;
-        background: #FFFFFF; border: 10px solid #111111; z-index: 14; opacity: 0; }
+      /* beat 2 — market chart card */
+      #chart { position: absolute; left: 190px; top: 340px; width: 700px; height: 620px; background: #FFFFFF;
+        border: 5px solid #111111; z-index: 10; opacity: 0; }
+      #chartTag { position: absolute; left: 30px; top: 30px; background: #D7FF00; padding: 6px 18px 10px;
+        font-size: 30px; font-weight: 900; letter-spacing: 0.06em; z-index: 3; }
+      #chSvg { position: absolute; left: 0; top: 0; z-index: 2; }
+      #chAxes { fill: none; stroke: #111111; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+      .cnd rect { stroke: none; }
+      .cnd line { stroke: #111111; stroke-width: 7; stroke-linecap: round; }
+      #coin { position: absolute; left: 486px; top: 1012px; width: 112px; height: 112px; border-radius: 50%;
+        background: #FFFFFF; border: 10px solid #111111; z-index: 14; opacity: 0; text-align: center;
+        font-size: 38px; font-weight: 900; line-height: 88px; }
       #xbadge { position: absolute; left: 898px; top: 300px; width: 92px; height: 92px; background: #D7FF00; z-index: 26; opacity: 0; }
       #xbadge i { position: absolute; left: 41px; top: 14px; width: 10px; height: 64px; background: #111111; }
       #x1 { transform: rotate(45deg); }
@@ -67,21 +82,23 @@
       /* beat 3 — newspaper + stack cards */
       #news { position: absolute; left: 260px; top: 340px; width: 560px; height: 620px; background: #FFFFFF;
         border: 5px solid #111111; z-index: 10; opacity: 0; }
+      #newsMast { position: absolute; left: 34px; top: 30px; font-size: 66px; font-weight: 900; letter-spacing: 0.02em; }
+      #newsRule { position: absolute; left: 34px; top: 112px; width: 490px; height: 8px; background: #111111; }
       #news .nb { position: absolute; background: #111111; }
-      .nc { position: absolute; width: 290px; height: 184px; background: #111111; z-index: 14; opacity: 0; }
-      .nc i { position: absolute; left: 26px; top: 26px; width: 110px; height: 18px; background: #D7FF00; }
-      .nc b { position: absolute; left: 26px; top: 70px; width: 226px; height: 12px; background: #FFFFFF; opacity: 0.85; }
-      .nc u { position: absolute; left: 26px; top: 100px; width: 164px; height: 12px; background: #FFFFFF; opacity: 0.6; }
-      #nc1 { left: 236px; top: 392px; } #nc2 { left: 486px; top: 506px; } #nc3 { left: 292px; top: 660px; }
+      .nc { position: absolute; width: 300px; height: 190px; background: #111111; z-index: 14; opacity: 0; }
+      .nc .nct { position: absolute; left: 22px; top: 22px; background: #D7FF00; color: #111111; padding: 4px 14px 8px;
+        font-size: 30px; font-weight: 900; letter-spacing: 0.04em; }
+      .nc b { position: absolute; left: 22px; top: 100px; width: 236px; height: 12px; background: #FFFFFF; opacity: 0.85; }
+      .nc u { position: absolute; left: 22px; top: 132px; width: 170px; height: 12px; background: #FFFFFF; opacity: 0.6; }
+      #nc1 { left: 232px; top: 486px; } #nc2 { left: 500px; top: 574px; } #nc3 { left: 288px; top: 690px; }
 
-      /* beat 4 — economy staircase */
-      .st { position: absolute; background: #111111; z-index: 10; opacity: 0; transform-origin: 50% 100%; }
-      #st1 { left: 144px; top: 910px; width: 180px; height: 190px; }
-      #st2 { left: 348px; top: 770px; width: 180px; height: 330px; }
-      #st3 { left: 552px; top: 630px; width: 180px; height: 470px; }
-      #st4 { left: 756px; top: 500px; width: 180px; height: 600px; }
-      #stStripe { position: absolute; left: 552px; top: 612px; width: 180px; height: 18px; background: #D7FF00;
-        transform-origin: left center; z-index: 11; opacity: 0; }
+      /* beat 4 — economy building + interest rate */
+      #bldSvg { position: absolute; left: 130px; top: 400px; z-index: 10; opacity: 0; }
+      #bldSvg rect, #bldSvg polygon { fill: #111111; }
+      #pct { position: absolute; left: 545px; top: 380px; font-size: 330px; font-weight: 900; line-height: 1; z-index: 10; opacity: 0; }
+      .tg { position: absolute; background: #FFFFFF; border: 5px solid #111111; padding: 10px 22px 14px;
+        font-size: 34px; font-weight: 900; letter-spacing: -0.01em; z-index: 20; opacity: 0; }
+      #tgE { left: 130px; top: 806px; } #tgK { left: 500px; top: 806px; }
 
       /* beat 5 — clock */
       #clockWrap { position: absolute; inset: 0; z-index: 10; opacity: 0; }
@@ -91,22 +108,28 @@
       #ckHandM { stroke: #111111; stroke-width: 14; stroke-linecap: round; }
       #ckCap { fill: #D7FF00; stroke: #111111; stroke-width: 8; }
 
-      /* beat 6 — spending receipt */
-      #rcpt { position: absolute; left: 310px; top: 344px; width: 460px; height: 760px; background: #FFFFFF;
+      /* beat 6 — spending receipt with readable rows */
+      #rcpt { position: absolute; left: 300px; top: 340px; width: 480px; height: 760px; background: #FFFFFF;
         border: 5px solid #111111; z-index: 10; opacity: 0; transform-origin: 50% 50%; }
-      #rcpt .rb { position: absolute; left: 34px; background: #111111; height: 14px; z-index: 2; }
-      #rcpt .rh { position: absolute; left: 34px; top: 40px; width: 220px; height: 28px; background: #111111; }
-      #rcHi { position: absolute; left: 14px; top: 336px; width: 432px; height: 48px; background: #D7FF00; z-index: 1; opacity: 0; }
+      #rcHead { position: absolute; left: 34px; top: 34px; font-size: 46px; font-weight: 900; letter-spacing: 0.04em; }
+      #rcRule { position: absolute; left: 34px; top: 100px; width: 400px; height: 6px; background: #111111; }
+      .rr { position: absolute; left: 34px; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }
+      #rcHi { position: absolute; left: 14px; top: 128px; width: 444px; height: 56px; background: #D7FF00; z-index: 1; opacity: 0; }
       .sk { position: absolute; height: 10px; background: #111111; z-index: 3; opacity: 0; transform-origin: left center; }
-      #rcTear { position: absolute; left: 0; top: 744px; width: 460px; height: 4px; background: #111111; }
+      #rcTear { position: absolute; left: 0; top: 744px; width: 470px; height: 4px; background: #111111; }
 
-      /* beat 7 — savings tin + coins */
-      #tin { position: absolute; left: 290px; top: 470px; width: 500px; height: 440px; background: #111111;
-        border-radius: 44px 44px 30px 30px; z-index: 10; opacity: 0; transform-origin: 50% 100%; }
-      #tinSlot { position: absolute; left: 140px; top: 44px; width: 220px; height: 16px; background: #D7FF00; }
-      #tinBase { position: absolute; left: 70px; top: 372px; width: 360px; height: 12px; background: #D7FF00; }
-      .tc { position: absolute; left: 492px; top: 300px; width: 96px; height: 96px; border-radius: 50%;
-        background: #FFFFFF; border: 10px solid #D7FF00; z-index: 16; opacity: 0; }
+      /* beat 7 — savings jar + RM coins */
+      #tin { position: absolute; left: 310px; top: 470px; width: 460px; height: 470px; background: #111111;
+        border-radius: 70px 70px 34px 34px; z-index: 10; opacity: 0; transform-origin: 50% 100%; }
+      #tinNeck { position: absolute; left: 80px; top: -36px; width: 300px; height: 72px; background: #111111;
+        border-radius: 18px 18px 6px 6px; }
+      #tinSlot { position: absolute; left: 148px; top: -14px; width: 164px; height: 16px; background: #D7FF00; }
+      #tinLab { position: absolute; left: 0; top: 170px; width: 450px; text-align: center; font-size: 54px; font-weight: 900;
+        letter-spacing: 0.06em; color: #D7FF00; }
+      #tinBase { position: absolute; left: 70px; top: 396px; width: 320px; height: 12px; background: #D7FF00; }
+      .tc { position: absolute; left: 494px; top: 300px; width: 96px; height: 96px; border-radius: 50%;
+        background: #FFFFFF; border: 10px solid #D7FF00; z-index: 16; opacity: 0; text-align: center;
+        font-size: 30px; font-weight: 900; line-height: 76px; }
 
       /* beat 8 — objective target + tags */
       #tgtSvg { position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0; }
@@ -118,12 +141,13 @@
         font-size: 36px; font-weight: 900; letter-spacing: -0.01em; z-index: 20; opacity: 0; }
       #tg1 { top: 462px; } #tg2 { top: 582px; } #tg3 { top: 702px; }
 
-      /* beat 9 — phone + notifications */
+      /* beat 9 — phone + labelled notifications */
       #phone { position: absolute; left: 330px; top: 330px; width: 420px; height: 800px; background: #FFFFFF;
         border: 6px solid #111111; border-radius: 54px; z-index: 10; opacity: 0; overflow: hidden; }
       #pNotch { position: absolute; left: 135px; top: 28px; width: 150px; height: 14px; background: #111111; border-radius: 7px; }
-      .pb { position: absolute; left: 40px; width: 340px; height: 54px; background: #111111; z-index: 12; opacity: 0; }
-      .pb i { position: absolute; right: 14px; top: 19px; width: 16px; height: 16px; background: #D7FF00; }
+      .pb { position: absolute; left: 34px; width: 352px; height: 60px; background: #111111; z-index: 12; opacity: 0; }
+      .pb span { position: absolute; left: 14px; top: 15px; font-size: 23px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.01em; }
+      .pb i { position: absolute; right: 12px; top: 22px; width: 16px; height: 16px; background: #D7FF00; }
       #pSweep { position: absolute; left: 330px; top: 336px; width: 420px; height: 26px; background: #D7FF00; z-index: 14; opacity: 0; }
 
       /* beat 10 — four blocks */
@@ -131,7 +155,7 @@
         z-index: 10; opacity: 0; }
       #blk0 { top: 372px; } #blk1 { top: 510px; } #blk2 { top: 648px; } #blk3 { top: 786px; }
       .blab { position: absolute; left: 30px; top: 32px; font-size: 42px; font-weight: 900; letter-spacing: -0.02em; }
-      .bnum { position: absolute; left: 452px; top: 40px; font-size: 30px; font-weight: 900; letter-spacing: 0.06em; color: rgba(17,17,17,0.45); }
+      .bnum { position: absolute; left: 452px; top: 40px; font-size: 30px; font-weight: 900; letter-spacing: 0.06em; color: rgba(17,17,17,0.72); }
       .bt { position: absolute; left: 776px; width: 58px; height: 58px; background: #D7FF00; z-index: 12; opacity: 0; }
       #bt0 { top: 402px; } #bt1 { top: 540px; } #bt2 { top: 678px; } #bt3 { top: 816px; }
       #blLine { position: absolute; left: 230px; top: 934px; width: 620px; height: 12px; background: #D7FF00;
@@ -188,45 +212,65 @@
       <div class="cf" id="cf0"></div><div class="cf" id="cf1"></div><div class="cf" id="cf2"></div>
       <div class="cf" id="cf3"></div><div class="cf" id="cf4"></div><div class="cf" id="cf5"></div>
 
-      <!-- viewer motif -->
+      <!-- viewer motif + focus box (beat 1) -->
+      <div id="fbox"></div>
+      <div id="flab">Kau boleh control</div>
       <div id="motif"><div id="motifDot"></div></div>
       <div id="pulse"></div>
-
-      <!-- beat 1 -->
-      <div class="osz" id="o1"></div>
-      <div class="osz" id="o2"></div>
-      <div class="osz" id="o3"></div>
-      <div class="osz" id="o4"></div>
+      <div class="mini" id="fa1">
+        <svg width="104" height="78" viewBox="0 0 104 78"><polyline points="4,64 28,34 48,52 74,16 100,42" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="mini" id="fa2"><i></i><b></b><u></u></div>
+      <div class="mini" id="fa3">%</div>
+      <div class="mini" id="fa4">
+        <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#111111" stroke-width="8"/><line x1="50" y1="50" x2="50" y2="24" stroke="#111111" stroke-width="8" stroke-linecap="round"/><line x1="50" y1="50" x2="70" y2="58" stroke="#111111" stroke-width="8" stroke-linecap="round"/></svg>
+      </div>
 
       <!-- beat 2 -->
-      <svg id="arrSvg" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <path id="arrPath" d="M 170 872 L 330 520 L 470 760 L 640 470 L 800 720 L 908 520" />
-        <path id="arrHead" d="M 858 572 L 910 520 L 862 468" />
-      </svg>
-      <div id="coin"></div>
+      <div id="chart">
+        <div id="chartTag">PASARAN</div>
+        <svg id="chSvg" width="690" height="610" viewBox="0 0 690 610">
+          <path id="chAxes" d="M 74 62 L 74 520 L 646 520" />
+          <g class="cnd" id="cnd1"><line x1="127" y1="330" x2="127" y2="452"/><rect x="104" y="360" width="46" height="70" fill="#D7FF00"/></g>
+          <g class="cnd" id="cnd2"><line x1="201" y1="364" x2="201" y2="494"/><rect x="178" y="392" width="46" height="78" fill="#111111"/></g>
+          <g class="cnd" id="cnd3"><line x1="275" y1="272" x2="275" y2="424"/><rect x="252" y="300" width="46" height="100" fill="#D7FF00"/></g>
+          <g class="cnd" id="cnd4"><line x1="349" y1="304" x2="349" y2="454"/><rect x="326" y="332" width="46" height="98" fill="#111111"/></g>
+          <g class="cnd" id="cnd5"><line x1="423" y1="194" x2="423" y2="372"/><rect x="400" y="222" width="46" height="126" fill="#D7FF00"/></g>
+          <g class="cnd" id="cnd6"><line x1="497" y1="234" x2="497" y2="394"/><rect x="474" y="262" width="46" height="108" fill="#111111"/></g>
+          <g class="cnd" id="cnd7"><line x1="571" y1="122" x2="571" y2="294"/><rect x="548" y="150" width="46" height="120" fill="#D7FF00"/></g>
+        </svg>
+      </div>
+      <div id="coin">RM</div>
       <div id="xbadge"><i id="x1"></i><i id="x2"></i></div>
 
       <!-- beat 3 -->
       <div id="news">
-        <div class="nb" style="left:34px;top:44px;width:300px;height:34px;"></div>
-        <div class="nb" style="left:34px;top:96px;width:200px;height:34px;"></div>
-        <div class="nb" style="left:34px;top:200px;width:480px;height:14px;opacity:0.85;"></div>
-        <div class="nb" style="left:34px;top:250px;width:420px;height:14px;opacity:0.85;"></div>
-        <div class="nb" style="left:34px;top:300px;width:470px;height:14px;opacity:0.85;"></div>
-        <div class="nb" style="left:34px;top:350px;width:360px;height:14px;opacity:0.85;"></div>
-        <div class="nb" style="left:34px;top:400px;width:440px;height:14px;opacity:0.85;"></div>
-        <div class="nb" style="left:34px;top:450px;width:300px;height:14px;opacity:0.85;"></div>
+        <div id="newsMast">BERITA</div>
+        <div id="newsRule"></div>
+        <div class="nb" style="left:34px;top:152px;width:420px;height:26px;"></div>
+        <div class="nb" style="left:34px;top:196px;width:300px;height:26px;"></div>
+        <div class="nb" style="left:34px;top:262px;width:480px;height:14px;opacity:0.85;"></div>
+        <div class="nb" style="left:34px;top:308px;width:420px;height:14px;opacity:0.85;"></div>
+        <div class="nb" style="left:34px;top:354px;width:470px;height:14px;opacity:0.85;"></div>
+        <div class="nb" style="left:34px;top:400px;width:360px;height:14px;opacity:0.85;"></div>
+        <div class="nb" style="left:34px;top:446px;width:440px;height:14px;opacity:0.85;"></div>
+        <div class="nb" style="left:34px;top:492px;width:300px;height:14px;opacity:0.85;"></div>
       </div>
-      <div class="nc" id="nc1"><i></i><b></b><u></u></div>
-      <div class="nc" id="nc2"><i></i><b></b><u></u></div>
-      <div class="nc" id="nc3"><i></i><b></b><u></u></div>
+      <div class="nc" id="nc1"><span class="nct">VIRAL</span><b></b><u></u></div>
+      <div class="nc" id="nc2"><span class="nct">ALERT</span><b></b><u></u></div>
+      <div class="nc" id="nc3"><span class="nct">PANAS</span><b></b><u></u></div>
 
       <!-- beat 4 -->
-      <div class="st" id="st1"></div>
-      <div class="st" id="st2"></div>
-      <div class="st" id="st3"></div>
-      <div class="st" id="st4"></div>
-      <div id="stStripe"></div>
+      <svg id="bldSvg" width="360" height="380" viewBox="0 0 360 380">
+        <polygon points="180,18 344,118 16,118" />
+        <rect x="34" y="304" width="292" height="34" />
+        <rect x="70" y="138" width="52" height="164" />
+        <rect x="154" y="138" width="52" height="164" />
+        <rect x="238" y="138" width="52" height="164" />
+      </svg>
+      <div id="pct">%</div>
+      <div class="tg" id="tgE">EKONOMI</div>
+      <div class="tg" id="tgK">KADAR FAEDAH</div>
 
       <!-- beat 5 -->
       <div id="clockWrap">
@@ -241,26 +285,31 @@
 
       <!-- beat 6 -->
       <div id="rcpt">
-        <div class="rh"></div>
+        <div id="rcHead">RESIT</div>
+        <div id="rcRule"></div>
         <div id="rcHi"></div>
-        <div class="rb" style="top:150px;width:392px;"></div>
-        <div class="rb" style="top:246px;width:300px;"></div>
-        <div class="rb" style="top:342px;width:356px;"></div>
-        <div class="rb" style="top:438px;width:268px;"></div>
-        <div class="rb" style="top:534px;width:330px;"></div>
-        <div class="rb" style="top:630px;width:212px;"></div>
+        <div class="rr" style="top:138px;">Langganan</div>
+        <div class="rr" style="top:234px;">Kopi pagi</div>
+        <div class="rr" style="top:330px;">Makan luar</div>
+        <div class="rr" style="top:426px;">Grab</div>
+        <div class="rr" style="top:522px;">Benda kecil</div>
+        <div class="sk" id="sk0" style="left:26px;top:166px;width:220px;"></div>
+        <div class="sk" id="sk1" style="left:26px;top:262px;width:196px;"></div>
+        <div class="sk" id="sk2" style="left:26px;top:358px;width:216px;"></div>
+        <div class="sk" id="sk3" style="left:26px;top:454px;width:118px;"></div>
+        <div class="sk" id="sk4" style="left:26px;top:550px;width:232px;"></div>
         <div id="rcTear"></div>
-        <div class="sk" id="sk0" style="left:24px;top:153px;width:420px;"></div>
-        <div class="sk" id="sk1" style="left:24px;top:249px;width:330px;"></div>
-        <div class="sk" id="sk2" style="left:24px;top:345px;width:384px;"></div>
-        <div class="sk" id="sk3" style="left:24px;top:441px;width:296px;"></div>
-        <div class="sk" id="sk4" style="left:24px;top:537px;width:358px;"></div>
       </div>
 
       <!-- beat 7 -->
-      <div id="tin"><div id="tinSlot"></div><div id="tinBase"></div></div>
-      <div class="tc" id="tc0"></div><div class="tc" id="tc1"></div>
-      <div class="tc" id="tc2"></div><div class="tc" id="tc3"></div>
+      <div id="tin">
+        <div id="tinNeck"></div>
+        <div id="tinSlot"></div>
+        <div id="tinLab">SIMPANAN</div>
+        <div id="tinBase"></div>
+      </div>
+      <div class="tc" id="tc0">RM</div><div class="tc" id="tc1">RM</div>
+      <div class="tc" id="tc2">RM</div><div class="tc" id="tc3">RM</div>
 
       <!-- beat 8 -->
       <svg id="tgtSvg" width="1080" height="1920" viewBox="0 0 1080 1920">
@@ -275,12 +324,12 @@
       <!-- beat 9 -->
       <div id="phone">
         <div id="pNotch"></div>
-        <div class="pb" id="pb0" style="top:112px;"><i></i></div>
-        <div class="pb" id="pb1" style="top:196px;"><i></i></div>
-        <div class="pb" id="pb2" style="top:280px;"><i></i></div>
-        <div class="pb" id="pb3" style="top:364px;"><i></i></div>
-        <div class="pb" id="pb4" style="top:448px;"><i></i></div>
-        <div class="pb" id="pb5" style="top:532px;"><i></i></div>
+        <div class="pb" id="pb0" style="top:100px;"><span>MARKET JATUH!</span><i></i></div>
+        <div class="pb" id="pb1" style="top:176px;"><span>JUAL SEKARANG!</span><i></i></div>
+        <div class="pb" id="pb2" style="top:252px;"><span>BERITA PANAS!</span><i></i></div>
+        <div class="pb" id="pb3" style="top:328px;"><span>PANIC SELL!</span><i></i></div>
+        <div class="pb" id="pb4" style="top:404px;"><span>MARKET JATUH!</span><i></i></div>
+        <div class="pb" id="pb5" style="top:480px;"><span>VIRAL!</span><i></i></div>
       </div>
       <div id="pSweep"></div>
 
@@ -400,18 +449,23 @@
         tl.set("#cal", { opacity: 0 }, E(0) - 0.04);
         tl.fromTo("#motif", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, E(0) - 0.05);
 
-        // ---- beat 1: viewer motif + drifting outside shapes, lime pulse on "control" ----
-        tl.fromTo("#o1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: false }, S(1) + 0.22);
-        tl.fromTo("#o2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: false }, S(1) + 0.32);
-        tl.fromTo("#o3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: false }, S(1) + 0.42);
-        tl.fromTo("#o4", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: false }, S(1) + 0.52);
+        // ---- beat 1: focus box = "kau"; the four outside things drift outside the box ----
+        tl.fromTo("#fbox", { opacity: 0, scaleX: 0.86, scaleY: 0.86 },
+          { opacity: 1, scaleX: 1, scaleY: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, S(1) + 0.08);
+        tl.fromTo("#flab", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, S(1) + 0.28);
+        ["#fa1", "#fa2", "#fa3", "#fa4"].forEach((s, k) => {
+          tl.fromTo(s, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: false }, S(1) + 0.3 + 0.08 * k);
+        });
         const tCtrl = WT(1, "control", L(1) * 0.7);
         tl.fromTo("#pulse", { opacity: 0.95, scale: 0.72 }, { opacity: 0, scale: 1.32, duration: 0.55, ease: "power2.out", immediateRender: false }, tCtrl);
         tl.fromTo("#motifDot", { scale: 1 }, { scale: 1.5, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, tCtrl);
-        tl.to("#o1, #o2, #o3, #o4", { opacity: 0, duration: 0.2, ease: "power1.in", stagger: 0.03 }, E(1) - 0.3);
+        tl.to("#fbox, #flab", { opacity: 0, duration: 0.2, ease: "power1.in" }, E(1) - 0.3);
+        tl.to(".mini", { opacity: 0, duration: 0.18, ease: "power1.in" }, E(1) - 0.3);
         tl.to("#motif", { opacity: 0, scale: 0.8, duration: 0.2, ease: "power1.in" }, E(1) - 0.22);
 
-        // ---- beat 2: zigzag arrow draws, coin rolls/bounces, X badge marks "out of control" ----
+        // ---- beat 2: market chart card with candlesticks, RM coin bounces, X badge ----
+        tl.fromTo("#chart", { opacity: 0, y: 50, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, S(2) + 0.05);
         const dashEl = (sel) => {
           const n = q(sel);
           const len = n.getTotalLength();
@@ -419,24 +473,23 @@
           n.style.strokeDashoffset = len;
           return n;
         };
-        const arrP = dashEl("#arrPath"), arrH = dashEl("#arrHead");
-        tl.set("#arrPath", { opacity: 1 }, S(2) + 0.08);
-        tl.to(arrP, { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, S(2) + 0.08);
-        tl.set("#arrHead", { opacity: 1 }, S(2) + 0.88);
-        tl.to(arrH, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, S(2) + 0.88);
-        tl.fromTo("#coin", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: false }, S(2) + 0.5);
+        const chAx = dashEl("#chAxes");
+        tl.to(chAx, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, S(2) + 0.12);
+        for (let k = 1; k <= 7; k++) {
+          tl.fromTo("#cnd" + k, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.6)", immediateRender: false }, S(2) + 0.18 + 0.09 * k);
+        }
+        tl.fromTo("#coin", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: false }, S(2) + 0.55);
         const tNaik = clampBeat(WT(2, "naik", 0.3), 2);
         tl.to("#coin", { y: -92, duration: 0.28, ease: "power2.out" }, tNaik);
         tl.to("#coin", { y: 0, duration: 0.3, ease: "bounce.out" }, tNaik + 0.28);
         const tTurun = clampBeat(WT(2, "turun", 1.1), 2);
         tl.to("#coin", { y: -70, duration: 0.26, ease: "power2.out" }, tTurun);
         tl.to("#coin", { y: 0, duration: 0.3, ease: "bounce.out" }, tTurun + 0.26);
-        tl.to("#coin", { rotation: 540, duration: L(2), ease: "none" }, S(2) + 0.5);
         tl.fromTo("#xbadge", { opacity: 0, scale: 0.3, rotation: -120 },
           { opacity: 1, scale: 1, rotation: 0, duration: 0.26, ease: "back.out(2.4)", immediateRender: false }, clampBeat(WT(2, "bukan", L(2) * 0.6), 2));
-        tl.to("#arrSvg, #coin", { opacity: 0, duration: 0.22, ease: "power1.in" }, E(2) - 0.26);
+        tl.to("#chart, #coin", { opacity: 0, duration: 0.22, ease: "power1.in" }, E(2) - 0.26);
 
-        // ---- beat 3: newspaper + black cards stack over it ----
+        // ---- beat 3: newspaper masthead + alert cards stack over it ----
         tl.fromTo("#news", { opacity: 0, y: 50, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, S(3) + 0.04);
         [["#nc1", "berita", 0.25, -7], ["#nc2", "sentimen", 0.55, 5], ["#nc3", "ramai", 0.8, -2]].forEach((c) => {
           const t = clampBeat(WT(3, c[1], L(3) * c[2]), 3);
@@ -446,16 +499,13 @@
         tl.to("#xbadge", { scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, S(3) + 0.2);
         tl.to("#news, #nc1, #nc2, #nc3", { opacity: 0, duration: 0.22, ease: "power1.in", stagger: 0.03 }, E(3) - 0.28);
 
-        // ---- beat 4: economy staircase builds step by step ----
-        [["#st1", "ekonomi"], ["#st2", "kadar"], ["#st3", "faedah"], ["#st4", "tentukan"]].forEach((p, k) => {
-          const t = clampBeat(WT(4, p[1], 0.2 + 0.4 * k), 4);
-          tl.fromTo(p[0], { opacity: 0, y: 70, scaleY: 0.25 },
-            { opacity: 1, y: 0, scaleY: 1, duration: 0.32, ease: "back.out(1.5)", immediateRender: false }, t);
-        });
-        tl.set("#stStripe", { opacity: 1, scaleX: 0 }, clampBeat(WT(4, "faedah", L(4) * 0.5), 4) + 0.2);
-        tl.to("#stStripe", { scaleX: 1, duration: 0.3, ease: "power3.out" }, clampBeat(WT(4, "faedah", L(4) * 0.5), 4) + 0.2);
+        // ---- beat 4: economy building + big percent = things you cannot set ----
+        tl.fromTo("#bldSvg", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out", immediateRender: false }, S(4) + 0.06);
+        tl.fromTo("#pct", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)", immediateRender: false }, clampBeat(WT(4, "kadar", 0.6), 4));
+        tl.fromTo("#tgE", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.24, ease: "back.out(2)", immediateRender: false }, S(4) + 0.22);
+        tl.fromTo("#tgK", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.24, ease: "back.out(2)", immediateRender: false }, clampBeat(WT(4, "kadar", 0.6), 4) + 0.1);
         tl.to("#xbadge", { scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, S(4) + 0.2);
-        tl.to("#st1, #st2, #st3, #st4, #stStripe", { opacity: 0, duration: 0.22, ease: "power1.in", stagger: 0.02 }, E(4) - 0.27);
+        tl.to("#bldSvg, #pct, #tgE, #tgK", { opacity: 0, duration: 0.22, ease: "power1.in", stagger: 0.02 }, E(4) - 0.27);
 
         // ---- beat 5: clock hands spin, stop, clock tilts ----
         const tSpin = Math.max(clampBeat(WT(5, "timing", L(5) * 0.65), 5) - (S(5) + 0.1), 0.4);
@@ -467,11 +517,12 @@
         tl.to("#clockWrap", { opacity: 0, duration: 0.22, ease: "power1.in" }, E(5) - 0.26);
         tl.to("#xbadge", { opacity: 0, scale: 0.4, duration: 0.2, ease: "power1.in" }, S(6) + 0.02);
 
-        // ---- beat 6: spending receipt, highlight + strikes ----
+        // ---- beat 6: receipt with readable rows, highlight + strikes ----
         tl.fromTo("#rcpt", { opacity: 0, y: 60, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, S(6) + 0.08);
-        tl.set("#rcHi", { opacity: 1 }, clampBeat(WT(6, "langganan", L(6) * 0.45), 6));
+        const tHi = clampBeat(WT(6, "langganan", L(6) * 0.45), 6);
+        tl.set("#rcHi", { opacity: 1 }, tHi);
         tl.fromTo("#rcHi", { scaleX: 0.2, transformOrigin: "0% 50%" },
-          { scaleX: 1, duration: 0.26, ease: "power2.out", immediateRender: false }, clampBeat(WT(6, "langganan", L(6) * 0.45), 6));
+          { scaleX: 1, duration: 0.26, ease: "power2.out", immediateRender: false }, tHi);
         const tSk0 = clampBeat(WT(6, "contohnya", L(6) * 0.55), 6, 0.5);
         const tSk1 = clampBeat(WT(6, "bocor", L(6) * 0.85), 6, 0.42);
         const skSpan = Math.max((tSk1 - tSk0) / 4, 0.14);
@@ -481,9 +532,9 @@
           tl.to("#sk" + k, { scaleX: 1, duration: 0.2, ease: "power2.out" }, t);
           tl.to("#rcpt", { rotation: 0.7, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
         }
-        tl.to("#rcpt, #rcHi, .sk", { opacity: 0, duration: 0.22, ease: "power1.in" }, E(6) - 0.27);
+        tl.to("#rcpt", { opacity: 0, duration: 0.22, ease: "power1.in" }, E(6) - 0.27);
 
-        // ---- beat 7: savings tin, coins drop in ----
+        // ---- beat 7: SIMPANAN jar, RM coins drop in ----
         tl.fromTo("#tin", { opacity: 0, scaleY: 0.6 }, { opacity: 1, scaleY: 1, duration: 0.4, ease: "back.out(1.5)", immediateRender: false }, S(7) + 0.06);
         ["tetapkan", "simpanan", "dulu", "belanja"].forEach((w, k) => {
           const t = clampBeat(WT(7, w, 0.5 + 0.8 * k), 7, 0.4);
@@ -510,7 +561,7 @@
         tl.to("#tgtSvg", { opacity: 0, duration: 0.22, ease: "power1.in" }, E(8) - 0.27);
         tl.to("#tg1, #tg2, #tg3", { opacity: 0, x: -40, duration: 0.2, ease: "power1.in", stagger: 0.03 }, E(8) - 0.27);
 
-        // ---- beat 9: phone notifications rush in, then freeze and fade ----
+        // ---- beat 9: phone alerts named in words, then frozen and wiped ----
         tl.fromTo("#phone", { opacity: 0, y: 50, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, S(9) + 0.05);
         ["panic", "market", "kejar", "berita"].forEach((w, k) => {
           for (let m = 0; m < 2; m++) {
