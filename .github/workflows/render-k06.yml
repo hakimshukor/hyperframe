@@ -114,7 +114,7 @@ jobs:
           run-id: ${{ inputs.vo_run_id || github.run_id }}
       - name: Post-process VO
         env:
-          TEMPO: "1.12"
+          TEMPO: "1.0"
         run: python scripts/post_vo.py k06/assets
       - name: Pace the voice (one constant rate for every beat)
         env:
