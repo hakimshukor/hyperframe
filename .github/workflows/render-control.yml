@@ -121,7 +121,7 @@ jobs:
 
       - name: Post voiceover (trim, silence, tempo, EQ)
         env:
-          TEMPO: "1.2"
+          TEMPO: "1.0"
         run: python scripts/post_vo.py control/assets
 
       - name: Pace voiceover (constant 19 c/s)
