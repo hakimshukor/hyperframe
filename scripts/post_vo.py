@@ -22,8 +22,9 @@ MIN_GAP = 0.16
 KEEP = 0.06
 TEMPO = os.environ.get("TEMPO", "1.0")
 NF = os.environ.get("DENOISE_NF", "-34")
-NR = os.environ.get("DENOISE_NR", "12")
+NR = os.environ.get("DENOISE_NR", "0")   # 0 = skip afftdn (clean VoxCPM2 source)
 QA_FLOOR = float(os.environ.get("QA_FLOOR", "-42"))
+OUT_SR = os.environ.get("OUT_SR", "48000")   # keep VoxCPM2 48 kHz; 24k was F5-era
 
 
 def read_wav(f):
@@ -104,16 +105,21 @@ def main():
     parts = []
     if TEMPO != "1.0":
         parts.append(f"atempo={TEMPO}")
-    parts += ["highpass=f=110", f"afftdn=nf={NF}:nr={NR}",
-              "equalizer=f=3200:t=q:w=1.0:g=2.5", "equalizer=f=160:t=q:w=1.0:g=-2",
-              "acompressor=threshold=-20dB:ratio=3.5:attack=4:release=90:makeup=2"]
+    parts += ["highpass=f=110"]
+    if NR > 0:
+        # spectral denoise only when the source actually needs it: VoxCPM2 output
+        # already sits at -50 dB, and afftdn on clean TTS adds a hollow/echoey
+        # "musical noise" texture (Hakim: "bergema").
+        parts += [f"afftdn=nf={NF}:nr={NR}"]
+    parts += ["equalizer=f=3200:t=q:w=1.0:g=1.5",
+              "acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=1.5"]
     chain = ",".join(parts)
     for f in files:
         trim_lead(f)
         cut_gaps(f)
         tmp = f + ".tmp.wav"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f, "-af", chain,
-                        "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", tmp], check=True)
+                        "-ar", OUT_SR, "-ac", "1", "-c:a", "pcm_s16le", tmp], check=True)
         os.replace(tmp, f)
         p, arr = read_wav(f)
         dur = len(arr) / float(p.framerate)
