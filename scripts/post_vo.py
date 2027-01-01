@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Post-process per-beat voiceover WAVs.
+"""Post-process per-beat voiceover WAVs (VoxCPM2 48 kHz source).
 
-1. Trim F5-TTS lead-in silence (keep 0.05s).
+1. Trim lead-in silence (keep 0.05s).
 2. Compress internal + trailing silences longer than MIN_GAP (keep KEEP).
-3. Denoise (afftdn), high-pass 110Hz, presence EQ +2.5dB @3.2k, low-mid cut -2dB
-   @160Hz, compressor + makeup gain. Optional tempo (TEMPO, default 1.0).
-4. QA: print noise floor (10th percentile of 20ms RMS, dBFS); flag > QA_FLOOR.
+3. Chain: high-pass 110Hz + presence EQ +1.5dB @3.2k. No afftdn and no
+   compressor: VoxCPM2 output is already clean (-50 dB floor) and levelled;
+   afftdn on clean TTS added a hollow "musical noise" tail (Hakim: "bergema")
+   and the compressor's makeup gain lifted the noise floor by ~6 dB.
+4. Keep 48 kHz (OUT_SR); the 24 kHz downmix was an F5-TTS-era left-over.
+5. QA: print noise floor (10th percentile of 20ms RMS, dBFS); flag > QA_FLOOR.
 
 Usage: python scripts/post_vo.py <dir>
 """
