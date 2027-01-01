@@ -22,7 +22,7 @@ MIN_GAP = 0.16
 KEEP = 0.06
 TEMPO = os.environ.get("TEMPO", "1.0")
 NF = os.environ.get("DENOISE_NF", "-34")
-NR = os.environ.get("DENOISE_NR", "0")   # 0 = skip afftdn (clean VoxCPM2 source)
+NR = int(os.environ.get("DENOISE_NR", "0"))   # 0 = skip afftdn (clean VoxCPM2 source)
 QA_FLOOR = float(os.environ.get("QA_FLOOR", "-42"))
 OUT_SR = os.environ.get("OUT_SR", "48000")   # keep VoxCPM2 48 kHz; 24k was F5-era
 
