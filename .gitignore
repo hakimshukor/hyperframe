@@ -44,3 +44,8 @@ prs105/assets/vo*.wav
 3benda/assets/vo*.wav
 
 qc/
+control/.hyperframes/
+control/renders/
+control/shots/
+control/__pycache__/
+control/assets/vo*.wav

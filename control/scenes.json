@@ -1,0 +1,74 @@
+[
+  {
+    "text": "It's 2027! Happy new year! So untuk tahun ni, kita semua excited sebab tahun baru, tapi dalam masa yang sama nervous sebab tak tahu apa yang datang tahun ni.",
+    "speak": "It's dua ribu dua puluh tujuh! Happy new year! So untuk tahun ni, kita semua excited sebab tahun baru, tapi dalam masa yang sama nervous sebab tak tahu apa yang datang tahun ni.",
+    "em_words": ["2027", "excited", "nervous"],
+    "tail": 0.55
+  },
+  {
+    "text": "Sebagai investor, kau fokus pada benda yang kau boleh control.",
+    "speak": "Sebagai investor, kau fokus pada benda yang kau boleh control.",
+    "em_words": ["investor", "fokus", "control"],
+    "tail": 0.75
+  },
+  {
+    "text": "Naik turun pasaran dan pulangan bukan benda yang kau boleh kawal.",
+    "speak": "Naik turun pasaran dan pulangan bukan benda yang kau boleh kawal.",
+    "em_words": ["pasaran", "bukan", "kawal"],
+    "tail": 0.45
+  },
+  {
+    "text": "Berita dan sentimen orang ramai pun bukan benda yang kau boleh kawal.",
+    "speak": "Berita dan sentimen orang ramai pun bukan benda yang kau boleh kawal.",
+    "em_words": ["berita", "sentimen", "bukan"],
+    "tail": 0.45
+  },
+  {
+    "text": "Ekonomi dan kadar faedah pun bukan benda yang kau boleh tentukan.",
+    "speak": "Ekonomi dan kadar faedah pun bukan benda yang kau boleh tentukan.",
+    "em_words": ["ekonomi", "kadar", "bukan"],
+    "tail": 0.45
+  },
+  {
+    "text": "Masa pasaran naik atau turun pun kau tak boleh timing dengan tepat.",
+    "speak": "Masa pasaran naik atau turun pun kau tak boleh timing dengan tepat.",
+    "em_words": ["masa", "timing", "tepat"],
+    "tail": 0.7
+  },
+  {
+    "text": "Sekarang kau kawal perbelanjaan kau, contohnya semak langganan dan belanja kecil yang bocor setiap bulan.",
+    "speak": "Sekarang kau kawal perbelanjaan kau, contohnya semak langganan dan belanja kecil yang bocor setiap bulan.",
+    "em_words": ["kawal", "perbelanjaan", "bocor"],
+    "tail": 0.85
+  },
+  {
+    "text": "Lepas tu kau tetapkan simpanan kau dulu sebelum belanja, ikut kemampuan gaji kau sekarang.",
+    "speak": "Lepas tu kau tetapkan simpanan kau dulu sebelum belanja, ikut kemampuan gaji kau sekarang.",
+    "em_words": ["tetapkan", "simpanan", "dulu"],
+    "tail": 0.85
+  },
+  {
+    "text": "Pelaburan kau mesti ada objective yang jelas, contohnya untuk rumah, pendidikan anak atau persaraan kau.",
+    "speak": "Pelaburan kau mesti ada objective yang jelas, contohnya untuk rumah, pendidikan anak atau persaraan kau.",
+    "em_words": ["objective", "jelas", "persaraan"],
+    "tail": 1.0
+  },
+  {
+    "text": "Tingkah laku kau, jangan panic sell bila market jatuh dan jangan kejar berita panas ikut perasaan.",
+    "speak": "Tingkah laku kau, jangan panic sell bila market jatuh dan jangan kejar berita panas ikut perasaan.",
+    "em_words": ["tingkah", "panic", "perasaan"],
+    "tail": 0.85
+  },
+  {
+    "text": "Empat benda yang kau boleh kawal ni, kalau kau jaga dengan konsisten, itu bahagian kau.",
+    "speak": "Empat benda yang kau boleh kawal ni, kalau kau jaga dengan konsisten, itu bahagian kau.",
+    "em_words": ["empat", "konsisten", "bahagian"],
+    "tail": 1.4
+  },
+  {
+    "text": "Jangan lupa like, comment, share dan follow.",
+    "speak": "Jangan lupa like, comment, share dan follow.",
+    "em_words": ["like", "follow"],
+    "tail": 2.6
+  }
+]
