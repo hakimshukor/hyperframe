@@ -24,8 +24,6 @@ THRESH = 328          # ~-40 dBFS int16
 MIN_GAP = 0.16
 KEEP = 0.06
 TEMPO = os.environ.get("TEMPO", "1.0")
-NF = os.environ.get("DENOISE_NF", "-34")
-NR = int(os.environ.get("DENOISE_NR", "0"))   # 0 = skip afftdn (clean VoxCPM2 source)
 QA_FLOOR = float(os.environ.get("QA_FLOOR", "-38"))
 OUT_SR = os.environ.get("OUT_SR", "48000")   # keep VoxCPM2 48 kHz; 24k was F5-era
 
@@ -108,12 +106,9 @@ def main():
     parts = []
     if TEMPO != "1.0":
         parts.append(f"atempo={TEMPO}")
+    # No spectral denoise: VoxCPM2 output already sits at a -50 dB floor; afftdn
+    # on clean TTS added a hollow/echoey "musical noise" tail (Hakim: "bergema").
     parts += ["highpass=f=110"]
-    if NR > 0:
-        # spectral denoise only when the source actually needs it: VoxCPM2 output
-        # already sits at -50 dB, and afftdn on clean TTS adds a hollow/echoey
-        # "musical noise" texture (Hakim: "bergema").
-        parts += [f"afftdn=nf={NF}:nr={NR}"]
     # no compressor: VoxCPM2 output is already level and compressed; makeup
     # gain lifted the -50 dB floor to -35 and made the room sound louder.
     parts += ["equalizer=f=3200:t=q:w=1.0:g=1.5"]
