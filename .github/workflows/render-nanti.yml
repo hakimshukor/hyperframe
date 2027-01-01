@@ -114,7 +114,7 @@ jobs:
 
       - name: Post voiceover (trim lead-in, cut internal silences, tempo +20%, energy EQ/compressor)
         env:
-          TEMPO: "1.2"
+          TEMPO: "1.0"
         run: python scripts/post_vo.py nanti/assets
 
       - name: Build composition (real VO durations)
