@@ -14,6 +14,11 @@ Env:
   OUT_DIR     output dir for single-line mode (default out)
   TIMESTEPS   diffusion timesteps (default 10)
   CFG         cfg_value (default 2.0)
+  STYLE       optional delivery direction for ref mode, e.g.
+              "warm, conversational, expressive, natural intonation".
+              Prepended as "(STYLE) " control instruction in VoxCPM2 (timbre is
+              still cloned from REF_AUDIO). Ignored in ultimate mode (VoxCPM2
+              drops control instructions in Hi-Fi/continuation mode).
   MODES       single-line only: comma list of ref,ultimate (default ref)
 """
 import json
@@ -32,6 +37,7 @@ def main():
     ultimate_default = os.environ.get("ULTIMATE", "0").strip() == "1"
     ts = int(os.environ.get("TIMESTEPS", "10"))
     cfg = float(os.environ.get("CFG", "2.0"))
+    style = os.environ.get("STYLE", "").strip().strip("()")
     torch.set_num_threads(max(1, os.cpu_count() or 4))
 
     # torch 2.16 dropped torch.jit.script; voxcpm 2.0.3 only uses it as a
@@ -54,6 +60,8 @@ def main():
     print(f"[load] {t_load:.1f}s (threads={torch.get_num_threads()}) sr={sr}", flush=True)
 
     def synth(text, mode):
+        if style and mode == "ref" and not text.startswith("("):
+            text = f"({style}) {text}"
         kwargs = dict(text=text, cfg_value=cfg, inference_timesteps=ts, reference_wav_path=ref)
         if mode == "ultimate":
             if not ref_text:

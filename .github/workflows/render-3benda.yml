@@ -78,6 +78,7 @@ jobs:
           VO_DIR: 3benda/assets
           REF_AUDIO: /tmp/ref.flac
           REF_TEXT: "ini suara aku tak tahulah clear ke tak so make sure kau kena take note apa suara aku ni macam mana tune"
+          STYLE: "warm, conversational, Malaysian Malay, expressive, natural intonation"
           BEATS: ${{ matrix.beats }}
         run: python scripts/make_vo_voxcpm2.py
 
