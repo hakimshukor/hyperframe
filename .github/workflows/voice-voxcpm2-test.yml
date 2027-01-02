@@ -11,6 +11,14 @@ on:
         description: "Diffusion timesteps (10 = default, 5 = faster)"
         required: true
         default: "10"
+      cfg:
+        description: "CFG guidance value (default 2.0)"
+        required: true
+        default: "2.0"
+      label:
+        description: "Output filename label"
+        required: true
+        default: "test"
 
 permissions:
   contents: read
@@ -59,6 +67,7 @@ jobs:
           REF_TEXT: "ini suara aku tak tahulah clear ke tak so make sure kau kena take note apa suara aku ni macam mana tune"
           GEN_TEXT: ${{ inputs.gen_text }}
           TIMESTEPS: ${{ inputs.timesteps }}
+          CFG: ${{ inputs.cfg }}
           OUT_DIR: out
           MODES: "ref,ultimate"
         run: python scripts/make_vo_voxcpm2.py
@@ -70,7 +79,7 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
           FILE_PATH: out/voxcpm2_ref.wav
-          FILE_NAME: voice_voxcpm2_ref_ts${{ inputs.timesteps }}.wav
+          FILE_NAME: vox_ab_${{ inputs.label }}_ref_ts${{ inputs.timesteps }}_cfg${{ inputs.cfg }}.wav
         run: python3 scripts/upload_to_drive.py
 
       - name: Upload ultimate-clone WAV to Google Drive
@@ -80,5 +89,12 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
           FILE_PATH: out/voxcpm2_ultimate.wav
-          FILE_NAME: voice_voxcpm2_ultimate_ts${{ inputs.timesteps }}.wav
+          FILE_NAME: vox_ab_${{ inputs.label }}_ultimate_ts${{ inputs.timesteps }}_cfg${{ inputs.cfg }}.wav
         run: python3 scripts/upload_to_drive.py
+
+      - name: Upload WAV artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vox-ab-${{ inputs.label }}-ts${{ inputs.timesteps }}-cfg${{ inputs.cfg }}
+          path: out/*.wav
+          if-no-files-found: error
